@@ -43,6 +43,9 @@ Python 3.11 to 3.13 environment.
   stylesheet shows the moment you choose it, in the editor that is open,
   with its graphs, selection and undo history as they were. See
   [The editor's look](editor.md#the-editors-look).
+
+    ![Choosing a look in Preferences, and the editor taking it](media/whats_new/live_look.gif)
+
 - **Every preference shows the moment you change it**, and is saved
   then. **Simple Drawing Below** and **Layer Indent** no longer wait for a
   restart, **Frame Rate** shows and hides in graphs already open, and
