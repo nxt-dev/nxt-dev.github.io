@@ -1,20 +1,22 @@
 # What's New
 
-This page summarises what is new in the next release, which is in review
-now, and in **nxt_editor 4.8**, **nxt_editor 4.7**, **nxt_editor 4.6**,
-**nxt_editor 4.5**, **nxt_editor 4.4** and **nxt_core 0.21**. Each item
-links to the part of the docs that explains it in full.
+This page summarises what is new in **nxt_editor 4.14** with
+**nxt_core 0.23**, and in **nxt_editor 4.8**, **nxt_editor 4.7**,
+**nxt_editor 4.6**, **nxt_editor 4.5**, **nxt_editor 4.4** and
+**nxt_core 0.21**. Each item links to the part of the docs that explains
+it in full.
 
-## Unreleased
+## nxt_editor 4.14.0
 
-These are in review for the next release, starting with
-[nxt_editor#323](https://github.com/nxt-dev/nxt_editor/pull/323) and
-[nxt#133](https://github.com/nxt-dev/nxt/pull/133), and the pull requests
-merged after them. To try them now, in a Python 3.11 to 3.13 environment:
+With **nxt_core 0.23.0**. Update with `pip install -U nxt-editor`, in a
+Python 3.11 to 3.13 environment.
 
-```
-pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.com/nxt-dev/nxt_editor.git@next"
-```
+- **A faster comp engine.** Graphs are composited by a compiled module, two
+  to three times faster on big graphs, with exactly the same result. It is
+  on by default for Windows, macOS and Linux, standalone and in Maya,
+  Unreal and Blender, and `nxt --version` says whether it is in use. Where
+  it can't be used, nxt composites the usual way, with the same result.
+  See [The faster comp engine](install.md#the-faster-comp-engine).
 
 ### Preferences, hotkeys and looks
 
@@ -37,9 +39,19 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 - **Three looks to choose from**, in **Edit > Preferences > Panels >
   Look**: Modern, Classic (how the editor looked before) and Host
   application, which looks like Maya, Blender or Unreal when the editor
-  runs in them, and a **Stylesheet** of your own to lay over it. **Reopen Now** shows a new look
-  straight away, with the same graphs and no restart of the host. See
+  runs in them, and a **Stylesheet** of your own to lay over it. A look or
+  stylesheet shows the moment you choose it, in the editor that is open,
+  with its graphs, selection and undo history as they were. See
   [The editor's look](editor.md#the-editors-look).
+- **Every preference shows the moment you change it**, and is saved
+  then. **Simple Drawing Below** and **Layer Indent** no longer wait for a
+  restart, **Frame Rate** shows and hides in graphs already open, and
+  **Animate Nodes** and the line style default reach every open graph.
+- **The Host application look reads well in Maya.** Panels such as the
+  Code Editor, Property Editor and Output Log are a step darker than
+  Maya's window instead of its light button grey, and text is light
+  enough to stand out from what it sits on. Tabs light up under the
+  mouse, without moving or changing size.
 - **AI Assistant settings** open one provider at a time: each is a section
   whose header says how it is set up, the provider asked first starts open,
   and the list scrolls so everything can be reached on a small screen. See
@@ -167,6 +179,13 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Fixes and speed
 
+- **Execute Graph**'s play button is green all the time, as Stop is red,
+  in the toolbar and in the Build View and in every look. They stay green
+  and red, only fainter, when there is nothing for them to do.
+- **Open Recent**, **Reference Builtin Graph** and the output log's
+  **Filter Log** menu look like the editor's other menus inside a host.
+- In the Host application look in Maya, the Outliner's rows sit on one
+  even dark background.
 - **Save** saves the graph you are looking at, not a layer right clicked
   earlier.
 - A big value stored by a build no longer stalls the editor afterwards,
@@ -183,8 +202,12 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 - The Environment Variables page shows its Name and List column titles
   whole in an empty table, and a long file path no longer makes it wide.
 
-### nxt_core
+### nxt_core 0.23.0
 
+- **nxt-core supports Python 3.10 to 3.13**, and nxt-editor 3.11 to 3.13.
+- The faster comp engine above, carried in the PyPI package for Windows
+  (x86_64), macOS (Intel and Apple silicon) and Linux (x86_64 and ARM64).
+  `nxt --version` ends with `Comp native`, or `Comp python` and the reason.
 - Graphs and the files they read are **UTF-8**, so they open in any
   language on any system. Older files that are not UTF-8 still open.
 - An **instance path that loops** back to the node or its ancestors is

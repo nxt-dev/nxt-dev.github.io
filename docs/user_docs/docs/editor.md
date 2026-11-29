@@ -137,7 +137,8 @@ view, so a teammate sees the same file in their own view.
 
 ![The run buttons on the toolbar](images/toolbar_run.png)
 
-Besides **Execute Graph** (the play button) and stop, the toolbar has a
+Besides **Execute Graph** (the green play button) and stop (red), the
+toolbar has a
 button for each way of running part of the graph. Hover a button to see
 what it runs.
 
@@ -1168,9 +1169,9 @@ stays open beside the editor while you work. Its sections are listed on the
 left, and the one you choose is shown on the right:
 
 - **Graph**, **Running**, **Editing**, **Panels** and **Code Editor**: each
-  preference with what it does. Changes are made straight away: one that
-  also has a toggle in a menu is set through that toggle, so the menu
-  agrees. A preference that is not at its default has a **Reset** button
+  preference with what it does. Changes are saved and shown straight
+  away, in every graph that is open, with no restart: one that also has a
+  toggle in a menu is set through that toggle, so the menu agrees. A preference that is not at its default has a **Reset** button
   beside it.
 - **Hotkeys**: every action's keyboard shortcut. See [Hotkeys](hotkeys.md).
 - **AI Assistant**: turning the assistant on, signing in, and what it
@@ -1210,8 +1211,10 @@ Preferences.
   corners and their names in the code font.
 - **Host application** looks like the host the editor runs in:
     - In **Maya**, the editor takes Maya's colors and font, and Maya draws
-      its widgets, so it looks like a Maya window. Workflow Tools keep
-      their round buttons, in Maya's colors.
+      its widgets, so it looks like a Maya window. Its panels are a step
+      darker than Maya's window, with text light enough to read on them,
+      and tabs light up under the mouse. Workflow Tools keep their round
+      buttons, in Maya's colors.
     - In **Blender** and **Unreal**, which draw their own interface
       without Qt, the editor draws its widgets itself in that host's
       colors and font: Blender's default theme and its Inter font, and
@@ -1246,12 +1249,9 @@ QMenuBar, QMenu, QLabel {
 
 ![Modern, with the stylesheet above](images/look_stylesheet.png)
 
-The editor's widgets take the look as they are made, so a new look or
-stylesheet shows when the editor reopens. Preferences offers to do that
-straight away: **Reopen Now** closes the editor, asking about unsaved
-changes first, and opens it again with the same graphs, in Maya, Blender,
-Unreal or on its own, without a restart of the host. **Later** keeps the
-editor as it is, and the next editor you open has the new look.
+A look or stylesheet shows the moment you choose it, in the editor that
+is open, with its graphs, selection and undo history as they were, in
+Maya, Blender, Unreal or on its own.
 
 A pipeline can set both for everyone with
 the environment variables `NXT_EDITOR_LOOK` (`modern`, `classic` or
