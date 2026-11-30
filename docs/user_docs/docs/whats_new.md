@@ -193,6 +193,10 @@ Python 3.11 to 3.13 environment.
   **Filter Log** menu look like the editor's other menus inside a host.
 - In the Host application look in Maya, the Outliner's rows sit on one
   even dark background.
+- A menu torn off is a small window again, with a title bar to drag it by
+  and a close button, standalone on Windows.
+- Ctrl and the mouse wheel size the Output Log's text, as they do the code
+  editor's.
 - **Save** saves the graph you are looking at, not a layer right clicked
   earlier.
 - A big value stored by a build no longer stalls the editor afterwards,
