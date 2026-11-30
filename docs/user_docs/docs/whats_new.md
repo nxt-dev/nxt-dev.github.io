@@ -197,6 +197,8 @@ Python 3.11 to 3.13 environment.
   and a close button, standalone on Windows.
 - Ctrl and the mouse wheel size the Output Log's text, as they do the code
   editor's.
+- The editor opens and changes look seconds sooner: a new window that took
+  about 8 seconds opens in about 3.
 - **Save** saves the graph you are looking at, not a layer right clicked
   earlier.
 - A big value stored by a build no longer stalls the editor afterwards,
