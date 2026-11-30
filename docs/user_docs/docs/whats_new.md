@@ -55,6 +55,10 @@ Python 3.11 to 3.13 environment.
   Maya's window instead of its light button grey, and text is light
   enough to stand out from what it sits on. Tabs light up under the
   mouse, without moving or changing size.
+- **Splitters show a grip instead of a line**, between docked panels and
+  inside them, in the Modern and Host application looks: three faint dots
+  in the middle of a wider handle that is easier to grab, which fills
+  softly under the mouse.
 - **AI Assistant settings** open one provider at a time: each is a section
   whose header says how it is set up, the provider asked first starts open,
   and the list scrolls so everything can be reached on a small screen. See
