@@ -199,6 +199,14 @@ Python 3.11 to 3.13 environment.
   editor's.
 - The editor opens and changes look seconds sooner: a new window that took
   about 8 seconds opens in about 3.
+- Toolbar and Build View icons are sharp at any size, on a high DPI screen,
+  in a host that scales its interface and as the font size grows, and stay
+  sharp after the font size changes.
+- Referencing a graph leaves its files as they are; they were written
+  again, and showed as changed in version control and in the editor.
+- Ctrl+C in the terminal closes `nxt ui` as its close button does.
+- The Build View and History View line up with the other panels, and a
+  preference's Reset is an icon.
 - **Save** saves the graph you are looking at, not a layer right clicked
   earlier.
 - A big value stored by a build no longer stalls the editor afterwards,
