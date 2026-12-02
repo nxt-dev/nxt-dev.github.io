@@ -199,9 +199,9 @@ Python 3.11 to 3.13 environment.
   editor's.
 - The editor opens and changes look seconds sooner: a new window that took
   about 8 seconds opens in about 3.
-- Toolbar and Build View icons are sharp at any size, on a high DPI screen,
-  in a host that scales its interface and as the font size grows, and stay
-  sharp after the font size changes.
+- Every icon is sharp at any size, on a high DPI screen, in a host that
+  scales its interface and as the font size grows: toolbar, Build View and
+  panel buttons, checkboxes, radio buttons and arrows.
 - Referencing a graph leaves its files as they are; they were written
   again, and showed as changed in version control and in the editor.
 - Ctrl+C in the terminal closes `nxt ui` as its close button does.
