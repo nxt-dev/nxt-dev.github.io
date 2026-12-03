@@ -200,7 +200,8 @@ Python 3.11 to 3.13 environment.
 - The editor opens and changes look seconds sooner: a new window that took
   about 8 seconds opens in about 3.
 - The Property Editor reads more easily: attribute text is exactly its
-  layer's color, the fields above the attributes are in plain text, grid
+  layer's color, the fields above the attributes show their layer the same
+  way or as a chip, grid
   lines and layer chips show in every look, and read only code's stripes
   are faint enough to read the code through.
 - Every icon is sharp at any size, on a high DPI screen, in a host that
