@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_cli module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_comp_engines module" href="nxt.test.test_comp_engines.html" />
+    <link rel="prev" title="nxt.test.test_circular_paths module" href="nxt.test.test_circular_paths.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_cli module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_cli.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_cli">
+<span id="nxt-test-test-cli-module"></span><h1>nxt.test.test_cli module<a class="headerlink" href="#module-nxt.test.test_cli" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CLI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<p>The test graph writes /cli_test.my_attr to the location specified by
+The env var $_TEST_WRITE_PATH, allowing verification of paramter overrides
+by reading the resulting file.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.test_graph">
+<span class="sig-name descname"><span class="pre">test_graph</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'D:\\claude_scratch\\C--Users-walte-Documents-dev-squarebit-nxt-editor\\origrel\\nxt_core\\nxt\\test\\cli_test.nxt'</span></span><a class="headerlink" href="#nxt.test.test_cli.CLI.test_graph" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.tearDown">
+<span class="sig-name descname"><span class="pre">tearDown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.tearDown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.tearDown" title="Link to this definition"></a></dt>
+<dd><p>Hook method for deconstructing the test fixture after testing it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.read_test_path">
+<span class="sig-name descname"><span class="pre">read_test_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.read_test_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.read_test_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.test_basic_cli_exec">
+<span class="sig-name descname"><span class="pre">test_basic_cli_exec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.test_basic_cli_exec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.test_basic_cli_exec" title="Link to this definition"></a></dt>
+<dd><p>Basic call proves test graph works as expected</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.test_cli_parameters">
+<span class="sig-name descname"><span class="pre">test_cli_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.test_cli_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.test_cli_parameters" title="Link to this definition"></a></dt>
+<dd><p>Overwriting attributes from the cli</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.CLI.test_file_parameters">
+<span class="sig-name descname"><span class="pre">test_file_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#CLI.test_file_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.CLI.test_file_parameters" title="Link to this definition"></a></dt>
+<dd><p>Overwriting attributes from parameters file</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_cli.PythonEntry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PythonEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#PythonEntry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.PythonEntry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nxt.test.test_cli.PythonEntry.graph_path">
+<span class="sig-name descname"><span class="pre">graph_path</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'D:\\claude_scratch\\C--Users-walte-Documents-dev-squarebit-nxt-editor\\origrel\\nxt_core\\nxt\\test\\StageRuntimeScope.nxt'</span></span><a class="headerlink" href="#nxt.test.test_cli.PythonEntry.graph_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.PythonEntry.test_simple_python_entry">
+<span class="sig-name descname"><span class="pre">test_simple_python_entry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#PythonEntry.test_simple_python_entry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.PythonEntry.test_simple_python_entry" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_cli.PythonEntry.test_python_entry">
+<span class="sig-name descname"><span class="pre">test_python_entry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_cli.html#PythonEntry.test_python_entry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_cli.PythonEntry.test_python_entry" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_circular_paths.html" class="btn btn-neutral float-left" title="nxt.test.test_circular_paths module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_comp_engines.html" class="btn btn-neutral float-right" title="nxt.test.test_comp_engines module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

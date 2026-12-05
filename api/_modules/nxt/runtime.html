@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.runtime &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -82,7 +83,9 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
-<div class="viewcode-block" id="w"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.w">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">w</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="n">quote_type</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<div class="viewcode-block" id="w">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.w">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">w</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="n">quote_type</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Wraps given string in quotes.</span>
 
 <span class="sd">    :param string: Input string to be wrapped</span>
@@ -96,7 +99,10 @@
     <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Written here for documentation, real "</span>
                               <span class="s2">"implementation in stage.py"</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="execute"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.execute">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">paths</span><span class="o">=</span><span class="p">(),</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+<div class="viewcode-block" id="execute">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.execute">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">paths</span><span class="o">=</span><span class="p">(),</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""While within node code, this method runs other parts of the graph, \</span>
 <span class="sd">        allowing non-linear execution.</span>
 
@@ -114,7 +120,10 @@
     <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Written here for documentation, real "</span>
                               <span class="s2">"implementation in stage.py"</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Console"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.Console">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Console</span><span class="p">(</span><span class="n">code</span><span class="o">.</span><span class="n">InteractiveConsole</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Console">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.Console">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Console</span><span class="p">(</span><span class="n">code</span><span class="o">.</span><span class="n">InteractiveConsole</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_globals</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_locals</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">IGNORE</span><span class="p">,</span>
                  <span class="n">node_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">layer_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">locals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -130,7 +139,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">lineno_offset</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="n">code</span><span class="o">.</span><span class="n">InteractiveConsole</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">locals</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Console.runcode"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.Console.runcode">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">runcode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+<div class="viewcode-block" id="Console.runcode">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.Console.runcode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">runcode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>  <span class="c1"># Convert to tuple for python3</span>
             <span class="n">exec</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">globals</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">KeyboardInterrupt</span><span class="p">,</span> <span class="n">ExitNode</span><span class="p">,</span> <span class="n">ExitGraph</span><span class="p">):</span>
@@ -144,10 +155,14 @@
                 <span class="n">bad_line</span> <span class="o">=</span> <span class="s2">"LINE NOT FOUND"</span>
             <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">tb</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()</span>
             <span class="k">raise</span> <span class="n">GraphError</span><span class="p">(</span><span class="n">err</span><span class="p">,</span> <span class="n">tb</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">node_path</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span>
-                             <span class="n">bad_line</span><span class="p">,</span> <span class="n">err_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div></div>
+                             <span class="n">bad_line</span><span class="p">,</span> <span class="n">err_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="get_traceback_lineno"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.get_traceback_lineno">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_traceback_lineno</span><span class="p">(</span><span class="n">err_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+
+<div class="viewcode-block" id="get_traceback_lineno">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.get_traceback_lineno">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_traceback_lineno</span><span class="p">(</span><span class="n">err_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Get the line number of one of the errors in the current traceback.</span>
 
 <span class="sd">    :param err_depth: index of the error to get line number of. 0 is most</span>
@@ -161,7 +176,10 @@
     <span class="k">return</span> <span class="n">_tblist</span><span class="p">[</span><span class="n">err_depth</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="GraphError"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.GraphError">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">GraphError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+
+<div class="viewcode-block" id="GraphError">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.GraphError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GraphError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="n">tb</span><span class="p">,</span> <span class="n">layer_path</span><span class="p">,</span> <span class="n">err_path</span><span class="p">,</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">bad_line</span><span class="p">,</span>
                  <span class="n">err_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="n">tb_lines</span> <span class="o">=</span> <span class="n">traceback</span><span class="o">.</span><span class="n">extract_tb</span><span class="p">(</span><span class="n">tb</span><span class="p">)</span>
@@ -176,7 +194,10 @@
         <span class="nb">super</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">print_tb</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="GraphSyntaxError"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.GraphSyntaxError">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">GraphSyntaxError</span><span class="p">(</span><span class="n">GraphError</span><span class="p">):</span>
+
+<div class="viewcode-block" id="GraphSyntaxError">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.GraphSyntaxError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GraphSyntaxError</span><span class="p">(</span><span class="n">GraphError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">layer_path</span><span class="p">,</span> <span class="n">error_path</span><span class="p">,</span> <span class="n">lineno</span><span class="p">):</span>
         <span class="n">print_lines</span> <span class="o">=</span> <span class="n">traceback</span><span class="o">.</span><span class="n">format_exception_only</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">error</span><span class="p">)</span>
         <span class="n">top_line_fmt</span> <span class="o">=</span> <span class="s1">'File "</span><span class="si">{}</span><span class="s1">", line </span><span class="si">{}</span><span class="s1">, in </span><span class="si">{}</span><span class="se">\n</span><span class="s1">'</span>
@@ -186,22 +207,32 @@
         <span class="nb">super</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">syntax_err_msg</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="InvalidNodeError"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.InvalidNodeError">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">InvalidNodeError</span><span class="p">(</span><span class="n">GraphError</span><span class="p">):</span>
+
+<div class="viewcode-block" id="InvalidNodeError">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.InvalidNodeError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InvalidNodeError</span><span class="p">(</span><span class="n">GraphError</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_path</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"Attempted to execute "</span>
                                         <span class="s2">"non-exsistant node! </span><span class="se">\n</span><span class="s2">"</span>
                                         <span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">node_path</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="ExitNode"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.ExitNode">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExitNode</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+
+<div class="viewcode-block" id="ExitNode">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.ExitNode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExitNode</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">ExitNode</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="ExitGraph"><a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.ExitGraph">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExitGraph</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+
+<div class="viewcode-block" id="ExitGraph">
+<a class="viewcode-back" href="../../nxt.runtime.html#nxt.runtime.ExitGraph">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExitGraph</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">runtime_layer</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">ExitGraph</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span></div>
+
 </pre></div>
 
            </div>

@@ -1,0 +1,7 @@
+nxt.test.test\_newer\_files module
+==================================
+
+.. automodule:: nxt.test.test_newer_files
+   :members:
+   :show-inheritance:
+   :undoc-members:

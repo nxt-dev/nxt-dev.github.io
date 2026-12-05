@@ -1,0 +1,7 @@
+nxt.test.test\_resolve module
+=============================
+
+.. automodule:: nxt.test.test_resolve
+   :members:
+   :show-inheritance:
+   :undoc-members:

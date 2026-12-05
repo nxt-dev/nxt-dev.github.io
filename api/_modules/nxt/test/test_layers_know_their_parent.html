@@ -1,0 +1,229 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_layers_know_their_parent &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_layers_know_their_parent</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_layers_know_their_parent</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A loaded layer is wired to the layer that references it, right away.</span>
+
+<span class="sd">The link runs both ways: a referenced layer knows its parent from the</span>
+<span class="sd">moment it is built, but the parent's own list of references held nothing</span>
+<span class="sd">but a file path until somebody composited the whole stack, which is what</span>
+<span class="sd">filled the layer object in. Anything that walks a layer's references to</span>
+<span class="sd">find the layers behind them -- removing a reference is the one that bites</span>
+<span class="sd">-- saw nothing there and did nothing, and the layer stayed in the stage</span>
+<span class="sd">with its nodes still comping.</span>
+
+<span class="sd">Compositing from part way down the stack only walks the layers below the</span>
+<span class="sd">index it starts at, so it never wired the ones above. A stage composited</span>
+<span class="sd">only through a lower layer, which is what looking at a graph through one</span>
+<span class="sd">of its references does, was left half wired for the rest of its life.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+
+<div class="viewcode-block" id="write_graph">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.write_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_graph</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">(),</span> <span class="n">node_names</span><span class="o">=</span><span class="p">()):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.17"</span><span class="p">,</span>
+        <span class="s2">"alias"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+        <span class="s2">"mute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"solo"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"references"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">references</span><span class="p">),</span>
+        <span class="s2">"meta_data"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"/"</span> <span class="o">+</span> <span class="n">n</span><span class="p">:</span> <span class="p">{}</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">node_names</span><span class="p">},</span>
+    <span class="p">}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">file_object</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LayersKnowTheirParent</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LayersKnowTheirParent.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_layer_parents_'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">):</span>
+            <span class="n">write_graph</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">.nxt'</span> <span class="o">%</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span>
+                        <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">name</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top_path</span> <span class="o">=</span> <span class="n">write_graph</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'top.nxt'</span><span class="p">),</span> <span class="s1">'top'</span><span class="p">,</span>
+            <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'b.nxt'</span><span class="p">,</span> <span class="s1">'c.nxt'</span><span class="p">],</span>
+            <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.referenced_layers">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.referenced_layers">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">referenced_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The layers the top layer's references point at."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">sub_layers</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.aliases">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.aliases">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">aliases</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.test_loading_wires_every_reference">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.test_loading_wires_every_reference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_loading_wires_every_reference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([],</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">referenced_layers</span><span class="p">()</span>
+                              <span class="k">if</span> <span class="n">l</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">],</span>
+                         <span class="s1">'a reference was left pointing at nothing, so '</span>
+                         <span class="s1">'anything following it finds no layer to work on'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.test_they_are_the_layers_in_the_stage">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.test_they_are_the_layers_in_the_stage">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_they_are_the_layers_in_the_stage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">referenced_layers</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.test_compositing_part_way_down_leaves_them_wired">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.test_compositing_part_way_down_leaves_them_wired">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_compositing_part_way_down_leaves_them_wired</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># What looking at a graph through one of its references does.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">(</span><span class="n">from_idx</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([],</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">referenced_layers</span><span class="p">()</span>
+                              <span class="k">if</span> <span class="n">l</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="LayersKnowTheirParent.test_references_can_be_taken_out_through_their_parent">
+<a class="viewcode-back" href="../../../nxt.test.test_layers_know_their_parent.html#nxt.test.test_layers_know_their_parent.LayersKnowTheirParent.test_references_can_be_taken_out_through_their_parent">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_references_can_be_taken_out_through_their_parent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># How setting a layer's references starts: walk what the layer</span>
+        <span class="c1"># references and take out the layer each one points at.</span>
+        <span class="k">for</span> <span class="n">ref_data</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">sub_layers</span><span class="p">):</span>
+            <span class="n">layer</span> <span class="o">=</span> <span class="n">ref_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">remove_sublayer</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">aliases</span><span class="p">(),</span>
+                         <span class="s1">'a reference pointing at nothing left its layer '</span>
+                         <span class="s1">'in the stage, with its nodes still comping'</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.comp_plan module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.constants module" href="nxt.constants.html" />
+    <link rel="prev" title="nxt.cli module" href="nxt.cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.comp_plan module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.comp_plan.Fallback"><code class="docutils literal notranslate"><span class="pre">Fallback</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.comp_plan.Plan"><code class="docutils literal notranslate"><span class="pre">Plan</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.comp_plan.engine_in_use"><code class="docutils literal notranslate"><span class="pre">engine_in_use()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.comp_plan.build"><code class="docutils literal notranslate"><span class="pre">build()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.comp_plan.native_build"><code class="docutils literal notranslate"><span class="pre">native_build()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+      <li class="breadcrumb-item active">nxt.comp_plan module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.comp_plan.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.comp_plan">
+<span id="nxt-comp-plan-module"></span><h1>nxt.comp_plan module<a class="headerlink" href="#module-nxt.comp_plan" title="Link to this heading"></a></h1>
+<p>Compositing worked out as data, then built in one go.</p>
+<p>Stage.build_stage composites by building node classes and changing their
+base classes as it goes, so every change has Python work out the method
+resolution order again for the class and everything inheriting from it. On
+a big graph that is most of the time a comp takes.</p>
+<p>This does the same comp on plain data: a class here is a dict and a list of
+bases, attribute lookups follow a C3 MRO worked out the way Python does, and
+the comp layer’s tables, child caches and dirty map are kept the way
+CompLayer keeps them. Each step mirrors the Stage method it is named after,
+in the same order, so the result is the same, down to the order nodes were
+added and the order of every cache. Only at the end are the classes made,
+each once, with the bases it ends up with, and handed to the comp layer.</p>
+<p>Anything this does not expect – a base class change Python would refuse,
+say – raises Fallback, and the caller composites the old way instead, so
+even a comp that fails fails the same way.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="nxt.comp_plan.Fallback">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Fallback</span></span><a class="reference internal" href="_modules/nxt/comp_plan.html#Fallback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Fallback" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>The comp needs something this does not do; composite the old way.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One comp, worked out as data. See the module docstring.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.py">
+<span class="sig-name descname"><span class="pre">py</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.py" title="Link to this definition"></a></dt>
+<dd><p>The id of an existing Python class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.new_class">
+<span class="sig-name descname"><span class="pre">new_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.new_class"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.new_class" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.mro">
+<span class="sig-name descname"><span class="pre">mro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.mro"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.mro" title="Link to this definition"></a></dt>
+<dd><p>Return a type’s method resolution order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.set_bases">
+<span class="sig-name descname"><span class="pre">set_bases</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_bases</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.set_bases"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.set_bases" title="Link to this definition"></a></dt>
+<dd><p>cls.__bases__ = new_bases, as Python checks and does it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.getattr">
+<span class="sig-name descname"><span class="pre">getattr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;object</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.getattr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.getattr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.setattr">
+<span class="sig-name descname"><span class="pre">setattr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.setattr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.setattr" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.opinion">
+<span class="sig-name descname"><span class="pre">opinion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.opinion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.opinion" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.is_comp">
+<span class="sig-name descname"><span class="pre">is_comp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.is_comp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.is_comp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.lookup">
+<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.lookup" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.get_node_path">
+<span class="sig-name descname"><span class="pre">get_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.get_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.get_node_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.get_node_dirties">
+<span class="sig-name descname"><span class="pre">get_node_dirties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.get_node_dirties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.get_node_dirties" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.extend_dirty_map">
+<span class="sig-name descname"><span class="pre">extend_dirty_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concern</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.extend_dirty_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.extend_dirty_map" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.clear_node_child_cache">
+<span class="sig-name descname"><span class="pre">clear_node_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.clear_node_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.clear_node_child_cache" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.add_child_to_child_cache">
+<span class="sig-name descname"><span class="pre">add_child_to_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.add_child_to_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.add_child_to_child_cache" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.remove_child_from_child_cache">
+<span class="sig-name descname"><span class="pre">remove_child_from_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.remove_child_from_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.remove_child_from_child_cache" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.children">
+<span class="sig-name descname"><span class="pre">children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'paths'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.children" title="Link to this definition"></a></dt>
+<dd><p>CompLayer.children, unordered, returning ‘paths’ or ‘names’.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.add_node_to_comp_layer">
+<span class="sig-name descname"><span class="pre">add_node_to_comp_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_to_child_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.add_node_to_comp_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.add_node_to_comp_layer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.remove_node_from_comp_layer">
+<span class="sig-name descname"><span class="pre">remove_node_from_comp_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.remove_node_from_comp_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.remove_node_from_comp_layer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.create_spec_node">
+<span class="sig-name descname"><span class="pre">create_spec_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_proxy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.create_spec_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.create_spec_node" title="Link to this definition"></a></dt>
+<dd><p>nxt_node.create_spec_node, making a class here. layer is the comp
+layer (this plan) or a real layer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.comp_pre_proxies">
+<span class="sig-name descname"><span class="pre">comp_pre_proxies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sublayer_node_tables</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.comp_pre_proxies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.comp_pre_proxies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.create_instance_node">
+<span class="sig-name descname"><span class="pre">create_instance_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tgt_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_tgt_ns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.create_instance_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.create_instance_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.log" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.discover_proxies">
+<span class="sig-name descname"><span class="pre">discover_proxies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.discover_proxies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.discover_proxies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.find_instance_cycle">
+<span class="sig-name descname"><span class="pre">find_instance_cycle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.find_instance_cycle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.find_instance_cycle" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.break_instance_cycles">
+<span class="sig-name descname"><span class="pre">break_instance_cycles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.break_instance_cycles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.break_instance_cycles" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.get_instance_sources">
+<span class="sig-name descname"><span class="pre">get_instance_sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.get_instance_sources"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.get_instance_sources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.instance_is_possible">
+<span class="sig-name descname"><span class="pre">instance_is_possible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.instance_is_possible"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.instance_is_possible" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.sort_instances">
+<span class="sig-name descname"><span class="pre">sort_instances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deep_sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.sort_instances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.sort_instances" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.comp_proxies">
+<span class="sig-name descname"><span class="pre">comp_proxies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.comp_proxies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.comp_proxies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.add_base_class">
+<span class="sig-name descname"><span class="pre">add_base_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.add_base_class"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.add_base_class" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.replace_base_classes">
+<span class="sig-name descname"><span class="pre">replace_base_classes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.replace_base_classes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.replace_base_classes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.safe_mro_add_base_class">
+<span class="sig-name descname"><span class="pre">safe_mro_add_base_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.safe_mro_add_base_class"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.safe_mro_add_base_class" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.post_proxy_comp">
+<span class="sig-name descname"><span class="pre">post_proxy_comp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.post_proxy_comp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.post_proxy_comp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.get_cached_child_paths">
+<span class="sig-name descname"><span class="pre">get_cached_child_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.get_cached_child_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.get_cached_child_paths" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sublayer_node_tables</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.build" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.comp_plan.Plan.materialize">
+<span class="sig-name descname"><span class="pre">materialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#Plan.materialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.Plan.materialize" title="Link to this definition"></a></dt>
+<dd><p>Make the classes, each once with its final bases, and fill the
+comp layer. Returns {class id: class}.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.comp_plan.engine_in_use">
+<span class="sig-name descname"><span class="pre">engine_in_use</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#engine_in_use"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.engine_in_use" title="Link to this definition"></a></dt>
+<dd><p>What composites here: ‘native’, ‘plan’ or ‘python’, and why when it
+is not the default, for nxt –version.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.comp_plan.build">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.build" title="Link to this definition"></a></dt>
+<dd><p>Composite as data: ‘native’ with the native module, the default,
+or ‘plan’ in Python, see ENGINE_ENV_VAR. Returns the comp’s counts, or
+None for the caller to composite the old way, as it does when asked to
+or when there is no native module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.comp_plan.native_build">
+<span class="sig-name descname"><span class="pre">native_build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/comp_plan.html#native_build"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.comp_plan.native_build" title="Link to this definition"></a></dt>
+<dd><p>The comp, worked out by the native module. Raises Fallback when it
+can’t, or there is no native module.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.cli.html" class="btn btn-neutral float-left" title="nxt.cli module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.constants.html" class="btn btn-neutral float-right" title="nxt.constants module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

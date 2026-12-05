@@ -55,6 +55,14 @@
 </li>
                                     
 <li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
     <a href="../concepts/" class="dropdown-item">Concepts</a>
 </li>
                                     
@@ -96,7 +104,7 @@
                                 <a href="../extensions/" class="nav-link">Extensions</a>
                             </li>
                             <li class="nav-item">
-                                <a href="../api/index.html" class="nav-link">API</a>
+                                <a href="../api/" class="nav-link">API</a>
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
@@ -258,6 +266,20 @@ changing the graph. Take the folder out of <code>NXT_FILE_ROOTS</code> to go bac
 To always use one particular file, reference it by an absolute path, or
 by a path built from an environment variable.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Picked files under a root are stored short</p>
+<p>Once <code>NXT_FILE_ROOTS</code> is set, by an <a href="../extensions/#env-files">env file</a>
+or any other way, a file you pick in a file browser that sits under one
+of the roots is stored relative to that root, as <code>lib/shared_steps.nxt</code>,
+not as its full path. This is so for everyone with <code>NXT_FILE_ROOTS</code> set,
+whether or not they use env files: before, a picked file was always
+stored whole. A file in a folder that an env file variable names is
+stored from that variable, as <code>$PROJECT_GRAPHS/rig.nxt</code>. The short path
+is only used when it resolves back to the file you picked, and it keeps
+the folders you picked it through: picked as <code>current/rig.nxt</code>, with
+<code>current</code> a link to <code>v12</code>, it stays <code>current/rig.nxt</code>. Type the full
+path in the Reference Editor to store that instead.</p>
+</div>
 <p>The <a href="../editor/#reference-editor">Reference Editor</a> shows where each reference
 resolves on this machine with its resolved toggle, and the tooltip on a row
 says where nxt looked.</p>
@@ -311,8 +333,34 @@ Editor draws such references in red.</p>
 <p>Data comes from the hierarchical parent as well as the instance source, with hierarchical parent  having final word. Instance execution order is defined by the hierarchical parent.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>If a node instances itself, or any ancestor or descendants, it will crash. It's best (because that's all thats possible) to only instance from other hierarchies or sibling nodes</p>
-</div></div>
+<p>A node cannot instance itself, or any of its ancestors or descendants. When an instance path leads back round like that, nxt logs the loop and ignores that instance path, keeping what is saved, rather than hanging. It's best to only instance from other hierarchies or sibling nodes.</p>
+</div>
+<p>When you parent a node somewhere else, its path changes. nxt_core can
+update the instance paths on the target layer that pointed at it, or at
+anything under it, so they land on the same nodes
+(<code>retarget_instance_paths</code>). Absolute paths follow the move, and relative
+paths stay relative.</p>
+<h3 id="parenting-an-instanced-node">Parenting an instanced node</h3>
+<p>When you parent a node that other nodes instance, or a node under it,
+the instance paths in the layer that point at it are changed to its new
+path, so its instances keep instancing it. A relative instance path stays
+relative. Undo puts them back. To leave instance paths as they are, turn
+off <strong>Update Instance Paths on Parent</strong> in <strong>Edit &gt; Preferences &gt;
+Editing</strong>.</p>
+<h3 id="sub-graph-nodes">Sub-graph nodes</h3>
+<p>A sub-graph node runs another graph: it instances <code>/_sub_graph</code> from the
+builtin <code>sub_graphs.nxt</code> graph (<strong>File &gt; Reference Builtin Graph</strong>) and
+names the graph in its <code>_graph_path</code> attribute. Each of its own
+attributes is given to that graph as an attribute of its world node.</p>
+<ul>
+<li><strong>Open Sub-graph</strong> (<code>Ctrl+Shift+G</code>), on the node's right click menu,
+  opens the graph it runs in a new tab. A path that is not absolute is
+  looked for beside the graph you have open.</li>
+<li>The Property Editor lists the attributes on the sub-graph's world node
+  that the node does not set, as <strong>4.Graph</strong> rows, in italics with the
+  graph as their source. Set one's value to give the node its own, and
+  click its source to open the graph.</li>
+</ul></div>
             </div>
         </div>
 

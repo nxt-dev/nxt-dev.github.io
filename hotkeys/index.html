@@ -55,6 +55,14 @@
 </li>
                                     
 <li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
     <a href="../concepts/" class="dropdown-item">Concepts</a>
 </li>
                                     
@@ -96,7 +104,7 @@
                                 <a href="../extensions/" class="nav-link">Extensions</a>
                             </li>
                             <li class="nav-item">
-                                <a href="../api/index.html" class="nav-link">API</a>
+                                <a href="../api/" class="nav-link">API</a>
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
@@ -208,7 +216,13 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="hotkeys">Hotkeys</h1>
-<p>Every action below can be given a new shortcut in the Hotkey Editor (<strong>Window &gt; Hotkey Editor</strong>).</p>
+<p>Every action below can be given a new shortcut in <strong>Edit &gt; Preferences &gt;
+Hotkeys</strong> (<strong>Window &gt; Hotkey Editor</strong> opens it there). Click an action's
+hotkey and press the keys you want; <strong>Clear</strong> takes it off and <strong>Reset</strong>
+puts back the default. A <strong>Global</strong> hotkey works anywhere in the window,
+so no other hotkey can be the same as one. The search at the top of
+Preferences finds a hotkey by its name or its keys.</p>
+<p><img alt="Hotkeys in Preferences" src="../images/preferences_hotkeys.png" /></p>
 <h2 id="application-actions">Application Actions</h2>
 <table>
 <thead>
@@ -288,7 +302,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Hotkey Editor</td>
-<td style="text-align: center;">Toggle the hotkey editor widget.</td>
+<td style="text-align: center;">Open Preferences at Hotkeys, every action's keyboard shortcut.</td>
 <td style="text-align: left;">Hotkey Editor</td>
 <td style="text-align: center;"></td>
 </tr>
@@ -322,8 +336,32 @@
 <td style="text-align: left;">Find and Open Graph</td>
 <td style="text-align: center;">Ctrl+P</td>
 </tr>
+<tr>
+<td style="text-align: left;">Preferences...</td>
+<td style="text-align: center;">Every preference you can set, by section, with what each does. Changes are made straight away.</td>
+<td style="text-align: left;">Preferences...</td>
+<td style="text-align: center;">Ctrl+,</td>
+</tr>
+<tr>
+<td style="text-align: left;">Update Tokens on Attr Rename</td>
+<td style="text-align: center;">When on, renaming an attribute also renames the tokens in its layer that use it, such as ${attr} and ${/node.attr}, so they keep working. Attributes of the same name on other nodes are left alone.</td>
+<td style="text-align: left;">Update Tokens on Attr Rename</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Update Instance Paths on Parent</td>
+<td style="text-align: center;">When on, parenting nodes also updates the instance paths in the layer that point at them, or at anything under them, so their instances follow. Relative paths stay relative.</td>
+<td style="text-align: left;">Update Instance Paths on Parent</td>
+<td style="text-align: center;"></td>
+</tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">New Graph from the tabs</p>
+<p>The <strong>+</strong> after the open graphs' tabs, or a double click on the empty
+bar beside them, does the same as New Graph, with whatever shortcut
+New Graph has. See <a href="../editor/#tabs">Tabs</a>.</p>
+</div>
 <h2 id="alignment">Alignment</h2>
 <table>
 <thead>
@@ -340,6 +378,60 @@
 <td style="text-align: center;">Toggles grid snapping while moving nodes.</td>
 <td style="text-align: left;">Toggle snap to grid</td>
 <td style="text-align: center;">Ctrl+G</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Left</td>
+<td style="text-align: center;">Line the selected nodes and points up on the left most one.</td>
+<td style="text-align: left;">Align Left</td>
+<td style="text-align: center;">Shift+A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Center</td>
+<td style="text-align: center;">Line the selected nodes and points up on a line down the middle of them.</td>
+<td style="text-align: left;">Align Center</td>
+<td style="text-align: center;">Alt+Shift+S</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Right</td>
+<td style="text-align: center;">Line the selected nodes and points up on the right most one.</td>
+<td style="text-align: left;">Align Right</td>
+<td style="text-align: center;">Shift+D</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Top</td>
+<td style="text-align: center;">Line the selected nodes and points up on the top most one.</td>
+<td style="text-align: left;">Align Top</td>
+<td style="text-align: center;">Shift+W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Middle</td>
+<td style="text-align: center;">Line the selected nodes and points up on a line across the middle of them.</td>
+<td style="text-align: left;">Align Middle</td>
+<td style="text-align: center;">Alt+Shift+W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Align Bottom</td>
+<td style="text-align: center;">Line the selected nodes and points up on the bottom most one.</td>
+<td style="text-align: left;">Align Bottom</td>
+<td style="text-align: center;">Shift+S</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distribute Horizontally</td>
+<td style="text-align: center;">Space the selected nodes and points out evenly from left to right, leaving the ends where they are.</td>
+<td style="text-align: left;">Distribute Horizontally</td>
+<td style="text-align: center;">Alt+Shift+A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distribute Vertically</td>
+<td style="text-align: center;">Space the selected nodes and points out evenly from top to bottom, leaving the ends where they are.</td>
+<td style="text-align: left;">Distribute Vertically</td>
+<td style="text-align: center;">Alt+Shift+D</td>
+</tr>
+<tr>
+<td style="text-align: left;">Layout Nodes</td>
+<td style="text-align: center;">Arrange the selected top level nodes, or every one when none are selected, by the order they run in: each exec chain left to right, with its branches stacked below.</td>
+<td style="text-align: left;">Layout Nodes</td>
+<td style="text-align: center;">Shift+L</td>
 </tr>
 </tbody>
 </table>
@@ -372,8 +464,29 @@
 <td style="text-align: left;">Toggle cached view</td>
 <td style="text-align: center;">E</td>
 </tr>
+<tr>
+<td style="text-align: left;">Meta Data Mode</td>
+<td style="text-align: center;">While on, moving nodes and collapsing or expanding them is written to the target layer's meta data, rather than the top layer's, and the Layer Manager underlines the layers with meta data for the selected nodes. Remove Meta Data from Target Layer, on the node menu, takes it off. Each tab has its own.</td>
+<td style="text-align: left;">Move, collapse and expand nodes on the target layer</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Remove Meta Data from Target Layer</td>
+<td style="text-align: center;">Takes the selected nodes' positions and collapse states off the target layer, so the graph shows the next strongest layer's.</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+</tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Typing in a list finds rows</p>
+<p>Q, W and E work from anywhere in the window, except while you are
+typing. In a text field or the Property Editor's attribute table,
+letters go to what has focus: in a table, typing
+jumps to the row starting with what you typed. Shortcuts with <code>Ctrl</code> or
+<code>Alt</code>, and any you give the Property Editor's own actions, still work
+there.</p>
+</div>
 <h2 id="graph">Graph</h2>
 <table>
 <thead>
@@ -402,6 +515,48 @@
 <td style="text-align: center;">Frames the selected node.</td>
 <td style="text-align: left;">Frame selected node</td>
 <td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: left;">Isolate Selected</td>
+<td style="text-align: center;">Shows only the selected nodes in this graph, with the nodes under them and the parents they are in, and hides the rest until it is chosen again. Only what the graph shows changes: nothing is hidden on a layer, run differently or saved.</td>
+<td style="text-align: left;">Show only the selected nodes and their hierarchy, or everything again</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td style="text-align: left;">Add Bookmark...</td>
+<td style="text-align: center;">Save the part of the graph in view under a name, to go back to from the Bookmarks menu. Saved with the graph.</td>
+<td style="text-align: left;">Bookmark this view of the graph</td>
+<td style="text-align: center;">Ctrl+B</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go to Bookmark 1</td>
+<td style="text-align: center;">Show the part of the graph saved as the graph's bookmark number 1.</td>
+<td style="text-align: left;">Go to Bookmark 1</td>
+<td style="text-align: center;">Ctrl+1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go to Bookmark 2</td>
+<td style="text-align: center;">Show the part of the graph saved as the graph's bookmark number 2.</td>
+<td style="text-align: left;">Go to Bookmark 2</td>
+<td style="text-align: center;">Ctrl+2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go to Bookmark 3</td>
+<td style="text-align: center;">Show the part of the graph saved as the graph's bookmark number 3.</td>
+<td style="text-align: left;">Go to Bookmark 3</td>
+<td style="text-align: center;">Ctrl+3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go to Bookmark 4</td>
+<td style="text-align: center;">Show the part of the graph saved as the graph's bookmark number 4.</td>
+<td style="text-align: left;">Go to Bookmark 4</td>
+<td style="text-align: center;">Ctrl+4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frame All on Open</td>
+<td style="text-align: center;">When on, a graph is framed to show all of its nodes when it is first shown, never zoomed in past 100%. When off, it is shown at the origin. On by default.</td>
+<td style="text-align: left;">Frame all nodes when a graph is opened</td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Display No Attrs</td>
@@ -507,6 +662,9 @@
 </tr>
 </tbody>
 </table>
+<p>Hold <code>Space</code> and drag with the left mouse button to pan the graph, as a
+middle button drag does. It is a mouse action rather than a shortcut, so it
+is not in Hotkeys; see <a href="../editor/#moving-around">Moving around</a>.</p>
 <h2 id="layers">Layers</h2>
 <table>
 <thead>
@@ -630,7 +788,7 @@
 <tr>
 <td style="text-align: left;">Select All Nodes</td>
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Select All Nodes</td>
+<td style="text-align: left;">Select all nodes</td>
 <td style="text-align: center;">Ctrl+A</td>
 </tr>
 <tr>
@@ -703,6 +861,18 @@
 <td style="text-align: left;">Revert Node</td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Revert Node</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Open Sub-graph</td>
+<td style="text-align: center;">Open the graph the selected sub-graph node runs, named in its _graph_path, in a new tab.</td>
+<td style="text-align: left;">Open Sub-graph</td>
+<td style="text-align: center;">Ctrl+Shift+G</td>
+</tr>
+<tr>
+<td style="text-align: left;">Push Positions to Target Layer</td>
+<td style="text-align: center;">Write where the selected nodes are now onto the target layer, so it keeps this layout without the layers above it.</td>
+<td style="text-align: left;">Push Positions to Target Layer</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -820,8 +990,26 @@
 <td style="text-align: left;">Revert Attribute</td>
 <td style="text-align: center;"></td>
 </tr>
+<tr>
+<td style="text-align: left;">Copy Attributes</td>
+<td style="text-align: center;">Copy the selected attributes, with their values, types and comments, to paste onto other nodes.</td>
+<td style="text-align: left;">Copy Attributes</td>
+<td style="text-align: center;">Ctrl+C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paste Attributes</td>
+<td style="text-align: center;">Add the copied attributes to the selected node(s) on the target layer, or set them where a node already has them.</td>
+<td style="text-align: left;">Paste Attributes</td>
+<td style="text-align: center;">Ctrl+V</td>
+</tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Property Editor shortcuts apply while it has focus</p>
+<p><code>Ctrl+C</code> and <code>Ctrl+V</code> copy and paste attributes while the Property
+Editor has focus, and copy and paste nodes in the graph. In a text
+field they copy and paste text as usual.</p>
+</div>
 <h2 id="node-comment">Node Comment</h2>
 <table>
 <thead>
@@ -928,6 +1116,12 @@
 <td style="text-align: left;">Clear All Breakpoints</td>
 <td style="text-align: center;"></td>
 <td style="text-align: left;">Clear All Breakpoints</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ignore Breakpoints</td>
+<td style="text-align: center;">Runs go straight through every breakpoint while this is on. The breakpoints are kept.</td>
+<td style="text-align: left;">Ignore Breakpoints</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
@@ -1130,6 +1324,30 @@
 <td style="text-align: center;">Ctrl+D</td>
 </tr>
 <tr>
+<td style="text-align: left;">Fold Block</td>
+<td style="text-align: center;">Fold away the indented block the cursor is in.</td>
+<td style="text-align: left;">Fold Block</td>
+<td style="text-align: center;">Ctrl+Shift+[</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unfold Block</td>
+<td style="text-align: center;">Show the block folded away behind the line the cursor is on.</td>
+<td style="text-align: left;">Unfold Block</td>
+<td style="text-align: center;">Ctrl+Shift+]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fold All</td>
+<td style="text-align: center;">Fold away every indented block.</td>
+<td style="text-align: left;">Fold All</td>
+<td style="text-align: center;">Ctrl+K, Ctrl+0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unfold All</td>
+<td style="text-align: center;">Show every folded block.</td>
+<td style="text-align: left;">Unfold All</td>
+<td style="text-align: center;">Ctrl+K, Ctrl+J</td>
+</tr>
+<tr>
 <td style="text-align: left;">Complete Word</td>
 <td style="text-align: center;">Offer completions for the word being typed.</td>
 <td style="text-align: left;">Complete Word</td>
@@ -1148,7 +1366,8 @@
 <p>The code editor's shortcuts only apply while the code editor has focus, and while it does they take
 precedence: <code>Ctrl+F</code>, <code>Ctrl+G</code> and <code>Ctrl+D</code> find in code, go to a line and expand the selection there,
 and open the graph wide find, toggle grid snapping and duplicate nodes everywhere else.
-The completion sources are toggled from <strong>Options &gt; Autocomplete</strong>; see
+The completion sources are toggled from <strong>Autocomplete</strong> in the code
+editor's right-click menu, or in Preferences; see
 <a href="../editor/#completion">Completion</a>.</p>
 <p><code>Ctrl+click</code> on a <code>${}</code> token, which selects the node the token reads
 from, is a mouse action rather than a shortcut, so it is not listed here;

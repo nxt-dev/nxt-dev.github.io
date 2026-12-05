@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Optional Components - NXT User Docs</title>
+        <link href="../css/bootstrap.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/tomorrow-night.min.css">
+
+        <script src="../js/bootstrap.bundle.min.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/python.min.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href=".." aria-label="NXT User Docs, home">
+                    <img class="navbar-logo" src="../img/nxt_white.svg" alt="" height="24">
+                    <span>User Docs</span>
+                </a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../whats_new/" class="nav-link">What's New</a>
+                            </li>
+                            <li class="nav-item dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Getting Started</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../install/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Optional Components</a>
+</li>
+                                    
+<li>
+    <a href="../concepts/" class="dropdown-item">Concepts</a>
+</li>
+                                    
+<li>
+    <a href="../tutorials/" class="dropdown-item">Tutorials</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../editor/" class="dropdown-item">Using the Editor</a>
+</li>
+                                    
+<li>
+    <a href="../graphs/" class="dropdown-item">Graphs and Nodes</a>
+</li>
+                                    
+<li>
+    <a href="../composition/" class="dropdown-item">Layers and References</a>
+</li>
+                                    
+<li>
+    <a href="../file_format/" class="dropdown-item">File Format and Design</a>
+</li>
+                                    
+<li>
+    <a href="../hotkeys/" class="dropdown-item">Hotkeys</a>
+</li>
+                                    
+<li>
+    <a href="../workflows/" class="dropdown-item">Workflows</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../extensions/" class="nav-link">Extensions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../api/" class="nav-link">API</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../about/" class="dropdown-item">About</a>
+</li>
+                                    
+<li>
+    <a href="../license/" class="dropdown-item">License</a>
+</li>
+                                    
+<li>
+    <a href="https://github.com/nxt-dev/" target="_blank" class="dropdown-item">GitHub</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav navbar-tools">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Search" aria-label="Search">
+                                <i class="fa fa-search"></i><span class="nav-label"> Search</span>
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" title="Previous: Running Headless" href="../headless/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i><span class="nav-label"> Previous</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" title="Next: Concepts" href="../concepts/" class="nav-link">
+                                    <span class="nav-label">Next </span><i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+
+                        <li class="nav-item nav-divider" aria-hidden="true"></li>
+                        <li class="nav-item">
+                            <a href="https://github.com/nxt-dev" class="nav-link nav-github" target="_blank" rel="noopener" title="NXT on GitHub" aria-label="NXT on GitHub (opens in new tab)">
+                                <i class="fa-brands fa-github"></i><span class="nav-github-label"> GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#optional-components" class="nav-link">Optional Components</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#for-artists" class="nav-link">For artists</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#where-they-go" class="nav-link">Where they go</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#for-studios" class="nav-link">For studios</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#environment-variables" class="nav-link">Environment variables</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="optional-components">Optional Components</h1>
+<p>Some parts of nxt are optional extras, installed when you want them rather
+than with nxt itself:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">What it is for</th>
+<th style="text-align: left;">Needed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python Analysis (jedi)</td>
+<td style="text-align: left;">Smarter code completion: what a call returns, what a variable holds. See <a href="../editor/#python-analysis-with-jedi">Python analysis with jedi</a>.</td>
+<td style="text-align: left;">Every host, and standalone. Optional.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qt (PySide6)</td>
+<td style="text-align: left;">The toolkit the editor window is built with.</td>
+<td style="text-align: left;">Blender and Unreal, which ship no Qt. Maya and a standalone install already have it.</td>
+</tr>
+</tbody>
+</table>
+<p>They install into a folder of nxt's own, never into the host's Python, so
+they need no admin rights, survive host updates, and can be shared by a
+whole studio.</p>
+<h2 id="for-artists">For artists</h2>
+<p><img alt="Edit &gt; Preferences &gt; Optional Components" src="../images/optional_components.png" /></p>
+<p>Open <strong>Edit &gt; Preferences &gt; Optional Components</strong> in the editor. Each component has
+a card saying whether it is installed, and one button for what to do next:</p>
+<ul>
+<li><strong>Install</strong> downloads it and sets it up. The editor keeps working while it
+  does; <strong>Details</strong> shows what is happening, and <strong>Cancel</strong> stops it.</li>
+<li><strong>Update</strong> appears when the installed version is not one this nxt works
+  with.</li>
+<li><strong>Remove</strong> takes it out again.</li>
+</ul>
+<p>jedi is used as soon as it is installed, with no restart. If you pick
+<strong>Python Analysis (jedi)</strong> (under <strong>Autocomplete</strong> in the code
+editor's right-click menu, or in <strong>Edit &gt; Preferences &gt; Code Editor</strong>)
+before installing
+it, nxt offers to install it for you.</p>
+<p>Qt can't be installed from the editor in Blender or Unreal, because the
+editor needs it to open. Use <strong>Install Qt (PySide6)</strong> in the host's nxt menu
+the first time, as described in <a href="../install/#qt-for-blender-and-unreal">Installation</a>.
+After that the dialog shows it, and offers <strong>Update</strong> when a newer nxt needs
+a different version; the update finishes the next time the host starts.</p>
+<p>A card can also say:</p>
+<ul>
+<li><strong>Managed by your studio</strong>: your studio installed it in a shared folder.
+  There is nothing to do.</li>
+<li><strong>Not needed here</strong>: the host already has it, as Maya has Qt.</li>
+<li><strong>Installed</strong> with no button: it came with your Python install, for
+  example from <code>pip install nxt-editor[completion]</code>.</li>
+</ul>
+<p>When something needs an update, the editor says so once in the status bar
+at the bottom of the window, with a link to the dialog.</p>
+<h2 id="where-they-go">Where they go</h2>
+<pre><code>~/nxt/deps/pure            jedi, and anything else that is pure Python
+~/nxt/deps/py311           Qt for Python 3.11 hosts
+~/nxt/deps/py313           Qt for Python 3.13 hosts
+~/nxt/deps/py311-crt14.29  Qt for Blender 4.2 to 4.5 on Windows
+</code></pre>
+<p>Pure Python components work in every host, so one copy serves them all. Qt
+has compiled code, which only loads in the Python version it was built
+for, so it gets a folder per version. Blender 4.2 to 4.5 on Windows ship an
+older Microsoft C++ runtime that the newest PySide6 crashes on, so they get
+PySide6 6.10 in a folder of their own.</p>
+<p><strong>Open folder</strong> on each card shows where it is.</p>
+<h2 id="for-studios">For studios</h2>
+<h3 id="a-shared-folder">A shared folder</h3>
+<p>Set <code>NXT_DEPS</code> to a shared folder, and nxt looks there first, on every
+machine. Install the components into it once and artists never have to:
+their dialog shows them as <strong>Managed by your studio</strong>.</p>
+<p>If artists can't write to the folder, anything it is missing installs into
+their own <code>~/nxt/deps</code> instead, and what the studio provides still wins.
+If they can write to it, installing from the dialog fills the shared folder
+for everyone.</p>
+<p>To fill it, run pip with each host's Python, into the folder names above:</p>
+<pre><code>&lt;any python&gt;       -m pip install --target &lt;shared&gt;/pure          &quot;jedi&gt;=0.19,&lt;0.21&quot;
+&lt;unreal python&gt;    -m pip install --target &lt;shared&gt;/py311         &quot;pyside6-essentials&gt;=6,&lt;6.12&quot;
+&lt;blender 5 python&gt; -m pip install --target &lt;shared&gt;/py313         &quot;pyside6-essentials&gt;=6,&lt;6.12&quot;
+&lt;blender 4 python&gt; -m pip install --target &lt;shared&gt;/py311-crt14.29 &quot;pyside6-essentials&gt;=6,&lt;6.11&quot;
+</code></pre>
+<p>or, with <code>NXT_DEPS</code> set, let nxt do it with each host's Python:</p>
+<pre><code>&lt;host python&gt; &lt;nxt_editor&gt;/integration/optional_deps.py install jedi
+&lt;host python&gt; &lt;nxt_editor&gt;/integration/optional_deps.py status
+</code></pre>
+<h3 id="without-internet-access">Without internet access</h3>
+<p>Set <code>NXT_DEPS_WHEELS</code> to a folder of wheel files, and every install, from the
+dialog or a host's menu, comes from that folder and nothing else. The dialog
+says <strong>Installing from ..., offline</strong>. Several folders can be given,
+separated by <code>;</code> on Windows and <code>:</code> elsewhere.</p>
+<p>Make the folder on a machine that has internet access with <code>pip download</code>:</p>
+<pre><code>pip download -d &lt;wheels&gt; &quot;jedi&gt;=0.19,&lt;0.21&quot;
+
+pip download -d &lt;wheels&gt; --only-binary=:all: --platform win_amd64 --python-version 3.11 &quot;pyside6-essentials&gt;=6,&lt;6.12&quot;
+pip download -d &lt;wheels&gt; --only-binary=:all: --platform win_amd64 --python-version 3.13 &quot;pyside6-essentials&gt;=6,&lt;6.12&quot;
+pip download -d &lt;wheels&gt; --only-binary=:all: --platform win_amd64 --python-version 3.11 &quot;pyside6-essentials&gt;=6,&lt;6.11&quot;
+</code></pre>
+<p>jedi is pure Python, so one download serves every host and platform. For
+PySide6, download one set per platform your hosts run on (<code>win_amd64</code>,
+<code>manylinux_2_34_x86_64</code> or <code>macosx_13_0_universal2</code>) and per Python version
+they use.</p>
+<h2 id="environment-variables">Environment variables</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NXT_DEPS</code></td>
+<td style="text-align: left;">A folder to look in first, and install to when it can be written to. Default: <code>~/nxt/deps</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NXT_QT_DEPS</code></td>
+<td style="text-align: left;">The older name for <code>NXT_DEPS</code>, from when only Qt was installed this way. Still read when <code>NXT_DEPS</code> is not set.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NXT_DEPS_WHEELS</code></td>
+<td style="text-align: left;">One or more folders of wheel files. Installs come only from there, with no internet access needed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NXT_USER_DIR</code></td>
+<td style="text-align: left;">nxt's user folder. When set, the default is <code>$NXT_USER_DIR/deps</code> rather than <code>~/nxt/deps</code>.</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+                <p>2022 NXT Authors</p>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js" defer></script>
+        <script src="../search/main.js" defer></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

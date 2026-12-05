@@ -1,20 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.plugins.file_fallbacks module &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -42,18 +43,20 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
-<li class="toctree-l4 current"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.plugins.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.plugins.html#module-nxt.plugins">Module contents</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.test.html">nxt.test package</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -72,7 +75,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
           <li class="breadcrumb-item"><a href="nxt.plugins.html">nxt.plugins package</a></li>
       <li class="breadcrumb-item active">nxt.plugins.file_fallbacks module</li>
@@ -86,20 +88,20 @@
            <div itemprop="articleBody">
              
   <section id="module-nxt.plugins.file_fallbacks">
-<span id="nxt-plugins-file-fallbacks-module"></span><h1>nxt.plugins.file_fallbacks module<a class="headerlink" href="#module-nxt.plugins.file_fallbacks" title="Permalink to this headline"></a></h1>
+<span id="nxt-plugins-file-fallbacks-module"></span><h1>nxt.plugins.file_fallbacks module<a class="headerlink" href="#module-nxt.plugins.file_fallbacks" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.detect_filepath_token">
-<span class="sig-name descname"><span class="pre">detect_filepath_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_filepath_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_filepath_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">detect_filepath_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_filepath_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_filepath_token" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.detect_file_list_token">
-<span class="sig-name descname"><span class="pre">detect_file_list_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_file_list_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_file_list_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">detect_file_list_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_file_list_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_file_list_token" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.resolve_filepath_token">
-<span class="sig-name descname"><span class="pre">resolve_filepath_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_filepath_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_filepath_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">resolve_filepath_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_filepath_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_filepath_token" title="Link to this definition"></a></dt>
 <dd><p>Custom resolver for <cite>file::</cite> tokens. Can resolve multiple file tokens
 in a single attr value. The initial raw value is NOT retrieved from the
 node again as fallbacks happen.</p>
@@ -126,17 +128,17 @@ token has been stripped off).
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.resolve_filelist_token">
-<span class="sig-name descname"><span class="pre">resolve_filelist_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_filelist_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_filelist_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">resolve_filelist_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_filelist_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_filelist_token" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.resolve_file_list_token">
-<span class="sig-name descname"><span class="pre">resolve_file_list_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_file_list_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_file_list_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">resolve_file_list_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_file_list_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_file_list_token" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.resolve_file_token_with_fallbacks">
-<span class="sig-name descname"><span class="pre">resolve_file_token_with_fallbacks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_file_token_with_fallbacks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_file_token_with_fallbacks" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">resolve_file_token_with_fallbacks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_file_token_with_fallbacks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_file_token_with_fallbacks" title="Link to this definition"></a></dt>
 <dd><p>Given a node, who’s attr_name has a value only containing a file
 token we will fall back through all possible historical comps until
 we bottom out or find a valid file path.
@@ -150,12 +152,12 @@ we bottom out or find a valid file path.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.generate_historical_values">
-<span class="sig-name descname"><span class="pre">generate_historical_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#generate_historical_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.generate_historical_values" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_historical_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#generate_historical_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.generate_historical_values" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.historical_resolve_file_ref">
-<span class="sig-name descname"><span class="pre">historical_resolve_file_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">historical_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#historical_resolve_file_ref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.historical_resolve_file_ref" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">historical_resolve_file_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">historical_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#historical_resolve_file_ref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.historical_resolve_file_ref" title="Link to this definition"></a></dt>
 <dd><p>Attempts to resolve a file token in the attribute
 specified at the historical depth given. See <cite>Stage.infer_lower_comp</cite> for
 more details on comping at a historical depth. This method is not
@@ -173,7 +175,7 @@ comp layer, that the historical comp should be built at.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.historical_resolve_attr_ref">
-<span class="sig-name descname"><span class="pre">historical_resolve_attr_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">historical_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#historical_resolve_attr_ref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.historical_resolve_attr_ref" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">historical_resolve_attr_ref</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">active_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">historical_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#historical_resolve_attr_ref"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.historical_resolve_attr_ref" title="Link to this definition"></a></dt>
 <dd><p>Attempts to resolve an attr ref token at the historical depth given.
 See <cite>Stage.infer_lower_comp</cite> for more details on comping at a historical
 depth. This method IS recursive, BUT only checks the exact historical
@@ -190,7 +192,7 @@ comp layer, that the historical comp should be built at.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.iter_env_roots">
-<span class="sig-name descname"><span class="pre">iter_env_roots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">only_exsiting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#iter_env_roots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.iter_env_roots" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">iter_env_roots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">only_exsiting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#iter_env_roots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.iter_env_roots" title="Link to this definition"></a></dt>
 <dd><p>Yield the roots in NXT_FILE_ROOTS, skipping any that do not exist.</p>
 <p>Resolving one build’s file tokens calls this tens of thousands of times,
 and it used to stat every root every time. The usable roots are cached
@@ -204,7 +206,7 @@ from the wrong folder was skipped for good.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.file_root_fallback">
-<span class="sig-name descname"><span class="pre">file_root_fallback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#file_root_fallback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.file_root_fallback" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">file_root_fallback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#file_root_fallback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.file_root_fallback" title="Link to this definition"></a></dt>
 <dd><p>Test a given filepath against the list of possible root paths
 specified in the env var NXT_FILE_ROOTS.
 :param filepath: string of file path
@@ -214,13 +216,33 @@ roots fail.
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.file_root_compact">
+<span class="sig-name descname"><span class="pre">file_root_compact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#file_root_compact"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.file_root_compact" title="Link to this definition"></a></dt>
+<dd><p>A file under one of NXT_FILE_ROOTS, written relative to that root.</p>
+<p>What file_root_fallback undoes: the path this returns is found again
+from any machine whose roots hold the file, wherever they are.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – path of an existing file</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>forward slashed path relative to the first root the file is
+under, or an empty string when it is under none</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.detect_path_token">
-<span class="sig-name descname"><span class="pre">detect_path_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_path_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_path_token" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">detect_path_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#detect_path_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.detect_path_token" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.plugins.file_fallbacks.resolve_path_token_in_roots">
-<span class="sig-name descname"><span class="pre">resolve_path_token_in_roots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_path_token_in_roots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_path_token_in_roots" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">resolve_path_token_in_roots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaned</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/plugins/file_fallbacks.html#resolve_path_token_in_roots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.plugins.file_fallbacks.resolve_path_token_in_roots" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </section>

@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_save_as_references &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_save_as_references</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_save_as_references</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Save As somewhere else keeps a layer's relative references working.</span>
+
+<span class="sd">A reference relative to the layer's folder means a different file once the</span>
+<span class="sd">layer is saved in another folder, so the copy lost every one of them.</span>
+<span class="sd">Those references are stored again from the new folder: relative when the</span>
+<span class="sd">file is beside it, whole when not. Anything that does not depend on the</span>
+<span class="sd">layer's folder is left as written.</span>
+<span class="sd">"""</span>
+<span class="c1"># Builtin</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_io</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">file_fallbacks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+
+<div class="viewcode-block" id="write_graph">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.write_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_graph</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">alias</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">(),</span> <span class="n">overrides</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="n">alias</span><span class="p">,</span>
+            <span class="s1">'references'</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">references</span><span class="p">),</span> <span class="s1">'nodes'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'/'</span> <span class="o">+</span> <span class="n">alias</span><span class="p">:</span> <span class="p">{}}}</span>
+    <span class="k">if</span> <span class="n">overrides</span><span class="p">:</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">'comp_overrides'</span><span class="p">]</span> <span class="o">=</span> <span class="n">overrides</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">file_object</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SaveAsKeepsReferences</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="c1"># Resolved, since nxt writes resolved paths and a temp folder</span>
+        <span class="c1"># can have a short name on Windows.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_save_as_'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">graph_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'graph'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'copy'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'root'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beside</span> <span class="o">=</span> <span class="n">write_graph</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_dir</span><span class="p">,</span> <span class="s1">'beside.nxt'</span><span class="p">),</span>
+                                  <span class="s1">'beside'</span><span class="p">)</span>
+        <span class="n">write_graph</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span><span class="p">,</span> <span class="s1">'lib.nxt'</span><span class="p">),</span> <span class="s1">'lib'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">absolute</span> <span class="o">=</span> <span class="n">write_graph</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'abs.nxt'</span><span class="p">),</span> <span class="s1">'abs'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">references</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'beside.nxt'</span><span class="p">,</span> <span class="s1">'lib.nxt'</span><span class="p">,</span>
+                           <span class="bp">self</span><span class="o">.</span><span class="n">absolute</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span>
+                           <span class="s1">'missing.nxt'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span> <span class="o">=</span> <span class="n">write_graph</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_dir</span><span class="p">,</span> <span class="s1">'top.nxt'</span><span class="p">),</span> <span class="s1">'top'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">,</span>
+            <span class="n">overrides</span><span class="o">=</span><span class="p">{</span><span class="s1">'beside.nxt'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'mute'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}})</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root_dir</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.save_copy">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.save_copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
+        <span class="n">copy_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span><span class="p">,</span> <span class="s1">'top.nxt'</span><span class="p">)</span>
+        <span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">copy_path</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">copy_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">stage</span><span class="p">,</span> <span class="n">copy_path</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_a_reference_beside_the_old_folder_is_stored_whole">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_a_reference_beside_the_old_folder_is_stored_whole">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_beside_the_old_folder_is_stored_whole</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beside</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'beside.nxt'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_the_copy_opens_with_its_references">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_the_copy_opens_with_its_references">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_copy_opens_with_its_references</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">copy_path</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">copy_path</span><span class="p">)</span>
+        <span class="n">aliases</span> <span class="o">=</span> <span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">alias</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'beside'</span><span class="p">,</span> <span class="s1">'lib'</span><span class="p">,</span> <span class="s1">'abs'</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">alias</span><span class="p">,</span> <span class="n">aliases</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_what_does_not_depend_on_the_folder_is_left_alone">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_what_does_not_depend_on_the_folder_is_left_alone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_what_does_not_depend_on_the_folder_is_left_alone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="c1"># Found through a root, absolute, and missing.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'lib.nxt'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">absolute</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'missing.nxt'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_the_order_is_kept">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_the_order_is_kept">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_order_is_kept</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">]))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'lib.nxt'</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_overrides_follow_their_reference">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_overrides_follow_their_reference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_overrides_follow_their_reference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="n">overrides</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'comp_overrides'</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'beside.nxt'</span><span class="p">,</span> <span class="n">overrides</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">({</span><span class="s1">'mute'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+                         <span class="n">overrides</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beside</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_a_plain_save_afterwards_writes_the_same">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_a_plain_save_afterwards_writes_the_same">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_plain_save_afterwards_writes_the_same</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">stage</span><span class="p">,</span> <span class="n">copy_path</span><span class="p">,</span> <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">copy_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">again</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s1">'references'</span><span class="p">],</span> <span class="n">again</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_the_original_is_untouched">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_the_original_is_untouched">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_original_is_untouched</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_copy</span><span class="p">()</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">original</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">,</span> <span class="n">original</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_saving_beside_the_original_changes_nothing">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_saving_beside_the_original_changes_nothing">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_saving_beside_the_original_changes_nothing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_dir</span><span class="p">,</span> <span class="s1">'top_v2.nxt'</span><span class="p">)</span>
+        <span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_a_copy_leaves_the_layer_as_it_was">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_a_copy_leaves_the_layer_as_it_was">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_copy_leaves_the_layer_as_it_was</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The editor's Save As writes a copy and keeps working on the</span>
+        <span class="c1"># original, so the original's references must not change.</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span>
+        <span class="n">copy_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span><span class="p">,</span> <span class="s1">'top.nxt'</span><span class="p">)</span>
+        <span class="n">layer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">copy_path</span><span class="p">,</span> <span class="n">as_copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">get_references</span><span class="p">())</span>
+        <span class="c1"># The same file, however the temp folder happens to be spelled.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">samefile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">real_path</span><span class="p">))</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">copy_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beside</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span> <span class="n">data</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">({</span><span class="s1">'mute'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="n">data</span><span class="p">[</span><span class="s1">'comp_overrides'</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">beside</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)))</span>
+        <span class="n">layer</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">original</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">references</span><span class="p">,</span> <span class="n">original</span><span class="p">[</span><span class="s1">'references'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="SaveAsKeepsReferences.test_a_file_beside_the_new_folder_stays_relative">
+<a class="viewcode-back" href="../../../nxt.test.test_save_as_references.html#nxt.test.test_save_as_references.SaveAsKeepsReferences.test_a_file_beside_the_new_folder_stays_relative">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_file_beside_the_new_folder_stays_relative</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'x.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span><span class="p">,</span> <span class="s1">'x.nxt'</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy_dir</span><span class="p">))</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

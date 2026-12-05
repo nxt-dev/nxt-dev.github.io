@@ -1,0 +1,444 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_comp_engines &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_comp_engines</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_comp_engines</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The native comp engine leaves exactly what the old one does, see</span>
+<span class="sd">comp_plan.</span>
+
+<span class="sd">Each test graph, and some generated ones that lean on the awkward parts, is</span>
+<span class="sd">composited the old way and the native way, and everything the comp leaves</span>
+<span class="sd">behind is compared, down to which strings and lists are the same object.</span>
+<span class="sd">perf/deep_parity.py does the comparing, so this runs from a checkout; it</span>
+<span class="sd">checks the Python plan engine the same way, with `plan`.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">native</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">PERF_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">HERE</span><span class="p">)),</span> <span class="s1">'perf'</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">PERF_DIR</span><span class="p">)</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">deep_parity</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">common</span><span class="w"> </span><span class="kn">import</span> <span class="n">SKIP_GRAPHS</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">deep_parity</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">PERF_DIR</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="has_native_comp">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.has_native_comp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_native_comp</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">lib</span><span class="p">,</span> <span class="s1">'comp_plan'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="EngineParity">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EngineParity</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="n">ENGINE</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Random graphs, from a seed whose graphs the old engine finishes; some</span>
+    <span class="c1"># instance loops it never finishes compositing.</span>
+    <span class="n">RANDOM_GRAPHS</span> <span class="o">=</span> <span class="mi">40</span>
+    <span class="n">SEED</span> <span class="o">=</span> <span class="mi">12</span>
+
+<div class="viewcode-block" id="EngineParity.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EngineParity.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span></div>
+
+
+<div class="viewcode-block" id="EngineParity.check">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity.check">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="n">deep_parity</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ENGINE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span> <span class="o">==</span> <span class="s1">'old raised'</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([],</span> <span class="n">problems</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="EngineParity.test_test_graphs">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity.test_test_graphs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_test_graphs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">HERE</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s1">'*.nxt'</span><span class="p">))):</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">in</span> <span class="n">SKIP_GRAPHS</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EngineParity.test_random_graphs">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineParity.test_random_graphs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_random_graphs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rnd</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SEED</span><span class="p">)</span>
+        <span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_comp_engines_'</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">RANDOM_GRAPHS</span><span class="p">):</span>
+                <span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">deep_parity</span><span class="o">.</span><span class="n">random_graph</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">rnd</span><span class="p">))</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NativeParity">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeParity">[docs]</a>
+<span class="nd">@unittest</span><span class="o">.</span><span class="n">skipUnless</span><span class="p">(</span><span class="n">deep_parity</span><span class="p">,</span> <span class="s1">'needs perf/ from a checkout'</span><span class="p">)</span>
+<span class="nd">@unittest</span><span class="o">.</span><span class="n">skipUnless</span><span class="p">(</span><span class="n">has_native_comp</span><span class="p">(),</span> <span class="s1">'no native build for this platform'</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeParity</span><span class="p">(</span><span class="n">EngineParity</span><span class="p">,</span> <span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="n">ENGINE</span> <span class="o">=</span> <span class="s1">'native'</span></div>
+
+
+
+<div class="viewcode-block" id="DefaultEngine">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DefaultEngine</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Graphs are composited the native way unless asked otherwise."""</span>
+
+<div class="viewcode-block" id="DefaultEngine.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">restore</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DefaultEngine.restore">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine.restore">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span></div>
+
+
+<div class="viewcode-block" id="DefaultEngine.engine_used">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine.engine_used">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">engine_used</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">unittest</span><span class="w"> </span><span class="kn">import</span> <span class="n">mock</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+        <span class="n">used</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">real</span> <span class="o">=</span> <span class="n">comp_plan</span><span class="o">.</span><span class="n">native_build</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">native_build</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">used</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'native'</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">real</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s1">'StageInstanceTest.nxt'</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">mock</span><span class="o">.</span><span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">comp_plan</span><span class="p">,</span> <span class="s1">'native_build'</span><span class="p">,</span> <span class="n">native_build</span><span class="p">):</span>
+            <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">used</span></div>
+
+
+<div class="viewcode-block" id="DefaultEngine.test_native_by_default">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine.test_native_by_default">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_native_by_default</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'native'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine_used</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="DefaultEngine.test_python_when_asked">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.DefaultEngine.test_python_when_asked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_python_when_asked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'python'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([],</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine_used</span><span class="p">())</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Panic">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.Panic">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Panic</span><span class="p">(</span><span class="ne">BaseException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What a Rust panic reaches Python as."""</span></div>
+
+
+
+<div class="viewcode-block" id="BrokenModule">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.BrokenModule">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrokenModule</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A native module that loads and then fails at everything."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">VERSION</span> <span class="o">=</span> <span class="n">comp_plan</span><span class="o">.</span><span class="n">NATIVE_VERSION</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="mi">0</span>
+
+<div class="viewcode-block" id="BrokenModule.comp_plan">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.BrokenModule.comp_plan">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">comp_plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">raise</span> <span class="n">Panic</span><span class="p">(</span><span class="s1">'comp'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BrokenModule.standalone_tokens">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.BrokenModule.standalone_tokens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">standalone_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calls</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">raise</span> <span class="n">Panic</span><span class="p">(</span><span class="s1">'tokens'</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NativeFails">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NativeFails</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A native module that fails, a panic included, leaves nxt working</span>
+<span class="sd">    the same in Python, says so once, and is not tried again."""</span>
+
+<div class="viewcode-block" id="NativeFails.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">lib</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">restore</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NativeFails.restore">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails.restore">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lib</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span></div>
+
+
+<div class="viewcode-block" id="NativeFails.comp_paths">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails.comp_paths">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">comp_paths</span><span class="p">():</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s1">'StageInstanceTest.nxt'</span><span class="p">)</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">comp</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">_nodes_path_as_key</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NativeFails.test_compositing_falls_back_to_python">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails.test_compositing_falls_back_to_python">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_compositing_falls_back_to_python</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp_paths</span><span class="p">()</span>
+        <span class="n">broken</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="n">BrokenModule</span><span class="p">()</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertLogs</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s1">'WARNING'</span><span class="p">)</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp_paths</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp_paths</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">broken</span><span class="o">.</span><span class="n">calls</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">logs</span><span class="o">.</span><span class="n">records</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">lib</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="NativeFails.test_finding_tokens_falls_back_to_python">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.NativeFails.test_finding_tokens_falls_back_to_python">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_finding_tokens_falls_back_to_python</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">tokens</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="s1">'a $</span><span class="si">{b}</span><span class="s1"> ${c:$</span><span class="si">{d}</span><span class="s1">} e'</span>
+        <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">tokens</span><span class="o">.</span><span class="n">get_standalone_tokens</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="n">broken</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="n">BrokenModule</span><span class="p">()</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertLogs</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s1">'WARNING'</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">tokens</span><span class="o">.</span><span class="n">get_standalone_tokens</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">tokens</span><span class="o">.</span><span class="n">get_standalone_tokens</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">broken</span><span class="o">.</span><span class="n">calls</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="EngineInUse">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EngineInUse</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""nxt --version says which engine composites, see engine_in_use."""</span>
+<div class="viewcode-block" id="EngineInUse.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">lib</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lib</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">env</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.test_python_when_asked">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.test_python_when_asked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_python_when_asked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'python'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'python (NXT_COMP_ENGINE=python)'</span><span class="p">,</span>
+                         <span class="n">comp_plan</span><span class="o">.</span><span class="n">engine_in_use</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.test_python_without_a_native_build">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.test_python_without_a_native_build">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_python_without_a_native_build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">comp_plan</span><span class="o">.</span><span class="n">engine_in_use</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'python ('</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.test_a_build_that_will_not_load_says_why">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.test_a_build_that_will_not_load_says_why">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_build_that_will_not_load_says_why</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">unittest</span><span class="w"> </span><span class="kn">import</span> <span class="n">mock</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">platform_tag</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tag</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">skipTest</span><span class="p">(</span><span class="s1">'nxt has no build for this OS'</span><span class="p">)</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_bin_'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">tag</span><span class="p">))</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">MODULE_NAME</span> <span class="o">+</span> <span class="p">(</span><span class="s1">'.pyd'</span> <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s1">'win32'</span>
+                                     <span class="k">else</span> <span class="s1">'.so'</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">broken</span><span class="p">:</span>
+            <span class="n">broken</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'not a module'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="nb">setattr</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="s1">'load_error'</span><span class="p">,</span> <span class="n">native</span><span class="o">.</span><span class="n">load_error</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">mock</span><span class="o">.</span><span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">native</span><span class="p">,</span> <span class="s1">'BIN_DIR'</span><span class="p">,</span> <span class="n">folder</span><span class="p">),</span>                 <span class="n">mock</span><span class="o">.</span><span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{</span><span class="n">native</span><span class="o">.</span><span class="n">NO_NATIVE_ENV_VAR</span><span class="p">:</span> <span class="s1">''</span><span class="p">}):</span>
+            <span class="n">native</span><span class="o">.</span><span class="n">lib</span> <span class="o">=</span> <span class="n">native</span><span class="o">.</span><span class="n">_load</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">lib</span><span class="p">)</span>
+            <span class="n">said</span> <span class="o">=</span> <span class="n">comp_plan</span><span class="o">.</span><span class="n">engine_in_use</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">said</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span>
+            <span class="s1">'python (the native build did not load: '</span><span class="p">),</span> <span class="n">said</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.test_native_by_default">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.test_native_by_default">[docs]</a>
+    <span class="nd">@unittest</span><span class="o">.</span><span class="n">skipUnless</span><span class="p">(</span><span class="n">has_native_comp</span><span class="p">(),</span> <span class="s1">'no native build here'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_native_by_default</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">comp_plan</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_COMP_ENGINE'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'native'</span><span class="p">,</span> <span class="n">comp_plan</span><span class="o">.</span><span class="n">engine_in_use</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="EngineInUse.test_the_version_says_it">
+<a class="viewcode-back" href="../../../nxt.test.test_comp_engines.html#nxt.test.test_comp_engines.EngineInUse.test_the_version_says_it">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_version_says_it</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">cli</span><span class="p">,</span> <span class="n">comp_plan</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'| Comp '</span> <span class="o">+</span> <span class="n">comp_plan</span><span class="o">.</span><span class="n">engine_in_use</span><span class="p">(),</span>
+                      <span class="n">cli</span><span class="o">.</span><span class="n">get_version</span><span class="p">())</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

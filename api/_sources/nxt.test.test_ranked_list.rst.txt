@@ -1,0 +1,7 @@
+nxt.test.test\_ranked\_list module
+==================================
+
+.. automodule:: nxt.test.test_ranked_list
+   :members:
+   :show-inheritance:
+   :undoc-members:

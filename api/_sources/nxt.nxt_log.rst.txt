@@ -3,5 +3,5 @@ nxt.nxt\_log module
 
 .. automodule:: nxt.nxt_log
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

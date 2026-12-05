@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_readme_versions &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_readme_versions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_readme_versions</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The README has to say the same thing setup.py does.</span>
+
+<span class="sd">The supported python range is written in two places, and the one people</span>
+<span class="sd">read is the one nothing checks. It had drifted to claiming 2.7 through 3.7</span>
+<span class="sd">long after setup.py had moved on. This fails the build instead of letting</span>
+<span class="sd">the next bump quietly do it again.</span>
+
+<span class="sd">The badges at the top of the README are checked the same way: the</span>
+<span class="sd">version badge against version.json, the python badges against the same</span>
+<span class="sd">range, and every workflow badge against a workflow that exists. They are</span>
+<span class="sd">static or point at private workflows, so nothing else would notice them</span>
+<span class="sd">going stale; the unittests badge pointed at a branch that never existed.</span>
+
+<span class="sd">Skipped when run against an installed copy, where neither file ships.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="n">REPO_ROOT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))))</span>
+<span class="n">SETUP_PY</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">REPO_ROOT</span><span class="p">,</span> <span class="s1">'setup.py'</span><span class="p">)</span>
+<span class="n">README</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">REPO_ROOT</span><span class="p">,</span> <span class="s1">'README.md'</span><span class="p">)</span>
+<span class="n">VERSION_JSON</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">REPO_ROOT</span><span class="p">,</span> <span class="s1">'nxt'</span><span class="p">,</span> <span class="s1">'version.json'</span><span class="p">)</span>
+<span class="n">WORKFLOWS</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">REPO_ROOT</span><span class="p">,</span> <span class="s1">'.github'</span><span class="p">,</span> <span class="s1">'workflows'</span><span class="p">)</span>
+
+<span class="c1"># "&gt;=3.7, &lt;3.14"</span>
+<span class="n">REQUIRES_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"python_requires\s*=\s*['</span><span class="se">\"</span><span class="s2">]"</span>
+                         <span class="sa">r</span><span class="s2">"&gt;=\s*(\d+)\.(\d+)\s*,\s*&lt;\s*(\d+)\.(\d+)"</span><span class="p">)</span>
+<span class="c1"># "- Python [3.7](...) to [3.13](...)"</span>
+<span class="n">README_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^- Python \[(\d+)\.(\d+)\][^\n]*?to \[(\d+)\.(\d+)\]"</span><span class="p">,</span>
+                       <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+
+<span class="n">VERSION_BADGE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"img\.shields\.io/badge/version-([\d.]+)-"</span><span class="p">)</span>
+<span class="n">PYTHON_BADGE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"img\.shields\.io/badge/python-(\d+)\.(\d+)-"</span><span class="p">)</span>
+<span class="n">WORKFLOW_BADGE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"/actions/workflows/([\w.-]+)/badge\.svg"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.read">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">file_object</span><span class="o">.</span><span class="n">read</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReadmeMatchesSetup</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.setUpClass">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.setUpClass">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUpClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">SETUP_PY</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">README</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">unittest</span><span class="o">.</span><span class="n">SkipTest</span><span class="p">(</span><span class="s1">'not running from a source checkout'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.declared_range">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.declared_range">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">declared_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""(lowest, highest) supported python, from setup.py.</span>
+
+<span class="sd">        python_requires states the ceiling as the first *unsupported*</span>
+<span class="sd">        version, so the highest supported one is the minor below it.</span>
+<span class="sd">        """</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">REQUIRES_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">SETUP_PY</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="s1">'could not read python_requires'</span><span class="p">)</span>
+        <span class="n">low</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+        <span class="n">excl</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">low</span><span class="p">,</span> <span class="p">(</span><span class="n">excl</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">excl</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.documented_range">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.documented_range">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">documented_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""(lowest, highest) supported python, from the README."""</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">README_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">README</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span>
+            <span class="n">match</span><span class="p">,</span> <span class="s1">'README needs a line like "- Python [3.7](...) to '</span>
+                   <span class="s1">'[3.13](...)" stating the supported range'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))),</span>
+                <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">4</span><span class="p">))))</span></div>
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.test_readme_states_the_supported_range">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.test_readme_states_the_supported_range">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_readme_states_the_supported_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">declared_low</span><span class="p">,</span> <span class="n">declared_high</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">declared_range</span><span class="p">()</span>
+        <span class="n">documented_low</span><span class="p">,</span> <span class="n">documented_high</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">documented_range</span><span class="p">()</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%d</span><span class="s1">.</span><span class="si">%d</span><span class="s1">'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+            <span class="n">fmt</span> <span class="o">%</span> <span class="n">declared_low</span><span class="p">,</span> <span class="n">fmt</span> <span class="o">%</span> <span class="n">documented_low</span><span class="p">,</span>
+            <span class="s1">'README floor disagrees with setup.py python_requires'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+            <span class="n">fmt</span> <span class="o">%</span> <span class="n">declared_high</span><span class="p">,</span> <span class="n">fmt</span> <span class="o">%</span> <span class="n">documented_high</span><span class="p">,</span>
+            <span class="s1">'README ceiling disagrees with setup.py python_requires'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.test_python_badges_cover_the_range">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.test_python_badges_cover_the_range">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_python_badges_cover_the_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">declared_range</span><span class="p">()</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="p">{(</span><span class="n">low</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">minor</span><span class="p">)</span> <span class="k">for</span> <span class="n">minor</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">low</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">high</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+        <span class="n">badges</span> <span class="o">=</span> <span class="p">{(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+                  <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">PYTHON_BADGE_RE</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">README</span><span class="p">))}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">wanted</span><span class="p">),</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">badges</span><span class="p">),</span>
+                         <span class="s1">'the python badges are not the supported range'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.test_version_badge_is_the_version">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.test_version_badge_is_the_version">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_version_badge_is_the_version</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">VERSION_JSON</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">api</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">)[</span><span class="s1">'API'</span><span class="p">]</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{MAJOR}</span><span class="s1">.</span><span class="si">{MINOR}</span><span class="s1">.</span><span class="si">{PATCH}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">api</span><span class="p">)</span>
+        <span class="n">badges</span> <span class="o">=</span> <span class="n">VERSION_BADGE_RE</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">README</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">badges</span><span class="p">,</span> <span class="p">[</span><span class="n">version</span><span class="p">],</span>
+                         <span class="s1">'the version badge is not version.json'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReadmeMatchesSetup.test_workflow_badges_point_at_workflows">
+<a class="viewcode-back" href="../../../nxt.test.test_readme_versions.html#nxt.test.test_readme_versions.ReadmeMatchesSetup.test_workflow_badges_point_at_workflows">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_workflow_badges_point_at_workflows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">WORKFLOW_BADGE_RE</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">README</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="s1">'no workflow badges'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WORKFLOWS</span><span class="p">,</span> <span class="n">name</span><span class="p">)),</span>
+                            <span class="s1">'badge for a workflow that does not exist: '</span>
+                            <span class="o">+</span> <span class="n">name</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_circular_paths module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_cli module" href="nxt.test.test_cli.html" />
+    <link rel="prev" title="nxt.test.test_builtins module" href="nxt.test.test_builtins.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_circular_paths module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_circular_paths.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_circular_paths">
+<span id="nxt-test-test-circular-paths-module"></span><h1>nxt.test.test_circular_paths module<a class="headerlink" href="#module-nxt.test.test_circular_paths" title="Link to this heading"></a></h1>
+<p>Circular instance and execute in paths are reported and broken.</p>
+<p>A node whose instance chain leads back to itself, or to one of its
+ancestors, would have to contain itself. Comping one used to either loop
+forever making proxies or give up part way through with an inheritance
+error. Execute in cycles used to loop forever when finding the run order.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.ErrorCatcher">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ErrorCatcher</span></span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#ErrorCatcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.ErrorCatcher" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Handler</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.ErrorCatcher.emit">
+<span class="sig-name descname"><span class="pre">emit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#ErrorCatcher.emit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.ErrorCatcher.emit" title="Link to this definition"></a></dt>
+<dd><p>Do whatever it takes to actually log the specified logging record.</p>
+<p>This version is intended to be implemented by subclasses and so
+raises a NotImplementedError.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CircularPathsBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase.tearDown">
+<span class="sig-name descname"><span class="pre">tearDown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase.tearDown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase.tearDown" title="Link to this definition"></a></dt>
+<dd><p>Hook method for deconstructing the test fixture after testing it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase.load" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase.run_with_timeout">
+<span class="sig-name descname"><span class="pre">run_with_timeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase.run_with_timeout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase.run_with_timeout" title="Link to this definition"></a></dt>
+<dd><p>Runs func in a thread so a regression fails instead of hanging.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularPathsBase.cycle_errors">
+<span class="sig-name descname"><span class="pre">cycle_errors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularPathsBase.cycle_errors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularPathsBase.cycle_errors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CircularInstances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_circular_paths.CircularPathsBase" title="nxt.test.test_circular_paths.CircularPathsBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircularPathsBase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.instance">
+<span class="sig-name descname"><span class="pre">instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.instance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_direct_cycle_is_reported_and_broken">
+<span class="sig-name descname"><span class="pre">test_direct_cycle_is_reported_and_broken</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_direct_cycle_is_reported_and_broken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_direct_cycle_is_reported_and_broken" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_longer_cycle_is_broken_once">
+<span class="sig-name descname"><span class="pre">test_longer_cycle_is_broken_once</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_longer_cycle_is_broken_once"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_longer_cycle_is_broken_once" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_instancing_a_node_that_holds_you_does_not_hang">
+<span class="sig-name descname"><span class="pre">test_instancing_a_node_that_holds_you_does_not_hang</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_instancing_a_node_that_holds_you_does_not_hang"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_instancing_a_node_that_holds_you_does_not_hang" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_relative_cycle_is_caught">
+<span class="sig-name descname"><span class="pre">test_relative_cycle_is_caught</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_relative_cycle_is_caught"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_relative_cycle_is_caught" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_good_instances_are_untouched">
+<span class="sig-name descname"><span class="pre">test_good_instances_are_untouched</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_good_instances_are_untouched"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_good_instances_are_untouched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.set_instance">
+<span class="sig-name descname"><span class="pre">set_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.set_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.set_instance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_setting_a_circular_instance_on_a_comp">
+<span class="sig-name descname"><span class="pre">test_setting_a_circular_instance_on_a_comp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_setting_a_circular_instance_on_a_comp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_setting_a_circular_instance_on_a_comp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularInstances.test_setting_an_instance_that_closes_a_cycle_below">
+<span class="sig-name descname"><span class="pre">test_setting_an_instance_that_closes_a_cycle_below</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularInstances.test_setting_an_instance_that_closes_a_cycle_below"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularInstances.test_setting_an_instance_that_closes_a_cycle_below" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularExecuteIn">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CircularExecuteIn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularExecuteIn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularExecuteIn" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_circular_paths.CircularPathsBase" title="nxt.test.test_circular_paths.CircularPathsBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircularPathsBase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularExecuteIn.test_execute_in_cycle_stops">
+<span class="sig-name descname"><span class="pre">test_execute_in_cycle_stops</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularExecuteIn.test_execute_in_cycle_stops"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularExecuteIn.test_execute_in_cycle_stops" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_circular_paths.CircularExecuteIn.test_execute_in_itself_stops">
+<span class="sig-name descname"><span class="pre">test_execute_in_itself_stops</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_circular_paths.html#CircularExecuteIn.test_execute_in_itself_stops"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_circular_paths.CircularExecuteIn.test_execute_in_itself_stops" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_builtins.html" class="btn btn-neutral float-left" title="nxt.test.test_builtins module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_cli.html" class="btn btn-neutral float-right" title="nxt.test.test_cli module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

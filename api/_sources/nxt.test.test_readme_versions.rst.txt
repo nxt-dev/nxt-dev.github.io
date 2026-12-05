@@ -1,0 +1,7 @@
+nxt.test.test\_readme\_versions module
+======================================
+
+.. automodule:: nxt.test.test_readme_versions
+   :members:
+   :show-inheritance:
+   :undoc-members:

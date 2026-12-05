@@ -55,6 +55,14 @@
 </li>
                                     
 <li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
     <a href="../concepts/" class="dropdown-item">Concepts</a>
 </li>
                                     
@@ -96,7 +104,7 @@
                                 <a href="./" class="nav-link">Extensions</a>
                             </li>
                             <li class="nav-item">
-                                <a href="../api/index.html" class="nav-link">API</a>
+                                <a href="../api/" class="nav-link">API</a>
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
@@ -129,7 +137,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" title="Next: About" href="../about/" class="nav-link">
+                                <a rel="next" title="Next: API" href="../api/" class="nav-link">
                                     <span class="nav-label">Next </span><i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -172,6 +180,11 @@
               </ul>
             </li>
             
+            <li class="nav-item" data-bs-level="1"><a href="#env-files" class="nav-link">Env files</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            
             <li class="nav-item" data-bs-level="1"><a href="#plugins" class="nav-link">Plugins</a>
               <ul class="nav flex-column">
               </ul>
@@ -204,6 +217,65 @@ For more on using custom contexts <a href="../tutorials/#contexts">see here</a>.
 <li>Site config directory can be set via an environment variable. <code>NXT_SITE_DIR=/path/to/site_config</code></li>
 </ul>
 <p>Inside the config dir you'll need a directory called <code>plugins</code>. So for example if you're using API <code>v0.1.2</code> your local config plugins dir would be: <code>~/nxt/config/0/plugins</code></p>
+<h1 id="env-files">Env files</h1>
+<p>Graphs often lean on environment variables: a <code>$PROJECT_GRAPHS/rig.nxt</code>
+reference, the roots in <code>NXT_FILE_ROOTS</code>, whatever the code in a node reads.
+An env file sets them when nxt starts, so they do not have to be set by
+whatever launches nxt. It works the same in the editor, in a host such as
+Maya, and in a headless run.</p>
+<pre><code class="language-json">{
+    &quot;version&quot;: 1,
+    &quot;include&quot;: [&quot;D:/projects/hero/nxt_env.json&quot;],
+    &quot;variables&quot;: {
+        &quot;PROJECT_GRAPHS&quot;: &quot;$NXT_ENV_FILE_DIR/graphs&quot;,
+        &quot;NXT_FILE_ROOTS&quot;: [&quot;$PROJECT_GRAPHS&quot;, &quot;//server/graphs&quot;]
+    }
+}
+</code></pre>
+<ul>
+<li>A value is text, or a list, which is joined with the platform's path
+  separator so one file serves Windows and Linux.</li>
+<li><code>$NXT_ENV_FILE_DIR</code> is the folder of the file it is written in. A file
+  written with it can be committed beside the graphs it points at.</li>
+<li>Other variables are filled in as each value is set, so a value can use one
+  set above it or in a file read earlier. Write them <code>$NAME</code> or <code>${NAME}</code>;
+  <code>${NAME}</code> is the one to use when letters follow the name. A variable that
+  is not set is left as written, and logged with the file and the variable
+  it is in. On Windows names ignore case, as they do in the environment
+  there.</li>
+<li><code>include</code> names other env files, read first, so the including file has the
+  last word. A relative path is relative to the file.</li>
+</ul>
+<p>nxt reads, in this order, later files winning:</p>
+<ol>
+<li><code>env.json</code> in the site config dir</li>
+<li><code>env.json</code> in the local config dir</li>
+<li>the files listed in the environment variable <code>NXT_ENV_FILES</code></li>
+</ol>
+<p>A variable that is already set when nxt starts is left alone, so whatever
+launched nxt keeps the last word. <code>NXT_USER_DIR</code>, <code>NXT_SITE_DIR</code> and
+<code>NXT_ENV_FILES</code> decide which files are read, so they cannot be set from one:
+a file that sets one is logged and that variable is passed over. A file that
+is missing or cannot be read is logged and skipped.</p>
+<p>Once these variables are set, a file you pick to reference is stored the
+short way when it can be: relative to a root in <code>NXT_FILE_ROOTS</code>, or from a
+variable an env file declares, as <code>$PROJECT_GRAPHS/rig.nxt</code>. This applies to
+everyone with <code>NXT_FILE_ROOTS</code> set, env files or not. See
+<a href="../composition/#how-references-are-found">How references are found</a>.</p>
+<p><img alt="Edit &gt; Preferences &gt; Environment Variables" src="../images/env_files_dialog.png" /></p>
+<p><strong>Edit &gt; Preferences &gt; Environment Variables</strong> edits these files as a table: your
+own file, the site's, any named in <code>NXT_ENV_FILES</code>, and project files.
+Tick <strong>List</strong> for a value of several paths, typed with <code>;</code> between them: it
+is saved as a list and joined with the separator of the platform nxt runs
+on. A name that holds paths, such as <code>NXT_FILE_ROOTS</code> or one ending in
+<code>PATH</code>, starts out ticked. Any other value is kept exactly as typed, <code>;</code> and
+all.
+<strong>Add Project File...</strong> picks or creates an env file anywhere, typically in
+a project's repository, and has your own file include it. <strong>In This
+Session</strong> shows what each variable holds now, and says when it was set
+outside nxt and so left alone. <strong>Apply</strong> saves and sets the variables in the
+running session; graphs opened or reloaded afterwards use them.</p>
+<p>From code: <code>nxt.env_files.apply()</code> reads the files again.</p>
 <h1 id="plugins">Plugins</h1>
 <p>Any <code>.py</code> files inside your plugin dir(s) will automatically be imported during nxt startup. </p>
 <h3 id="creating-custom-contexts-automatically">Creating Custom Contexts (Automatically)</h3>

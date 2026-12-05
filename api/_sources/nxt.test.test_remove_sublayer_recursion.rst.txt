@@ -1,0 +1,7 @@
+nxt.test.test\_remove\_sublayer\_recursion module
+=================================================
+
+.. automodule:: nxt.test.test_remove_sublayer_recursion
+   :members:
+   :show-inheritance:
+   :undoc-members:

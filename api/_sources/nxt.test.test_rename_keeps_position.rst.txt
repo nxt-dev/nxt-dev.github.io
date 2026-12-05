@@ -1,0 +1,7 @@
+nxt.test.test\_rename\_keeps\_position module
+=============================================
+
+.. automodule:: nxt.test.test_rename_keeps_position
+   :members:
+   :show-inheritance:
+   :undoc-members:

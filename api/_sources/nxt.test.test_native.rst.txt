@@ -1,0 +1,7 @@
+nxt.test.test\_native module
+============================
+
+.. automodule:: nxt.test.test_native
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,0 +1,7 @@
+nxt.test.test\_relative\_roots module
+=====================================
+
+.. automodule:: nxt.test.test_relative_roots
+   :members:
+   :show-inheritance:
+   :undoc-members:

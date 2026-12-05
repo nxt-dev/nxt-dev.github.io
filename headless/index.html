@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Running Headless - NXT User Docs</title>
+        <link href="../css/bootstrap.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/tomorrow-night.min.css">
+
+        <script src="../js/bootstrap.bundle.min.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/python.min.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href=".." aria-label="NXT User Docs, home">
+                    <img class="navbar-logo" src="../img/nxt_white.svg" alt="" height="24">
+                    <span>User Docs</span>
+                </a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../whats_new/" class="nav-link">What's New</a>
+                            </li>
+                            <li class="nav-item dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Getting Started</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../install/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
+    <a href="../concepts/" class="dropdown-item">Concepts</a>
+</li>
+                                    
+<li>
+    <a href="../tutorials/" class="dropdown-item">Tutorials</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../editor/" class="dropdown-item">Using the Editor</a>
+</li>
+                                    
+<li>
+    <a href="../graphs/" class="dropdown-item">Graphs and Nodes</a>
+</li>
+                                    
+<li>
+    <a href="../composition/" class="dropdown-item">Layers and References</a>
+</li>
+                                    
+<li>
+    <a href="../file_format/" class="dropdown-item">File Format and Design</a>
+</li>
+                                    
+<li>
+    <a href="../hotkeys/" class="dropdown-item">Hotkeys</a>
+</li>
+                                    
+<li>
+    <a href="../workflows/" class="dropdown-item">Workflows</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../extensions/" class="nav-link">Extensions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../api/" class="nav-link">API</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../about/" class="dropdown-item">About</a>
+</li>
+                                    
+<li>
+    <a href="../license/" class="dropdown-item">License</a>
+</li>
+                                    
+<li>
+    <a href="https://github.com/nxt-dev/" target="_blank" class="dropdown-item">GitHub</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav navbar-tools">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Search" aria-label="Search">
+                                <i class="fa fa-search"></i><span class="nav-label"> Search</span>
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" title="Previous: Installation" href="../install/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i><span class="nav-label"> Previous</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" title="Next: Optional Components" href="../optional_components/" class="nav-link">
+                                    <span class="nav-label">Next </span><i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+
+                        <li class="nav-item nav-divider" aria-hidden="true"></li>
+                        <li class="nav-item">
+                            <a href="https://github.com/nxt-dev" class="nav-link nav-github" target="_blank" rel="noopener" title="NXT on GitHub" aria-label="NXT on GitHub (opens in new tab)">
+                                <i class="fa-brands fa-github"></i><span class="nav-github-label"> GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#running-graphs-headless" class="nav-link">Running Graphs Headless</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#python" class="nav-link">Python</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#maya" class="nav-link">Maya</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#blender" class="nav-link">Blender</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#unreal" class="nav-link">Unreal</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#from-another-graph" class="nav-link">From another graph</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="running-graphs-headless">Running Graphs Headless</h1>
+<p>A graph doesn't need the editor to run. It can run from a shell, a render
+farm, a CI job or another graph, with no window open: in plain Python, or
+inside Maya, Blender or Unreal without their UI.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">Run it with</th>
+<th style="text-align: left;">Needs Qt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;"><code>python -m nxt.cli exec</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Maya</td>
+<td style="text-align: left;"><code>mayapy run_maya_graph.py</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Blender</td>
+<td style="text-align: left;"><code>blender --background --python run_blender_graph.py</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unreal</td>
+<td style="text-align: left;"><code>UnrealEditor-Cmd -run=pythonscript -script=run_unreal_graph.py</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<p>The Maya, Blender and Unreal runners all take the same arguments:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Argument</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-g</code>, <code>--graph_path</code></td>
+<td style="text-align: left;">The graph to run. Required.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-s</code>, <code>--start_node</code></td>
+<td style="text-align: left;">The node to start from, such as <code>/build_rig</code>. Without it the graph's start point is used.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-p</code>, <code>--parameters</code></td>
+<td style="text-align: left;">Values to set before the graph runs, as a JSON dictionary or the path to a JSON file. Keys are attribute paths such as <code>/node.attr</code>. A <code>/node._enabled</code> key set to <code>true</code> or <code>false</code> enables or disables that node for this run.</td>
+</tr>
+</tbody>
+</table>
+<p>Each runner exits with <strong>0</strong> when the graph ran and with an error code when
+it failed, with the error printed, so a script or a farm can tell. A graph
+that runs in a host can use that host's API, such as <code>maya.cmds</code> or <code>bpy</code>,
+in its nodes. Graphs that do can only be <em>run</em> in that host, but they can be
+<em>edited</em> anywhere, including the standalone editor.</p>
+<div class="admonition tip">
+<p class="admonition-title">Passing parameters</p>
+<p>A JSON file is the easiest way to pass parameters, as it needs no
+quoting: <code>-p C:/jobs/shot_010.json</code>. Inline JSON needs its quotes
+escaped for your shell, for example <code>-p "{\"/.name\": \"test\"}"</code> in
+<code>cmd</code> or PowerShell.</p>
+</div>
+<h2 id="python">Python</h2>
+<p>The nxt core command line runs a graph in the Python it is installed in.
+Use it for graphs that need no host.</p>
+<pre><code>python -m nxt.cli exec path/to/graph.nxt
+python -m nxt.cli exec path/to/graph.nxt -s /start_node
+python -m nxt.cli exec path/to/graph.nxt -p /node.attr 5 /node.name test
+python -m nxt.cli exec path/to/graph.nxt -p path/to/parameters.json
+</code></pre>
+<p>Here <code>-p</code> takes attribute and value pairs, or a single JSON file.</p>
+<h2 id="maya">Maya</h2>
+<p><code>run_maya_graph.py</code> runs a graph in a headless Maya session
+(<code>maya.standalone</code>). It is at <code>nxt_editor/integration/maya/run_maya_graph.py</code>,
+both in the Maya module and in a pip install of nxt-editor. Run it with Maya's
+own python, <code>mayapy</code>, from Maya's <code>bin</code> folder:</p>
+<pre><code>mayapy run_maya_graph.py -g path/to/graph.nxt
+mayapy run_maya_graph.py -g path/to/graph.nxt -s /start_node
+mayapy run_maya_graph.py -g path/to/graph.nxt -p path/to/parameters.json
+</code></pre>
+<p>nxt has to be importable from <code>mayapy</code>, which it is when the nxt Maya module
+is installed. The session starts with an empty scene; open or save files in
+the graph's nodes.</p>
+<h2 id="blender">Blender</h2>
+<p><code>run_blender_graph.py</code> runs a graph in Blender in the background. Blender's
+own arguments come first, then the runner's after <code>--</code>:</p>
+<pre><code>blender --background --python run_blender_graph.py -- -g path/to/graph.nxt
+blender --background scene.blend --python run_blender_graph.py -- -g graph.nxt -s /start_node
+blender --background --python run_blender_graph.py -- -g graph.nxt -p params.json
+</code></pre>
+<p>Give a <code>.blend</code> file before <code>--python</code> to run the graph with it open. Nothing
+is saved for you; save in the graph's nodes if you need to.</p>
+<p>The runner is inside the installed add-on, at
+<code>nxt_blender/lib/nxt_editor/integration/blender/run_blender_graph.py</code>. On
+Windows, an add-on installed from disk is under
+<code>%APPDATA%\Blender Foundation\Blender\&lt;version&gt;\scripts\addons</code>. The runner
+finds nxt from there itself, so the add-on doesn't have to be enabled for a
+background run, and no Qt is needed. It is also at
+<code>nxt_editor/integration/blender/</code> in a pip install of nxt-editor.</p>
+<h2 id="unreal">Unreal</h2>
+<p><code>run_unreal_graph.py</code> runs a graph in Unreal's command line editor, as a
+Python commandlet. Run it in a project that has the nxt plugin and the
+<strong>Python Editor Script Plugin</strong> enabled:</p>
+<pre><code>UnrealEditor-Cmd.exe MyProject.uproject -run=pythonscript -script=&quot;run_unreal_graph.py -g C:/graphs/build.nxt&quot; -unattended -nosplash -nullrhi
+</code></pre>
+<p><code>UnrealEditor-Cmd.exe</code> is in the engine's <code>Engine/Binaries/Win64</code> folder.
+Unreal finds the runner by name in the plugin's <code>Content/Python</code> folder.
+<code>-nullrhi</code> runs without a GPU, which most graphs don't need; leave it out if
+yours renders.</p>
+<div class="admonition warning">
+<p class="admonition-title">Paths with spaces</p>
+<p>Unreal splits <code>-script</code> at every space and keeps any quotes, so a path
+or parameter with a space in it can't go there. Leave the arguments out
+of <code>-script</code> and put them in the <code>NXT_RUN_GRAPH_ARGS</code> environment
+variable as a JSON list instead:</p>
+<p><code>set NXT_RUN_GRAPH_ARGS=["-g", "C:/my graphs/build.nxt", "-s", "/build"]
+UnrealEditor-Cmd.exe MyProject.uproject -run=pythonscript -script=run_unreal_graph.py -unattended -nosplash -nullrhi</code></p>
+<p>The <code>/_unreal_headless_graph</code> node always passes its arguments this way.</p>
+</div>
+<h2 id="from-another-graph">From another graph</h2>
+<p>To start a headless run from inside a graph, reference the builtin
+<code>sub_graphs.nxt</code> graph (<strong>File &gt; Reference Builtin Graph</strong>) and instance one
+of its nodes. Each starts the host as a separate process and runs the graph
+in <code>_graph_path</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Node</th>
+<th style="text-align: left;">Runs the graph in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/_maya_standalone_graph</code></td>
+<td style="text-align: left;">Maya standalone</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/_blender_background_graph</code></td>
+<td style="text-align: left;">Blender, in the background</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/_unreal_headless_graph</code></td>
+<td style="text-align: left;">Unreal's command line editor</td>
+</tr>
+</tbody>
+</table>
+<p>All three share these attributes:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>_graph_path</code></td>
+<td style="text-align: left;">The graph to run.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_parameters</code></td>
+<td style="text-align: left;">A dictionary of values to set before it runs, keyed by attribute path.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_start_node</code></td>
+<td style="text-align: left;">The node to start from, written as a string, such as <code>'/build_rig'</code>. Leave it as <code>None</code> to use the graph's own start point.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_wait</code></td>
+<td style="text-align: left;">Turn it on to make the build wait for the host to finish before it continues.</td>
+</tr>
+</tbody>
+</table>
+<p>And each has its own for finding the host:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Node</th>
+<th style="text-align: left;">Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/_maya_standalone_graph</code></td>
+<td style="text-align: left;"><code>_maya_version</code>, or <code>_MAYA_LOCATION</code> or <code>_mayapy_exe</code> when Maya isn't in the default Windows location.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/_blender_background_graph</code></td>
+<td style="text-align: left;"><code>_blender_version</code>, or <code>_BLENDER_LOCATION</code> or <code>_blender_exe</code> when Blender isn't in the default Windows location. <code>_blend_file</code> opens a <code>.blend</code> first.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/_unreal_headless_graph</code></td>
+<td style="text-align: left;"><code>_project</code>, the <code>.uproject</code> to run in. <code>_unreal_version</code>, or <code>_UNREAL_LOCATION</code> or <code>_unreal_cmd_exe</code> when the engine isn't in the default Windows location. <code>_unreal_args</code> holds Unreal's own arguments.</td>
+</tr>
+</tbody>
+</table>
+<p><code>_graph_path</code> and <code>_start_node</code> are used as python, so write them as strings,
+for example <code>'C:/graphs/build.nxt'</code>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>The graph can't find nxt.</strong> Maya needs the nxt Maya module installed.
+  Blender's runner finds nxt from the add-on folder it is in, so run the copy
+  inside the add-on. Unreal needs the nxt plugin enabled in the project you
+  pass.</li>
+<li><strong>A start node isn't found in Git Bash.</strong> Git Bash turns arguments that
+  start with <code>/</code> into Windows paths, so <code>/build</code> arrives as
+  <code>C:/Program Files/Git/build</code>. Run the command with <code>MSYS_NO_PATHCONV=1</code>
+  in front, or from <code>cmd</code> or PowerShell.</li>
+<li><strong>A path in Chinese, Cyrillic or another script turns into <code>?</code>.</strong>
+  <code>mayapy</code> passes its arguments in the system's code page, so on a Western
+  Windows any character that code page lacks arrives as <code>?</code>. Put the
+  arguments in the <code>NXT_RUN_GRAPH_ARGS</code> environment variable as a JSON list
+  instead, as for Unreal; every runner reads it when its own command line
+  has no arguments. The graph itself can be in any language either way.</li>
+<li><strong>The exit code is 0 but nothing happened.</strong> Check the graph's start
+  point, or pass <code>-s</code>. Nodes that aren't reached from where the run starts
+  don't run.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+                <p>2022 NXT Authors</p>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js" defer></script>
+        <script src="../search/main.js" defer></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

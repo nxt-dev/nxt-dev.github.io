@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.nxt_log &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -129,7 +130,9 @@
 
 <span class="c1"># logging setup</span>
 <span class="c1"># NOTE probably neeed to be custom logger objects rather than our custom levels</span>
-<div class="viewcode-block" id="NXTLogger"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">NXTLogger</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">getLoggerClass</span><span class="p">()):</span>
+<div class="viewcode-block" id="NXTLogger">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NXTLogger</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">getLoggerClass</span><span class="p">()):</span>
 <span class="w">    </span><span class="sd">"""Implements custom logging levels for nxt.</span>
 <span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
@@ -140,25 +143,40 @@
         <span class="n">logging</span><span class="o">.</span><span class="n">addLevelName</span><span class="p">(</span><span class="n">COMPINFO</span><span class="p">,</span> <span class="s2">"COMPOSITE"</span><span class="p">)</span>
         <span class="n">logging</span><span class="o">.</span><span class="n">addLevelName</span><span class="p">(</span><span class="n">NODEOUT</span><span class="p">,</span> <span class="s2">"NODEOUT"</span><span class="p">)</span>
 
-<div class="viewcode-block" id="NXTLogger.socket"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.socket">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">socket</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<div class="viewcode-block" id="NXTLogger.socket">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.socket">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">socket</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">SOCKET</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">SOCKET</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="NXTLogger.execinfo"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.execinfo">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">execinfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="NXTLogger.execinfo">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.execinfo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execinfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">EXECINFO</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">EXECINFO</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="NXTLogger.grapherror"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.grapherror">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">grapherror</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="NXTLogger.grapherror">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.grapherror">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grapherror</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">GRAPHERROR</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">GRAPHERROR</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="NXTLogger.compinfo"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.compinfo">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">compinfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="NXTLogger.compinfo">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.compinfo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compinfo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">COMPINFO</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">COMPINFO</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="NXTLogger.nodeout"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.nodeout">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">nodeout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="NXTLogger.nodeout">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.NXTLogger.nodeout">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodeout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">NODEOUT</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">NODEOUT</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">if</span> <span class="s1">'links'</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
@@ -167,10 +185,13 @@
         <span class="nb">super</span><span class="p">(</span><span class="n">NXTLogger</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
+
 <span class="n">nxt_formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s2">"</span><span class="si">%(levelname)s</span><span class="s2">: </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="track_log_file"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.track_log_file">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">track_log_file</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<div class="viewcode-block" id="track_log_file">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.track_log_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">track_log_file</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Track given log at `path`, via meta log.</span>
 <span class="sd">    Clean up old log files tracked by meta log.</span>
@@ -181,7 +202,7 @@
 
     <span class="n">existing_logs</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_log_location</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">meta_log_file</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_log_location</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">meta_log_file</span><span class="p">:</span>
             <span class="c1"># stripping of trailing newlines</span>
             <span class="n">existing_logs</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">meta_log_file</span><span class="o">.</span><span class="n">readlines</span><span class="p">()]</span>
     <span class="k">except</span> <span class="ne">IOError</span><span class="p">:</span>
@@ -214,14 +235,17 @@
     <span class="c1"># add given log and write meta log</span>
     <span class="n">existing_logs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_log_location</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">meta_log_file</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_log_location</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">meta_log_file</span><span class="p">:</span>
             <span class="c1"># add trailing newlines to make meta log human readable.</span>
             <span class="n">meta_log_file</span><span class="o">.</span><span class="n">writelines</span><span class="p">([</span><span class="n">line</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">existing_logs</span><span class="p">])</span>
     <span class="k">except</span> <span class="ne">IOError</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Failed to track "</span><span class="si">{}</span><span class="s1">" log in meta_log'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">path</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="initial_setup"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.initial_setup">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">initial_setup</span><span class="p">():</span>
+
+<div class="viewcode-block" id="initial_setup">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.initial_setup">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">initial_setup</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    module-wide logging boilerplate.</span>
 <span class="sd">    Sets logging level.</span>
@@ -245,7 +269,10 @@
     <span class="n">verbose_handler</span> <span class="o">=</span> <span class="n">set_verbosity</span><span class="p">(</span><span class="n">env_verbosity</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="set_verbosity"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.set_verbosity">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">set_verbosity</span><span class="p">(</span><span class="n">level</span><span class="p">):</span>
+
+<div class="viewcode-block" id="set_verbosity">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.set_verbosity">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_verbosity</span><span class="p">(</span><span class="n">level</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Set the verbosity of nxt logging. Controls what to output to stderr.</span>
 <span class="sd">    3 legal levels specified by integer. NOTE node prints are not affected.\n</span>
 <span class="sd">    0 - Nothing\n</span>
@@ -285,11 +312,14 @@
         <span class="k">return</span> <span class="n">stderr_handler</span></div>
 
 
+
 <span class="c1"># Dictionary mapping filenames to filehandlers, allows them to be removed.</span>
 <span class="n">SESSION_LOG_HANDLERS</span> <span class="o">=</span> <span class="p">{}</span>
 
 
-<div class="viewcode-block" id="make_session_log"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.make_session_log">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">make_session_log</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="make_session_log">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.make_session_log">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_session_log</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Begin saving log at `filename` if given, otherwise</span>
 <span class="sd">    track to a generated file inside default temporary directory.</span>
 
@@ -301,7 +331,7 @@
     <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">filename</span><span class="p">:</span>
         <span class="n">filename</span> <span class="o">=</span> <span class="n">get_new_session_log_filename</span><span class="p">()</span>
-    <span class="n">file_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">file_handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
     <span class="n">file_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">nxt_formatter</span><span class="p">)</span>
     <span class="n">root_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span>
     <span class="n">root_logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">file_handler</span><span class="p">)</span>
@@ -312,9 +342,17 @@
     <span class="k">return</span> <span class="n">filename</span></div>
 
 
-<div class="viewcode-block" id="get_new_session_log_filename"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.get_new_session_log_filename">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_new_session_log_filename</span><span class="p">():</span>
+
+<div class="viewcode-block" id="get_new_session_log_filename">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.get_new_session_log_filename">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_new_session_log_filename</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Get a new log filename for an nxt session inside the default logs directory.</span>
 <span class="sd">    Attempts to create logs directory.</span>
+
+<span class="sd">    The file is named after the second it is asked for in. When that name is</span>
+<span class="sd">    taken, by a session of this interpreter or by a file that is already</span>
+<span class="sd">    there, a counter is added: `nxt_session_&lt;seconds&gt;_1.log`, `_2` and so</span>
+<span class="sd">    on. The empty file is created here, so the name is taken from then on.</span>
 
 <span class="sd">    :return: filename to use for session log.</span>
 <span class="sd">    :rtype: str</span>
@@ -329,24 +367,48 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span>
     <span class="n">log_filename_template</span> <span class="o">=</span> <span class="s2">"nxt_session_</span><span class="si">{time}</span><span class="s2">.log"</span>
-    <span class="n">log_filename</span> <span class="o">=</span> <span class="n">log_filename_template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())))</span>
-    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">LOG_DIR</span><span class="p">,</span> <span class="n">log_filename</span><span class="p">)</span></div>
+    <span class="n">seconds</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()))</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">stamp</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">_</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span> <span class="k">if</span> <span class="n">count</span> <span class="k">else</span> <span class="n">seconds</span>
+        <span class="n">log_filename</span> <span class="o">=</span> <span class="n">log_filename_template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">stamp</span><span class="p">)</span>
+        <span class="n">log_filepath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">LOG_DIR</span><span class="p">,</span> <span class="n">log_filename</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">log_filepath</span> <span class="ow">in</span> <span class="n">SESSION_LOG_HANDLERS</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># Fails if the file is there, so two sessions never get the same.</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">log_filepath</span><span class="p">,</span>
+                             <span class="n">os</span><span class="o">.</span><span class="n">O_CREAT</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">O_EXCL</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">O_WRONLY</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">err</span><span class="o">.</span><span class="n">errno</span> <span class="o">==</span> <span class="n">errno</span><span class="o">.</span><span class="n">EEXIST</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">raise</span>
+        <span class="k">return</span> <span class="n">log_filepath</span></div>
 
 
-<div class="viewcode-block" id="stop_session_log"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.stop_session_log">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">stop_session_log</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Stops outputting log to given filename.</span>
+
+<div class="viewcode-block" id="stop_session_log">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.stop_session_log">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stop_session_log</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Stops outputting log to given filename and closes the file. Safe to</span>
+<span class="sd">    call more than once, or with a file that is not being logged to.</span>
 
 <span class="sd">    :param filename: filename to stop outputting to.</span>
 <span class="sd">    :type filename: str, required</span>
 <span class="sd">    """</span>
-    <span class="n">handler</span> <span class="o">=</span> <span class="n">SESSION_LOG_HANDLERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">handler</span> <span class="o">=</span> <span class="n">SESSION_LOG_HANDLERS</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">handler</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="n">root_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span>
-    <span class="n">root_logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span></div>
+    <span class="n">root_logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="make_link"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.make_link">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">make_link</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+
+<div class="viewcode-block" id="make_link">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.make_link">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_link</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Wrap given `value` in html href syntax.</span>
 
 <span class="sd">    :param value: value to wrap</span>
@@ -358,7 +420,10 @@
     <span class="k">return</span> <span class="s1">'&lt;a style="color: #039be5" href=</span><span class="se">\"</span><span class="si">{}</span><span class="se">\"</span><span class="s1">&gt;</span><span class="si">{}</span><span class="s1">&lt;/a&gt;'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="LogRecordStreamHandler"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">LogRecordStreamHandler</span><span class="p">(</span><span class="n">SocketServer</span><span class="o">.</span><span class="n">StreamRequestHandler</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LogRecordStreamHandler">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogRecordStreamHandler</span><span class="p">(</span><span class="n">SocketServer</span><span class="o">.</span><span class="n">StreamRequestHandler</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Lifted from: https://docs.python.org/2.7/howto/logging-cookbook.html</span>
 <span class="sd">    Handler for a streaming logging request.</span>
 
@@ -366,7 +431,9 @@
 <span class="sd">    configured locally.</span>
 <span class="sd">    """</span>
 
-<div class="viewcode-block" id="LogRecordStreamHandler.handle"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.handle">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="LogRecordStreamHandler.handle">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.handle">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Handle multiple requests - each expected to be a 4-byte length,</span>
 <span class="sd">        followed by the LogRecord in pickle format. Logs the record</span>
@@ -387,10 +454,16 @@
             <span class="n">record</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">makeLogRecord</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">handle_log_record</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="LogRecordStreamHandler.un_pickle"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.un_pickle">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">un_pickle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LogRecordStreamHandler.un_pickle">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.un_pickle">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">un_pickle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="LogRecordStreamHandler.handle_log_record"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.handle_log_record">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">handle_log_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LogRecordStreamHandler.handle_log_record">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordStreamHandler.handle_log_record">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_log_record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="c1"># if a name is specified, we use the named logger rather than the one</span>
         <span class="c1"># implied by the record.</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">server</span><span class="o">.</span><span class="n">logname</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -402,10 +475,14 @@
         <span class="c1"># is normally called AFTER logger-level filtering. If you want</span>
         <span class="c1"># to do filtering, do it at the client end to save wasting</span>
         <span class="c1"># cycles and network bandwidth!</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></div></div>
+        <span class="n">logger</span><span class="o">.</span><span class="n">handle</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="LogRecordSocketReceiver"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordSocketReceiver">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">LogRecordSocketReceiver</span><span class="p">(</span><span class="n">SocketServer</span><span class="o">.</span><span class="n">ThreadingTCPServer</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LogRecordSocketReceiver">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordSocketReceiver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LogRecordSocketReceiver</span><span class="p">(</span><span class="n">SocketServer</span><span class="o">.</span><span class="n">ThreadingTCPServer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Lifted from: https://docs.python.org/2.7/howto/logging-cookbook.html</span>
 <span class="sd">    Simple TCP socket-based logging receiver suitable for testing.</span>
 <span class="sd">    """</span>
@@ -421,7 +498,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">logname</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kill</span> <span class="o">=</span> <span class="kc">False</span>
 
-<div class="viewcode-block" id="LogRecordSocketReceiver.serve_until_stopped"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordSocketReceiver.serve_until_stopped">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">serve_until_stopped</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="LogRecordSocketReceiver.serve_until_stopped">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.LogRecordSocketReceiver.serve_until_stopped">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">serve_until_stopped</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">select</span>
         <span class="n">abort</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="n">abort</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">kill</span><span class="p">:</span>
@@ -430,13 +509,17 @@
                                        <span class="bp">self</span><span class="o">.</span><span class="n">timeout</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">rd</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">handle_request</span><span class="p">()</span>
-            <span class="n">abort</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">abort</span></div></div>
+            <span class="n">abort</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">abort</span></div>
+</div>
+
 
 
 <span class="n">record_receiver</span> <span class="o">=</span> <span class="kc">None</span>
 
 
-<div class="viewcode-block" id="startup_log_socket"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.startup_log_socket">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">startup_log_socket</span><span class="p">(</span><span class="n">stream_handler</span><span class="o">=</span><span class="n">LogRecordStreamHandler</span><span class="p">):</span>
+<div class="viewcode-block" id="startup_log_socket">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.startup_log_socket">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">startup_log_socket</span><span class="p">(</span><span class="n">stream_handler</span><span class="o">=</span><span class="n">LogRecordStreamHandler</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Starts threaded logging socket receiver, if using a visual app a</span>
 <span class="sd">    thread safe stream handler should be provided.</span>
 
@@ -451,10 +534,14 @@
     <span class="n">tcp_thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="shutdown_log_socket"><a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.shutdown_log_socket">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">shutdown_log_socket</span><span class="p">():</span>
+
+<div class="viewcode-block" id="shutdown_log_socket">
+<a class="viewcode-back" href="../../nxt.nxt_log.html#nxt.nxt_log.shutdown_log_socket">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shutdown_log_socket</span><span class="p">():</span>
     <span class="k">global</span> <span class="n">record_receiver</span>
     <span class="k">if</span> <span class="n">record_receiver</span><span class="p">:</span>
         <span class="n">record_receiver</span><span class="o">.</span><span class="n">kill</span> <span class="o">=</span> <span class="kc">True</span></div>
+
 </pre></div>
 
            </div>

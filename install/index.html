@@ -55,6 +55,14 @@
 </li>
                                     
 <li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
     <a href="../concepts/" class="dropdown-item">Concepts</a>
 </li>
                                     
@@ -96,7 +104,7 @@
                                 <a href="../extensions/" class="nav-link">Extensions</a>
                             </li>
                             <li class="nav-item">
-                                <a href="../api/index.html" class="nav-link">API</a>
+                                <a href="../api/" class="nav-link">API</a>
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
@@ -129,7 +137,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a rel="next" title="Next: Concepts" href="../concepts/" class="nav-link">
+                                <a rel="next" title="Next: Running Headless" href="../headless/" class="nav-link">
                                     <span class="nav-label">Next </span><i class="fa fa-arrow-right"></i>
                                 </a>
                             </li>
@@ -165,6 +173,10 @@
             
             <li class="nav-item" data-bs-level="1"><a href="#standalone-installation" class="nav-link">Standalone Installation</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-faster-comp-engine" class="nav-link">The faster comp engine</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
               </ul>
             </li>
             
@@ -183,6 +195,10 @@
               </ul>
             </li>
             <li class="nav-item" data-bs-level="2"><a href="#qt-for-blender-and-unreal" class="nav-link">Qt for Blender and Unreal</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#leaving-the-nxt-menu-out" class="nav-link">Leaving the nxt menu out</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -216,18 +232,19 @@
 <tr>
 <td style="text-align: left;"><a href="https://pypi.org/project/nxt-core/">nxt-core</a></td>
 <td style="text-align: left;">The graph engine. Loads, composites and executes graphs, with no UI.</td>
-<td style="text-align: left;">3.7 to 3.14</td>
+<td style="text-align: left;">3.10 to 3.13</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://pypi.org/project/nxt-editor/">nxt-editor</a></td>
 <td style="text-align: left;">The visual editor. Installs nxt-core with it.</td>
-<td style="text-align: left;">3.9 to 3.14, with PySide6 6.x below 6.12</td>
+<td style="text-align: left;">3.11 to 3.13, with PySide6 6.x below 6.12</td>
 </tr>
 </tbody>
 </table>
 <p>The editor uses <a href="https://github.com/mottosso/Qt.py">Qt.py</a> on top of
 PySide6, both of which pip installs for you. The same release runs on
-Windows, macOS and Linux; nothing is compiled per platform.</p>
+Windows, macOS and Linux, and carries nxt's
+<a href="#the-faster-comp-engine">faster comp engine</a> built for each of them.</p>
 <div class="admonition note">
 <p class="admonition-title">PySide6 6.12</p>
 <p>nxt-editor asks pip for a PySide6 below 6.12, because the editor has not
@@ -243,10 +260,12 @@ environment of its own.</p>
 <li>Install<ul>
 <li><code>pip install nxt-editor</code></li>
 <li>Optionally, for richer code completion:
-  <code>pip install nxt-editor[completion]</code>. This adds
+  <code>pip install nxt-editor[completion]</code>, or later from
+  <strong>Edit &gt; Preferences &gt; Optional Components</strong> in the editor. This adds
   <a href="https://github.com/davidhalter/jedi">jedi</a>, which the
   <a href="../editor/#python-analysis-with-jedi">Python Analysis</a> completion
-  source uses. The editor works the same without it.</li>
+  source uses. The editor works the same without it. See
+  <a href="../optional_components/">Optional Components</a>.</li>
 </ul>
 </li>
 <li>Launch the editor<ul>
@@ -276,6 +295,40 @@ nxt.execute_graph('path/to/graph.nxt')
 pip install git+https://github.com/nxt-dev/nxt_editor.git@{ tag name }
 </code></pre>
 <p>Omit <code>@{ tag name }</code> to get the latest from the <code>release</code> branch.</p>
+<h2 id="the-faster-comp-engine">The faster comp engine</h2>
+<p>nxt composites graphs, working out what every node ends up with from its
+layers, parents and instances, with a compiled module written in Rust. On a
+big graph that is two to three times faster, so graphs open, save and run
+sooner. It gives exactly what nxt's Python code gives, so nothing about a
+graph changes, only how long it takes.</p>
+<p>It is on by default, and there is nothing to install or set:</p>
+<ul>
+<li><code>pip install nxt-core</code> or <code>pip install nxt-editor</code> carries it for
+  Windows (x86_64), macOS (Intel and Apple silicon) and Linux (x86_64 and
+  ARM64), for Python 3.10 to 3.13.</li>
+<li>The <a href="#maya">Maya</a>, <a href="#unreal">Unreal</a> and <a href="#blender">Blender</a> zips carry
+  it too, so it runs inside the host.</li>
+<li>An install from GitHub builds it for your machine during the install
+  when <a href="https://rustup.rs">Rust</a> is installed. Without Rust the install
+  still works, and nxt runs on its Python code. In a checkout of nxt,
+  build it with <code>python native/build.py</code>; the
+  <a href="https://github.com/nxt-dev/nxt/blob/dev/CONTRIBUTING.md#the-faster-comp-engine-in-a-checkout">nxt contributing guide</a>
+  has the steps for each OS.</li>
+</ul>
+<p>To see which engine you have, run <code>nxt --version</code>. It ends with
+<code>Comp native</code> when the faster engine is in use, or <code>Comp python</code> and the
+reason when it isn't.</p>
+<p>nxt uses its Python code instead, with the same result, whenever the
+faster engine can't help:</p>
+<ul>
+<li>There is no build for your platform, or it doesn't load, or it is from
+  another version of nxt.</li>
+<li>It fails while working. nxt logs one warning and uses the Python code
+  for the rest of the session.</li>
+<li>A graph it doesn't composite yet, such as one that has never been saved.</li>
+</ul>
+<p>To turn it off, set the environment variable <code>NXT_COMP_ENGINE=python</code>.
+<code>NXT_NO_NATIVE=1</code> turns off everything the compiled module does.</p>
 <hr />
 <h1 id="host-applications">Host Applications</h1>
 <p>Each supported host gets a zip on the
@@ -337,9 +390,16 @@ folder and put the <code>nxt.mod</code> somewhere on your Maya modules path.</p>
 <h3 id="usage">Usage</h3>
 <p>When the plugin is loaded there is an <strong>nxt</strong> menu in Maya's main menu bar.
 Choose <strong>Open Editor</strong> to get started.</p>
+<p>To leave the <strong>nxt</strong> menu out, see
+<a href="#leaving-the-nxt-menu-out">Leaving the nxt menu out</a>. The <code>nxt_ui</code> command
+below is registered either way.</p>
 <p>The plugin also adds an <code>nxt_ui</code> command, for shelf buttons and scripts.
 There is one editor at a time: when an editor is already open, <code>nxt_ui</code>
 uses it rather than opening a second one.</p>
+<p>The editor's title shows the name of the scene Maya has open, for example
+<code>nxt maya [rig_v012.ma]</code>, and follows it when you open, save or start
+another scene. With several Maya sessions running, that tells you which
+Maya each editor belongs to. Blender does the same with its <code>.blend</code> file.</p>
 <table>
 <thead>
 <tr>
@@ -388,51 +448,11 @@ that it is deprecated. Use <code>cmds.nxt_ui(close=True)</code> and
 <code>cmds.nxt_ui(reload=True)</code> instead.</p>
 </div>
 <h3 id="running-a-graph-in-maya-standalone">Running a graph in Maya standalone</h3>
-<p>nxt_editor ships a small command line script, <code>run_maya_graph.py</code>, that runs
-a graph inside a headless Maya session (<code>maya.standalone</code>). It lives at
-<code>nxt_editor/integration/maya/run_maya_graph.py</code>, both in the Maya module
-and in a pip install of nxt-editor. Run it with Maya's own python,
-<code>mayapy</code>, which is in Maya's <code>bin</code> folder:</p>
+<p><code>run_maya_graph.py</code> runs a graph in a headless Maya session, with <code>mayapy</code>:</p>
 <pre><code>mayapy run_maya_graph.py -g path/to/graph.nxt
-mayapy run_maya_graph.py -g path/to/graph.nxt -s /start_node
-mayapy run_maya_graph.py -g path/to/graph.nxt -p &quot;{\&quot;/.name\&quot;: \&quot;test\&quot;}&quot;
-mayapy run_maya_graph.py -g path/to/graph.nxt -p path/to/parameters.json
 </code></pre>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Argument</th>
-<th style="text-align: left;">Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>-g</code>, <code>--graph_path</code></td>
-<td style="text-align: left;">The graph to run. Required.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-s</code>, <code>--start_node</code></td>
-<td style="text-align: left;">The node to start from. Without it the graph's start point is used.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>-p</code>, <code>--parameters</code></td>
-<td style="text-align: left;">Values to set before the graph runs, as a JSON dictionary or the path to a JSON file. Keys are attribute paths such as <code>/node.attr</code>. A <code>/node._enabled</code> key set to <code>true</code> or <code>false</code> enables or disables that node for this run.</td>
-</tr>
-</tbody>
-</table>
-<p>The script needs nxt importable from <code>mayapy</code>, which it is when the nxt
-Maya module is installed.</p>
-<p>To launch it from inside another graph, reference the builtin
-<code>sub_graphs.nxt</code> graph (<strong>File &gt; Reference Builtin Graph</strong>) and instance its
-<code>/_maya_standalone_graph</code> node. Set <code>_graph_path</code> to the graph to run,
-<code>_maya_version</code> (or <code>_MAYA_LOCATION</code> / <code>_mayapy_exe</code> if Maya is not installed
-in the default Windows location) and, if needed, <code>_parameters</code> and
-<code>_start_node</code>. Turn on <code>_wait</code> to make the build wait for Maya to finish
-before it continues.</p>
-<p><code>_start_node</code> is passed to <code>run_maya_graph.py</code> as <code>-s</code>. Its value is used as
-python, so write the node path as a string, for example <code>'/build_rig'</code>
-(<code>_graph_path</code> is written the same way). Leave it as <code>None</code> to run from the
-graph's own start point.</p>
+<p>See <a href="../headless/#maya">Running Graphs Headless</a> for its arguments, and for
+starting it from inside another graph.</p>
 <h2 id="unreal">Unreal</h2>
 <p>The Unreal plugin carries nxt, nxt_editor and Qt.py in its <code>Content/Python</code>
 folder, so it runs the nxt it was released with and does not install nxt
@@ -445,11 +465,16 @@ from PyPI. It is experimental: save early, save often.</p>
 <li>The first time, choose <strong>nxt &gt; Install Qt (PySide6)</strong>. Unreal ships no Qt,
    so this downloads PySide6 with the engine's own pip. See
    <a href="#qt-for-blender-and-unreal">Qt for Blender and Unreal</a>.</li>
+<li>Optionally, for smarter code completion, open the editor and install
+   <strong>Python Analysis (jedi)</strong> from <strong>Edit &gt; Preferences &gt; Optional Components</strong>. See
+   <a href="../optional_components/">Optional Components</a>.</li>
 </ol>
 <p>After that, the <strong>nxt</strong> menu in the main menu bar has <strong>Open Editor</strong>. The
 editor window is parented to the Unreal editor and stays responsive while
 Unreal runs. If a menu command fails, the error is logged and shown rather
 than taking the Unreal editor down.</p>
+<p>To run a graph in Unreal without the editor, from a shell or a farm, see
+<a href="../headless/#unreal">Running Graphs Headless</a>.</p>
 <p>To update, replace the plugin folder with the one from a newer release. If
 an older version of the plugin pip installed <code>nxt-editor</code> into the engine,
 the bundled copy is used ahead of it; you can remove the old one with
@@ -464,9 +489,14 @@ be installed or put on a path.</p>
 <li>Tick the add-on to enable it.</li>
 <li>The first time, choose <strong>NXT &gt; Install Qt (PySide6)</strong>. See
    <a href="#qt-for-blender-and-unreal">Qt for Blender and Unreal</a>.</li>
+<li>Optionally, for smarter code completion, open the editor and install
+   <strong>Python Analysis (jedi)</strong> from <strong>Edit &gt; Preferences &gt; Optional Components</strong>. See
+   <a href="../optional_components/">Optional Components</a>.</li>
 </ol>
 <p>The <strong>NXT</strong> menu appears in Blender's top bar, next to <strong>Help</strong>. Enabling the
 add-on does not open anything on its own.</p>
+<p>The editor's title shows the name of the <code>.blend</code> file that is open, for
+example <code>nxt blender [shot_010.blend]</code>, as it does for a Maya scene.</p>
 <table>
 <thead>
 <tr>
@@ -514,10 +544,13 @@ in its file browser), and <strong>Run Last Graph</strong> always does.</p>
 </div>
 <p>Graphs whose nodes use <code>bpy</code> can only be <em>run</em> in Blender, but they can be
 <em>edited</em> anywhere, including the standalone editor.</p>
+<p>To run a graph in Blender from a shell or a farm, without its UI, see
+<a href="../headless/#blender">Running Graphs Headless</a>.</p>
 <h2 id="qt-for-blender-and-unreal">Qt for Blender and Unreal</h2>
 <p>Blender and Unreal ship no Qt, and the nxt editor is a Qt application, so
-both menus offer <strong>Install Qt (PySide6)</strong>. It uses the host's own pip to
-install PySide6 once, into a folder outside the host:</p>
+both menus offer <strong>Install Qt (PySide6)</strong>. Qt is one of nxt's
+<a href="../optional_components/">Optional Components</a>. The menu item uses the
+host's own pip to install PySide6 once, into a folder outside the host:</p>
 <pre><code>~/nxt/deps/py&lt;python version&gt;
 </code></pre>
 <p>for example <code>~/nxt/deps/py311</code> for Unreal and <code>~/nxt/deps/py313</code> for
@@ -531,16 +564,48 @@ newest PySide6 crashes on, so they get PySide6 6.10 in a folder of its own,
 only matter when installing by hand.</p>
 <div class="admonition note">
 <p class="admonition-title">Studio installs and machines without internet access</p>
-<p>Set the <code>NXT_QT_DEPS</code> environment variable to a shared folder, and nxt
+<p>Set the <code>NXT_DEPS</code> environment variable to a shared folder, and nxt
 looks for (and installs) PySide6 under it instead of <code>~/nxt/deps</code>.
-Install it there once with each host's python:</p>
-<pre><code>&lt;unreal python&gt;    -m pip install --target &lt;shared&gt;/py311 "pyside6-essentials&gt;=6,&lt;6.12"
-&lt;blender 5 python&gt; -m pip install --target &lt;shared&gt;/py313 "pyside6-essentials&gt;=6,&lt;6.12"
-&lt;blender 4 python&gt; -m pip install --target &lt;shared&gt;/py311-crt14.29 "pyside6-essentials&gt;=6,&lt;6.11"
-</code></pre>
+<code>NXT_QT_DEPS</code>, its older name, still works. Set <code>NXT_DEPS_WHEELS</code> to a
+folder of wheels made with <code>pip download</code>, and installs come from there
+with no internet access. See
+<a href="../optional_components/#for-studios">Optional Components</a>.</p>
 <p>If <code>NXT_USER_DIR</code> is set, the default folder is <code>$NXT_USER_DIR/deps</code>
 rather than <code>~/nxt/deps</code>.</p>
 </div>
+<h2 id="leaving-the-nxt-menu-out">Leaving the nxt menu out</h2>
+<p>A pipeline that opens the editor from its own menu or shelf can leave nxt's
+own menu out of every host: set the environment variable <code>NXT_NO_MENU=1</code>
+before the plugin loads, for example in the <code>nxt.mod</code> module file, the
+studio's Blender startup environment, or Unreal's launch environment. An
+empty value, <code>0</code>, <code>false</code>, <code>no</code> or <code>off</code> keeps the menu. The rule is the same
+in Maya, Blender and Unreal.</p>
+<p>Everything else still loads, and the editor opens from the host's Python:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Host</th>
+<th style="text-align: left;">Open the editor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Maya</td>
+<td style="text-align: left;"><code>cmds.nxt_ui()</code> (see <a href="#usage">Maya usage</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Blender</td>
+<td style="text-align: left;"><code>bpy.ops.nxt.open_editor()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Unreal</td>
+<td style="text-align: left;"><code>import nxt_unreal_menu; nxt_unreal_menu.launch_nxt_editor()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The other menu items are there too: in Blender every item is a
+<code>bpy.ops.nxt</code> operator, such as <code>bpy.ops.nxt.install_qt()</code>, and in Unreal
+<code>nxt_unreal_menu.install_qt()</code>.</p>
 <h2 id="other-hosts">Other hosts</h2>
 <p>nxt can run inside any host with a Python 3 interpreter that nxt-core
 supports. The editor additionally needs PySide6. Planned host plugins

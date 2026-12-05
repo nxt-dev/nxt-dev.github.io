@@ -1,0 +1,409 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_root_relative_references &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_root_relative_references</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_root_relative_references</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A file picked from under a root is stored relative to that root.</span>
+
+<span class="sd">A reference typed as `shared/rig.nxt` is found through NXT_FILE_ROOTS on any</span>
+<span class="sd">machine. The same file picked in a file browser used to be stored as the</span>
+<span class="sd">whole path it was picked at, which only loads on that machine, so graphs</span>
+<span class="sd">built by picking and graphs built by typing behaved differently.</span>
+
+<span class="sd">The rule stays narrow. Beside the layer still wins. A root relative path</span>
+<span class="sd">is only stored when it resolves back to the very file that was picked, and</span>
+<span class="sd">never with `..` in it. Nothing is rewritten on save: this is only how a</span>
+<span class="sd">picked file is written down.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_io</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">file_fallbacks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span><span class="o">.</span><span class="n">propagate</span> <span class="o">=</span> <span class="kc">False</span>
+
+
+<div class="viewcode-block" id="RootRelativeCase">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RootRelativeCase</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RootRelativeCase.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_root_ref_'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">project</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">folder</span><span class="p">(</span><span class="s1">'project'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">first_root</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">folder</span><span class="p">(</span><span class="s1">'first_root'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">second_root</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">folder</span><span class="p">(</span><span class="s1">'second_root'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">elsewhere</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">folder</span><span class="p">(</span><span class="s1">'elsewhere'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_roots</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">second_root</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RootRelativeCase.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RootRelativeCase.folder">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase.folder">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">folder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+<div class="viewcode-block" id="RootRelativeCase.set_roots">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase.set_roots">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_roots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">roots</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> \
+            <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">ROOT_PATH_SEP</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">roots</span><span class="p">)</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="RootRelativeCase.write">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.RootRelativeCase.write">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">'layer'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">directory</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="n">alias</span><span class="p">,</span>
+                       <span class="s1">'references'</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">references</span><span class="p">)},</span> <span class="n">file_object</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="PickedFromUnderARoot">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedFromUnderARoot">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PickedFromUnderARoot</span><span class="p">(</span><span class="n">RootRelativeCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="PickedFromUnderARoot.test_stored_relative_to_the_root">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_stored_relative_to_the_root">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_stored_relative_to_the_root</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'shared'</span><span class="p">),</span>
+                            <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'shared/rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PickedFromUnderARoot.test_any_root_will_do">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_any_root_will_do">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_any_root_will_do</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">second_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PickedFromUnderARoot.test_it_loads_from_where_it_was_picked">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_it_loads_from_where_it_was_picked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_loads_from_where_it_was_picked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'shared'</span><span class="p">),</span>
+                            <span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">'picked'</span><span class="p">)</span>
+        <span class="n">stored</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">)</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="s1">'top.nxt'</span><span class="p">,</span> <span class="s1">'top'</span><span class="p">,</span> <span class="p">[</span><span class="n">stored</span><span class="p">])</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">top</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'picked'</span><span class="p">,</span>
+                      <span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="PickedFromUnderARoot.test_a_layer_that_was_never_saved">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_a_layer_that_was_never_saved">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_layer_that_was_never_saved</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># No folder to be beside yet, but a root is a root from anywhere.</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'rig.nxt'</span><span class="p">,</span>
+                         <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="WhatStaysAsItWas">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WhatStaysAsItWas</span><span class="p">(</span><span class="n">RootRelativeCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="WhatStaysAsItWas.test_beside_the_layer_still_wins">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_beside_the_layer_still_wins">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_beside_the_layer_still_wins</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The project is itself under a root here, and the file is beside</span>
+        <span class="c1"># the layer: relative to the layer is the shorter, older answer.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_roots</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">)</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="s1">'beside.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'beside.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="WhatStaysAsItWas.test_under_no_root_is_stored_whole">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_under_no_root_is_stored_whole">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_under_no_root_is_stored_whole</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elsewhere</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">picked</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span>
+                         <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="WhatStaysAsItWas.test_no_roots_at_all">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_no_roots_at_all">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_no_roots_at_all</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">picked</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span>
+                         <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="WhatStaysAsItWas.test_never_up_and_out_of_a_root">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_never_up_and_out_of_a_root">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_never_up_and_out_of_a_root</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elsewhere</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="n">stored</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="n">stored</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WhatStaysAsItWas.test_a_file_an_earlier_root_would_hide_is_stored_whole">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_a_file_an_earlier_root_would_hide_is_stored_whole">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_file_an_earlier_root_would_hide_is_stored_whole</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Stored as rig.nxt, loading would take the first root's file,</span>
+        <span class="c1"># which is not the one that was picked.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">'hides_it'</span><span class="p">)</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">second_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s1">'picked'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">picked</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span>
+                         <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span><span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="link_folder">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.link_folder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">link_folder</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">link</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A symlink to a folder, or a junction where Windows will not let a</span>
+<span class="sd">    symlink be made. Skips the test when neither can be."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">link</span><span class="p">,</span> <span class="n">target_is_directory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">link</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">NotImplementedError</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'nt'</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">import</span><span class="w"> </span><span class="nn">_winapi</span>
+            <span class="n">_winapi</span><span class="o">.</span><span class="n">CreateJunction</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">link</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+            <span class="k">pass</span>
+    <span class="k">raise</span> <span class="n">unittest</span><span class="o">.</span><span class="n">SkipTest</span><span class="p">(</span><span class="s1">'cannot link folders here'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PickedThroughALink">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedThroughALink">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PickedThroughALink</span><span class="p">(</span><span class="n">RootRelativeCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A path picked through a link keeps the link. `current` is the point</span>
+<span class="sd">    of `root/current/rig.nxt`: it moves on to the next version."""</span>
+
+<div class="viewcode-block" id="PickedThroughALink.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedThroughALink.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">PickedThroughALink</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">setUp</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'v12'</span><span class="p">),</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="n">link_folder</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'v12'</span><span class="p">),</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'current'</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PickedThroughALink.test_under_a_root">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedThroughALink.test_under_a_root">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_under_a_root</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'current'</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'current/rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PickedThroughALink.test_beside_the_layer">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedThroughALink.test_beside_the_layer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_beside_the_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'current'</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'current/rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="PickedThroughALink.test_a_root_reached_by_another_name">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.PickedThroughALink.test_a_root_reached_by_another_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_root_reached_by_another_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The root is set as the link, the file picked from the real folder.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_roots</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'current'</span><span class="p">))</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'v12'</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="OddNames">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.OddNames">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OddNames</span><span class="p">(</span><span class="n">RootRelativeCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="OddNames.test_a_name_that_starts_with_two_dots">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.OddNames.test_a_name_that_starts_with_two_dots">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_name_that_starts_with_two_dots</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'..odd.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'..odd.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="OddNames.test_beside_the_layer_too">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.OddNames.test_beside_the_layer_too">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_beside_the_layer_too</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="s1">'..odd.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'..odd.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Compactors">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.Compactors">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Compactors</span><span class="p">(</span><span class="n">RootRelativeCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Compactors.test_one_that_raises_is_passed_over">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.Compactors.test_one_that_raises_is_passed_over">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_one_that_raises_is_passed_over</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">broken</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s1">'not today'</span><span class="p">)</span>
+        <span class="n">nxt_io</span><span class="o">.</span><span class="n">plugin_compactors</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">broken</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">nxt_io</span><span class="o">.</span><span class="n">plugin_compactors</span><span class="o">.</span><span class="n">remove</span><span class="p">,</span> <span class="n">broken</span><span class="p">)</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Compactors.test_one_that_points_somewhere_else_is_not_believed">
+<a class="viewcode-back" href="../../../nxt.test.test_root_relative_references.html#nxt.test.test_root_relative_references.Compactors.test_one_that_points_somewhere_else_is_not_believed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_one_that_points_somewhere_else_is_not_believed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'other.nxt'</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrong</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s1">'other.nxt'</span>
+        <span class="n">nxt_io</span><span class="o">.</span><span class="n">plugin_compactors</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">wrong</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">nxt_io</span><span class="o">.</span><span class="n">plugin_compactors</span><span class="o">.</span><span class="n">remove</span><span class="p">,</span> <span class="n">wrong</span><span class="p">)</span>
+        <span class="n">picked</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first_root</span><span class="p">,</span> <span class="s1">'rig.nxt'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'rig.nxt'</span><span class="p">,</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">stored_reference_path</span><span class="p">(</span>
+            <span class="n">picked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">))</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

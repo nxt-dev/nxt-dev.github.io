@@ -1,20 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.remote package &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -42,18 +43,20 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.remote package</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.remote package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-nxt.remote">Module contents</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.test.html">nxt.test package</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -72,7 +75,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
       <li class="breadcrumb-item active">nxt.remote package</li>
       <li class="wy-breadcrumbs-aside">
@@ -85,28 +87,86 @@
            <div itemprop="articleBody">
              
   <section id="nxt-remote-package">
-<h1>nxt.remote package<a class="headerlink" href="#nxt-remote-package" title="Permalink to this headline"></a></h1>
+<h1>nxt.remote package<a class="headerlink" href="#nxt-remote-package" title="Link to this heading"></a></h1>
 <section id="submodules">
-<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline"></a></h2>
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="nxt.remote.client.html">nxt.remote.client module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="nxt.remote.contexts.html">nxt.remote.contexts module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="nxt.remote.nxt_socket.html">nxt.remote.nxt_socket module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="nxt.remote.server.html">nxt.remote.server module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nxt.remote.client.html">nxt.remote.client module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.client.html#nxt.remote.client.NxtClient"><code class="docutils literal notranslate"><span class="pre">NxtClient</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nxt.remote.contexts.html">nxt.remote.contexts module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.contexts.html#nxt.remote.contexts.RemoteContext"><code class="docutils literal notranslate"><span class="pre">RemoteContext</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.contexts.html#nxt.remote.contexts.register_context"><code class="docutils literal notranslate"><span class="pre">register_context()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.contexts.html#nxt.remote.contexts.find_context_by_name"><code class="docutils literal notranslate"><span class="pre">find_context_by_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.contexts.html#nxt.remote.contexts.iter_context_names"><code class="docutils literal notranslate"><span class="pre">iter_context_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.contexts.html#nxt.remote.contexts.get_current_context_exe_name"><code class="docutils literal notranslate"><span class="pre">get_current_context_exe_name()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nxt.remote.nxt_socket.html">nxt.remote.nxt_socket module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE"><code class="docutils literal notranslate"><span class="pre">COM_TYPE</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.LOG"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.LOG</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.CACHE"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.CACHE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.SHUTDOWN"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.SHUTDOWN</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.PING"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.PING</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.WAIT"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.WAIT</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.COM_TYPE.ERR"><code class="docutils literal notranslate"><span class="pre">COM_TYPE.ERR</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.format_msg"><code class="docutils literal notranslate"><span class="pre">format_msg()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.get_nxt_model"><code class="docutils literal notranslate"><span class="pre">get_nxt_model()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel"><code class="docutils literal notranslate"><span class="pre">SocketClientModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.load"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.run"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.run()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.refresh"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.refresh()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.close"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.close()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.open"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.open()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.ping"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.ping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.SocketClientModel.get_cache"><code class="docutils literal notranslate"><span class="pre">SocketClientModel.get_cache()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.send_log"><code class="docutils literal notranslate"><span class="pre">send_log()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.send_to_server"><code class="docutils literal notranslate"><span class="pre">send_to_server()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.IPCWait"><code class="docutils literal notranslate"><span class="pre">IPCWait</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.IPCWait.send_wait_msg"><code class="docutils literal notranslate"><span class="pre">IPCWait.send_wait_msg()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.NXTSocketLogHandler"><code class="docutils literal notranslate"><span class="pre">NXTSocketLogHandler</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.nxt_socket.html#nxt.remote.nxt_socket.NXTSocketLogHandler.emit"><code class="docutils literal notranslate"><span class="pre">NXTSocketLogHandler.emit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nxt.remote.remote_context_template.html">nxt.remote.remote_context_template module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nxt.remote.server.html">nxt.remote.server module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.NxtServerException"><code class="docutils literal notranslate"><span class="pre">NxtServerException</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.NxtServer"><code class="docutils literal notranslate"><span class="pre">NxtServer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.ServerFunctions"><code class="docutils literal notranslate"><span class="pre">ServerFunctions</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.ServerFunctions.get_log_location"><code class="docutils literal notranslate"><span class="pre">ServerFunctions.get_log_location()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.ServerFunctions.is_alive"><code class="docutils literal notranslate"><span class="pre">ServerFunctions.is_alive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.ServerFunctions.exec_in_headless"><code class="docutils literal notranslate"><span class="pre">ServerFunctions.exec_in_headless()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.ServerFunctions.kill"><code class="docutils literal notranslate"><span class="pre">ServerFunctions.kill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.secure_address"><code class="docutils literal notranslate"><span class="pre">secure_address()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.remote.server.html#nxt.remote.server.run_server"><code class="docutils literal notranslate"><span class="pre">run_server()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
 <section id="module-nxt.remote">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-nxt.remote" title="Permalink to this headline"></a></h2>
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-nxt.remote" title="Link to this heading"></a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.remote.get_running_server_address">
-<span class="sig-name descname"><span class="pre">get_running_server_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">as_str</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/remote.html#get_running_server_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.remote.get_running_server_address" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_running_server_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">as_str</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/remote.html#get_running_server_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.remote.get_running_server_address" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.remote.get_server_info_filepath">
-<span class="sig-name descname"><span class="pre">get_server_info_filepath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/remote.html#get_server_info_filepath"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.remote.get_server_info_filepath" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_server_info_filepath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/remote.html#get_server_info_filepath"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.remote.get_server_info_filepath" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </section>

@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview: module code &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/doctools.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -70,8 +71,11 @@
 <ul><li><a href="nxt.html">nxt</a></li>
 <ul><li><a href="nxt/clean_json.html">nxt.clean_json</a></li>
 <li><a href="nxt/cli.html">nxt.cli</a></li>
+<li><a href="nxt/comp_plan.html">nxt.comp_plan</a></li>
 <li><a href="nxt/constants.html">nxt.constants</a></li>
+<li><a href="nxt/env_files.html">nxt.env_files</a></li>
 <li><a href="nxt/legacy.html">nxt.legacy</a></li>
+<li><a href="nxt/native.html">nxt.native</a></li>
 <li><a href="nxt/nxt_io.html">nxt.nxt_io</a></li>
 <li><a href="nxt/nxt_layer.html">nxt.nxt_layer</a></li>
 <li><a href="nxt/nxt_log.html">nxt.nxt_log</a></li>
@@ -88,7 +92,46 @@
 </ul><li><a href="nxt/runtime.html">nxt.runtime</a></li>
 <li><a href="nxt/session.html">nxt.session</a></li>
 <li><a href="nxt/stage.html">nxt.stage</a></li>
-<li><a href="nxt/tokens.html">nxt.tokens</a></li>
+<li><a href="nxt/test.html">nxt.test</a></li>
+<ul><li><a href="nxt/test/test_builtin_attrs.html">nxt.test.test_builtin_attrs</a></li>
+<li><a href="nxt/test/test_builtins.html">nxt.test.test_builtins</a></li>
+<li><a href="nxt/test/test_circular_paths.html">nxt.test.test_circular_paths</a></li>
+<li><a href="nxt/test/test_cli.html">nxt.test.test_cli</a></li>
+<li><a href="nxt/test/test_comp_engines.html">nxt.test.test_comp_engines</a></li>
+<li><a href="nxt/test/test_duplicate_paths.html">nxt.test.test_duplicate_paths</a></li>
+<li><a href="nxt/test/test_enabled_comp.html">nxt.test.test_enabled_comp</a></li>
+<li><a href="nxt/test/test_env_files.html">nxt.test.test_env_files</a></li>
+<li><a href="nxt/test/test_large_stage_attrs.html">nxt.test.test_large_stage_attrs</a></li>
+<li><a href="nxt/test/test_layer.html">nxt.test.test_layer</a></li>
+<li><a href="nxt/test/test_layers_know_their_parent.html">nxt.test.test_layers_know_their_parent</a></li>
+<li><a href="nxt/test/test_legacy.html">nxt.test.test_legacy</a></li>
+<li><a href="nxt/test/test_missing_reference_kept.html">nxt.test.test_missing_reference_kept</a></li>
+<li><a href="nxt/test/test_native.html">nxt.test.test_native</a></li>
+<li><a href="nxt/test/test_newer_files.html">nxt.test.test_newer_files</a></li>
+<li><a href="nxt/test/test_path_expand_cache.html">nxt.test.test_path_expand_cache</a></li>
+<li><a href="nxt/test/test_pathing.html">nxt.test.test_pathing</a></li>
+<li><a href="nxt/test/test_plugins.html">nxt.test.test_plugins</a></li>
+<li><a href="nxt/test/test_ranked_list.html">nxt.test.test_ranked_list</a></li>
+<li><a href="nxt/test/test_readme_versions.html">nxt.test.test_readme_versions</a></li>
+<li><a href="nxt/test/test_reference_leaves_files.html">nxt.test.test_reference_leaves_files</a></li>
+<li><a href="nxt/test/test_reference_paths.html">nxt.test.test_reference_paths</a></li>
+<li><a href="nxt/test/test_relative_roots.html">nxt.test.test_relative_roots</a></li>
+<li><a href="nxt/test/test_reload_layers.html">nxt.test.test_reload_layers</a></li>
+<li><a href="nxt/test/test_remove_sublayer_recursion.html">nxt.test.test_remove_sublayer_recursion</a></li>
+<li><a href="nxt/test/test_rename_attr_refs.html">nxt.test.test_rename_attr_refs</a></li>
+<li><a href="nxt/test/test_rename_keeps_position.html">nxt.test.test_rename_keeps_position</a></li>
+<li><a href="nxt/test/test_resolve.html">nxt.test.test_resolve</a></li>
+<li><a href="nxt/test/test_retarget_instances.html">nxt.test.test_retarget_instances</a></li>
+<li><a href="nxt/test/test_root_relative_references.html">nxt.test.test_root_relative_references</a></li>
+<li><a href="nxt/test/test_runtime_copy.html">nxt.test.test_runtime_copy</a></li>
+<li><a href="nxt/test/test_save_as_references.html">nxt.test.test_save_as_references</a></li>
+<li><a href="nxt/test/test_session_log.html">nxt.test.test_session_log</a></li>
+<li><a href="nxt/test/test_spec_graphs.html">nxt.test.test_spec_graphs</a></li>
+<li><a href="nxt/test/test_stage.html">nxt.test.test_stage</a></li>
+<li><a href="nxt/test/test_tokens.html">nxt.test.test_tokens</a></li>
+<li><a href="nxt/test/test_unicode.html">nxt.test.test_unicode</a></li>
+<li><a href="nxt/test/test_variable_references.html">nxt.test.test_variable_references</a></li>
+</ul><li><a href="nxt/tokens.html">nxt.tokens</a></li>
 </ul></ul>
 
            </div>

@@ -1,0 +1,7 @@
+nxt.test.test\_stage module
+===========================
+
+.. automodule:: nxt.test.test_stage
+   :members:
+   :show-inheritance:
+   :undoc-members:

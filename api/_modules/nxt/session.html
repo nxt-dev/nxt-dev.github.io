@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.session &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -91,18 +92,37 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="Session"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Session</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="Session">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Session</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Nxt Session, manages loading, saving, and execution of graphs."""</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_files</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">log_file</span> <span class="o">=</span> <span class="n">nxt_log</span><span class="o">.</span><span class="n">make_session_log</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rpc_server</span> <span class="o">=</span> <span class="kc">None</span>
 
+<div class="viewcode-block" id="Session.close">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Let go of what this session holds outside of itself: its rpc</span>
+<span class="sd">        server, if it owns one, and its log file. Call it when you are done</span>
+<span class="sd">        with a session, otherwise the session keeps logging to its file for</span>
+<span class="sd">        as long as the interpreter lives. Safe to call more than once.</span>
+
+<span class="sd">        :return: None</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rpc_server</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">shutdown_rpc_server</span><span class="p">()</span>
+        <span class="n">nxt_log</span><span class="o">.</span><span class="n">stop_session_log</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">log_file</span><span class="p">)</span></div>
+
+
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">loaded_files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_files</span>
 
-<div class="viewcode-block" id="Session.new_file"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.new_file">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">new_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Session.new_file">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.new_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">new_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Create a new (empty) graph.</span>
 
 <span class="sd">        :return: New graph object.</span>
@@ -111,7 +131,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_files</span><span class="p">[</span><span class="n">new_graph</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_graph</span>
         <span class="k">return</span> <span class="n">new_graph</span></div>
 
-<div class="viewcode-block" id="Session.get_unused_graph_name"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.get_unused_graph_name">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_unused_graph_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.get_unused_graph_name">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.get_unused_graph_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_unused_graph_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Used by new_file() to make sure that any new graph created won't</span>
 <span class="sd">        conflict with the names of currently open graphs.</span>
 
@@ -138,7 +161,10 @@
 
         <span class="k">return</span> <span class="n">result_name</span></div>
 
-<div class="viewcode-block" id="Session.load_file"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.load_file">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">load_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.load_file">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.load_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Create a new graph from given filepath.</span>
 
 <span class="sd">        :param filepath: Path to .json file to load.</span>
@@ -156,7 +182,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_loaded_files</span><span class="p">[</span><span class="n">new_stage</span><span class="o">.</span><span class="n">uid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_stage</span>
         <span class="k">return</span> <span class="n">new_stage</span></div>
 
-<div class="viewcode-block" id="Session.unload_file"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.unload_file">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">unload_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uid</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.unload_file">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.unload_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unload_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uid</span><span class="p">):</span>
         <span class="n">unload_key</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">loaded_files</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="n">uid</span><span class="p">]</span>
         <span class="n">uid_lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">loaded_files</span><span class="o">.</span><span class="n">keys</span><span class="p">()]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">unload_key</span><span class="p">:</span>
@@ -166,7 +195,10 @@
         <span class="n">unload_key</span> <span class="o">=</span> <span class="n">unload_key</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">loaded_files</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">unload_key</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Session.save_file"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.save_file">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">save_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph_file_path</span><span class="p">,</span> <span class="n">new_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.save_file">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.save_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph_file_path</span><span class="p">,</span> <span class="n">new_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""The file to save is specified via graph_file_path.</span>
 <span class="sd">        If new_path is specified, it will change the path used to</span>
 <span class="sd">        identify the graph in the future.</span>
@@ -195,10 +227,16 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span></div>
 
-<div class="viewcode-block" id="Session.save_layer"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.save_layer">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">save_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">filepath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">as_copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.save_layer">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.save_layer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">filepath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">as_copy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
         <span class="n">layer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="n">filepath</span><span class="p">,</span> <span class="n">as_copy</span><span class="o">=</span><span class="n">as_copy</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Session.get_stage"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.get_stage">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_stage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.get_stage">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.get_stage">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_stage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Get the graph object for a specified file path.</span>
 <span class="sd">        If the file is not already loaded, it will be.</span>
 
@@ -214,7 +252,10 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="Session.execute_graph"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.execute_graph">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+
+<div class="viewcode-block" id="Session.execute_graph">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.execute_graph">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                       <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Execute the graph at the given file path. Optionally at given</span>
 <span class="sd">        start. You may provided parameters to the parameter arg. The data</span>
@@ -257,17 +298,24 @@
             <span class="k">finally</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">shutdown_rpc_server</span><span class="p">()</span></div>
 
-<div class="viewcode-block" id="Session.execute_nodes"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.execute_nodes">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">execute_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">node_paths</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.execute_nodes">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.execute_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filepath</span><span class="p">,</span> <span class="n">node_paths</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">stage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_stage</span><span class="p">(</span><span class="n">filepath</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_rpc_if_needed</span><span class="p">(</span><span class="n">stage</span><span class="p">)</span>
         <span class="n">comp_layer</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">stage</span><span class="o">.</span><span class="n">execute_nodes</span><span class="p">(</span><span class="n">node_paths</span><span class="o">=</span><span class="n">node_paths</span><span class="p">,</span>
-                                       <span class="n">layer</span><span class="o">=</span><span class="n">comp_layer</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">)</span>
+                                       <span class="n">layer</span><span class="o">=</span><span class="n">comp_layer</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
+                                       <span class="n">use_layer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">finally</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">shutdown_rpc_server</span><span class="p">()</span></div>
 
-<div class="viewcode-block" id="Session.start_rpc_if_needed"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.start_rpc_if_needed">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">start_rpc_if_needed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stage</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Session.start_rpc_if_needed">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.start_rpc_if_needed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_rpc_if_needed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stage</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Given a stage this method parses for the remote context node,</span>
 <span class="sd">        if it is found in the stage's sub_layers an rpc is started.</span>
 <span class="sd">        (if one is already run a new on will NOT be started)</span>
@@ -293,6 +341,7 @@
             <span class="k">return</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'It was determined you do not need an rpc server.'</span><span class="p">)</span></div>
 
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_start_rpc_server</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">custom_stdout</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">rpc_log_filepath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                           <span class="n">socket_log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stream_handler</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Directly start the RPC server regardless of need for it.</span>
@@ -312,7 +361,9 @@
                                             <span class="n">stream_handler</span><span class="o">=</span><span class="n">stream_handler</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rpc_server</span> <span class="o">=</span> <span class="n">rpc_server</span>
 
-<div class="viewcode-block" id="Session.shutdown_rpc_server"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.shutdown_rpc_server">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">shutdown_rpc_server</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="Session.shutdown_rpc_server">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.Session.shutdown_rpc_server">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shutdown_rpc_server</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Attempts to close THIS session's rpc server, if this session</span>
 <span class="sd">        doesn't own the server it will not shut it down.</span>
 <span class="sd">        :return: None</span>
@@ -326,10 +377,14 @@
         <span class="k">except</span><span class="p">:</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Failed to shut down rpc server!'</span><span class="p">)</span>
             <span class="k">pass</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rpc_server</span> <span class="o">=</span> <span class="kc">None</span></div></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rpc_server</span> <span class="o">=</span> <span class="kc">None</span></div>
+</div>
 
 
-<div class="viewcode-block" id="RPCServerProcess"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">RPCServerProcess</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RPCServerProcess">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RPCServerProcess</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="n">STARTUP_TIMEOUT</span> <span class="o">=</span> <span class="mi">5</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">use_custom_stdout</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stdout_filepath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -355,7 +410,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">socket_logging</span> <span class="o">=</span> <span class="n">socket_log</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stream_handler</span> <span class="o">=</span> <span class="n">stream_handler</span>
 
-<div class="viewcode-block" id="RPCServerProcess.start"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.start">[docs]</a>    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="RPCServerProcess.start">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.start">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">use_custom_stdout</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stdout_filepath</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
               <span class="n">socket_log</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">stream_handler</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Quick start method for starting and returning a server if needed</span>
@@ -375,7 +432,10 @@
         <span class="k">if</span> <span class="n">rpc_server</span><span class="o">.</span><span class="n">run</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">rpc_server</span></div>
 
-<div class="viewcode-block" id="RPCServerProcess.run"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.run">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RPCServerProcess.run">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Method for starting rpc server sub-process</span>
 
 <span class="sd">        :raises: OSError</span>
@@ -395,7 +455,8 @@
                 <span class="n">_ext</span> <span class="o">=</span> <span class="s1">'.nxtlog'</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">server_log_file</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">generate_temp_file</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="n">_ext</span><span class="p">)</span>
                 <span class="n">nxt_log</span><span class="o">.</span><span class="n">track_log_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">server_log_file</span><span class="p">)</span>
-            <span class="n">server_log_handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">server_log_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span>
+            <span class="n">server_log_handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">server_log_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span>
+                                     <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
             <span class="n">nxt_log</span><span class="o">.</span><span class="n">startup_log_socket</span><span class="p">(</span><span class="n">stream_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stream_handler</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">server_log_handle</span> <span class="o">=</span> <span class="kc">None</span>
@@ -418,7 +479,10 @@
             <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">nxt_log</span><span class="o">.</span><span class="n">VERBOSE_ENV_VAR</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_env_verbosity</span>
         <span class="k">return</span> <span class="kc">True</span></div>
 
-<div class="viewcode-block" id="RPCServerProcess.is_running"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.is_running">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_running</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RPCServerProcess.is_running">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.is_running">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_running</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Attempts to connect to the rpc server as a client, if that fails</span>
 <span class="sd">        because the connection is refused the subprocess is polled. If this</span>
 <span class="sd">        instance doesn't own the subprocess and it fails to connect as a</span>
@@ -438,7 +502,10 @@
                     <span class="n">is_running</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="n">is_running</span></div>
 
-<div class="viewcode-block" id="RPCServerProcess.terminate"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.terminate">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">terminate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RPCServerProcess.terminate">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.terminate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">terminate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Attempts to kill the rpc server.</span>
 <span class="sd">        Note: The server is killed even if it isn't owned by this class!</span>
 
@@ -465,7 +532,10 @@
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'Unable to kill rpc process!'</span><span class="p">)</span>
         <span class="n">nxt_log</span><span class="o">.</span><span class="n">shutdown_log_socket</span><span class="p">()</span></div>
 
-<div class="viewcode-block" id="RPCServerProcess.is_port_available"><a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.is_port_available">[docs]</a>    <span class="nd">@staticmethod</span>
+
+<div class="viewcode-block" id="RPCServerProcess.is_port_available">
+<a class="viewcode-back" href="../../nxt.session.html#nxt.session.RPCServerProcess.is_port_available">[docs]</a>
+    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_port_available</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">"""Checks if the rpc port is occupied.</span>
 <span class="sd">        :return: bool</span>
@@ -476,7 +546,9 @@
         <span class="n">s</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">results</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
-        <span class="k">return</span> <span class="kc">True</span></div></div>
+        <span class="k">return</span> <span class="kc">True</span></div>
+</div>
+
 </pre></div>
 
            </div>

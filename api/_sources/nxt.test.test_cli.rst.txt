@@ -1,0 +1,7 @@
+nxt.test.test\_cli module
+=========================
+
+.. automodule:: nxt.test.test_cli
+   :members:
+   :show-inheritance:
+   :undoc-members:

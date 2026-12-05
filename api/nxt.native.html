@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.native module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.nxt_io module" href="nxt.nxt_io.html" />
+    <link rel="prev" title="nxt.legacy module" href="nxt.legacy.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.native module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.native.load_error"><code class="docutils literal notranslate"><span class="pre">load_error</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.native.platform_tag"><code class="docutils literal notranslate"><span class="pre">platform_tag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.native.PASS_THROUGH"><code class="docutils literal notranslate"><span class="pre">PASS_THROUGH</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.native.disable"><code class="docutils literal notranslate"><span class="pre">disable()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+      <li class="breadcrumb-item active">nxt.native module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.native.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.native">
+<span id="nxt-native-module"></span><h1>nxt.native module<a class="headerlink" href="#module-nxt.native" title="Link to this heading"></a></h1>
+<p>Optional native speedups.</p>
+<p>nxt ships a compiled module for each OS it supports, in nxt/_bin/&lt;platform&gt;/.
+Built for Python’s stable ABI, one build serves every Python from 3.10 up,
+including the ones inside Maya, Blender and Unreal. Every function in it has
+a Python twin in nxt that gives the same result, so when the module is
+missing or won’t load, nxt runs exactly the same, only slower.</p>
+<p>Set NXT_NO_NATIVE=1 to use the Python code even where the module loads.</p>
+<p><code class="docutils literal notranslate"><span class="pre">lib</span></code> is the loaded module, or None.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="nxt.native.load_error">
+<span class="sig-name descname"><span class="pre">load_error</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#nxt.native.load_error" title="Link to this definition"></a></dt>
+<dd><p>Why the build for this OS did not load, or None, for nxt –version.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.native.platform_tag">
+<span class="sig-name descname"><span class="pre">platform_tag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/native.html#platform_tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.native.platform_tag" title="Link to this definition"></a></dt>
+<dd><p>The _bin folder for this OS and processor, or None if nxt has no
+build for it.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="nxt.native.PASS_THROUGH">
+<span class="sig-name descname"><span class="pre">PASS_THROUGH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&lt;class</span> <span class="pre">'KeyboardInterrupt'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'SystemExit'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'GeneratorExit'&gt;)</span></span><a class="headerlink" href="#nxt.native.PASS_THROUGH" title="Link to this definition"></a></dt>
+<dd><p>Not failures of the module, left to go where they were going.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.native.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/native.html#disable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.native.disable" title="Link to this definition"></a></dt>
+<dd><p>Use the Python code from now on, the native module having failed
+while doing what is named. Called from an except block; says why, once.</p>
+<p>A failure is any exception, a Rust panic among them, which reaches
+Python as a BaseException.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.legacy.html" class="btn btn-neutral float-left" title="nxt.legacy module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.nxt_io.html" class="btn btn-neutral float-right" title="nxt.nxt_io module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

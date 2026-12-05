@@ -1,20 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.runtime module &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -42,30 +43,41 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.runtime module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.runtime module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.w"><code class="docutils literal notranslate"><span class="pre">w()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.execute"><code class="docutils literal notranslate"><span class="pre">execute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.Console"><code class="docutils literal notranslate"><span class="pre">Console</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.get_traceback_lineno"><code class="docutils literal notranslate"><span class="pre">get_traceback_lineno()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.GraphError"><code class="docutils literal notranslate"><span class="pre">GraphError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.GraphSyntaxError"><code class="docutils literal notranslate"><span class="pre">GraphSyntaxError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.InvalidNodeError"><code class="docutils literal notranslate"><span class="pre">InvalidNodeError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.ExitNode"><code class="docutils literal notranslate"><span class="pre">ExitNode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.runtime.ExitGraph"><code class="docutils literal notranslate"><span class="pre">ExitGraph</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -84,7 +96,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
       <li class="breadcrumb-item active">nxt.runtime module</li>
       <li class="wy-breadcrumbs-aside">
@@ -97,20 +108,20 @@
            <div itemprop="articleBody">
              
   <section id="module-nxt.runtime">
-<span id="nxt-runtime-module"></span><h1>nxt.runtime module<a class="headerlink" href="#module-nxt.runtime" title="Permalink to this headline"></a></h1>
+<span id="nxt-runtime-module"></span><h1>nxt.runtime module<a class="headerlink" href="#module-nxt.runtime" title="Link to this heading"></a></h1>
 <p>Code used while a graph is running.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.runtime.w">
-<span class="sig-name descname"><span class="pre">w</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quote_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#w"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.w" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">w</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quote_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#w"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.w" title="Link to this definition"></a></dt>
 <dd><p>Wraps given string in quotes.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>string</strong> (<em>str</em>) – Input string to be wrapped</p></li>
 <li><p><strong>quote_type</strong> (<em>int</em><em> or </em><em>str</em>) – Int 1: ‘, 2: “, 3: ‘’’, 4: “”” Default is 1, any         string can also be provided and we will wrap the string arg in that         string ie w(‘Hello World’, ‘$’) returns ‘$Hello World$’.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>String wrapped in quote marks or custom string</p>
 </dd>
 </dl>
@@ -118,17 +129,17 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.runtime.execute">
-<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.execute" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.execute" title="Link to this definition"></a></dt>
 <dd><p>While within node code, this method runs other parts of the graph,         allowing non-linear execution.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>paths</strong> (<em>iterable</em><em>, </em><em>optional</em>) – iterable of paths to execute, defaults to ()</p></li>
 <li><p><strong>start</strong> (<em>str</em><em>, </em><em>optional</em>) – node path to start from, defaults to None.         NOTE must give <em>either</em> paths or start, both is invalid input.</p></li>
 <li><p><strong>parameters</strong> (<em>dict</em><em>, </em><em>optional</em>) – parameters dictionary to apply before exectuion,         defaults to None</p></li>
 </ul>
 </dd>
-<dt class="field-even">Raises</dt>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><a class="reference internal" href="#nxt.runtime.GraphError" title="nxt.runtime.GraphError"><strong>GraphError</strong></a> – When there is a problem with execution.</p></li>
 <li><p><strong>ValueError</strong> – When not given either node paths or a start path.</p></li>
@@ -139,11 +150,11 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.runtime.Console">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Console</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_globals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_locals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;!ignore!&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#Console"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.Console" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">code.InteractiveConsole</span></code></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Console</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_globals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_locals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;!ignore!&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#Console"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.Console" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">InteractiveConsole</span></code></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.runtime.Console.runcode">
-<span class="sig-name descname"><span class="pre">runcode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#Console.runcode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.Console.runcode" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">runcode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#Console.runcode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.Console.runcode" title="Link to this definition"></a></dt>
 <dd><p>Execute a code object.</p>
 <p>When an exception occurs, self.showtraceback() is called to
 display a traceback.  All exceptions are caught except
@@ -157,10 +168,10 @@ caller should be prepared to deal with it.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.runtime.get_traceback_lineno">
-<span class="sig-name descname"><span class="pre">get_traceback_lineno</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">err_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#get_traceback_lineno"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.get_traceback_lineno" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_traceback_lineno</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">err_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#get_traceback_lineno"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.get_traceback_lineno" title="Link to this definition"></a></dt>
 <dd><p>Get the line number of one of the errors in the current traceback.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>err_depth</strong> – index of the error to get line number of. 0 is most</p>
 </dd>
 </dl>
@@ -172,31 +183,31 @@ caller should be prepared to deal with it.</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="nxt.runtime.GraphError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">GraphError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">err</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lineno</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bad_line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#GraphError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.GraphError" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GraphError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">err</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lineno</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bad_line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#GraphError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.GraphError" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="nxt.runtime.GraphSyntaxError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">GraphSyntaxError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lineno</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#GraphSyntaxError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.GraphSyntaxError" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#nxt.runtime.GraphError" title="nxt.runtime.GraphError"><code class="xref py py-class docutils literal notranslate"><span class="pre">nxt.runtime.GraphError</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GraphSyntaxError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lineno</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#GraphSyntaxError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.GraphSyntaxError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.runtime.GraphError" title="nxt.runtime.GraphError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphError</span></code></a></p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="nxt.runtime.InvalidNodeError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InvalidNodeError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#InvalidNodeError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.InvalidNodeError" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#nxt.runtime.GraphError" title="nxt.runtime.GraphError"><code class="xref py py-class docutils literal notranslate"><span class="pre">nxt.runtime.GraphError</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">InvalidNodeError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#InvalidNodeError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.InvalidNodeError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.runtime.GraphError" title="nxt.runtime.GraphError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphError</span></code></a></p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="nxt.runtime.ExitNode">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ExitNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#ExitNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.ExitNode" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExitNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#ExitNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.ExitNode" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="nxt.runtime.ExitGraph">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ExitGraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#ExitGraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.ExitGraph" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExitGraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/runtime.html#ExitGraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.runtime.ExitGraph" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 </dd></dl>
 

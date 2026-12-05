@@ -1,0 +1,7 @@
+nxt.test.test\_retarget\_instances module
+=========================================
+
+.. automodule:: nxt.test.test_retarget_instances
+   :members:
+   :show-inheritance:
+   :undoc-members:

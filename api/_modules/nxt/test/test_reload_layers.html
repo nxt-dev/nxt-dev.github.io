@@ -1,0 +1,507 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_reload_layers &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_reload_layers</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_reload_layers</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Re-reading a layer from disk, without rebuilding the stage around it.</span>
+
+<span class="sd">Somebody else saves a file the open graph is built on, and the graph</span>
+<span class="sd">should be able to go and get it. What arrives is a different set of nodes</span>
+<span class="sd">for a layer that is otherwise where it was: same place in the stack, same</span>
+<span class="sd">layer referencing it, same layer object, because a stage holds its layers</span>
+<span class="sd">by object and so does everything looking at one.</span>
+
+<span class="sd">What the file says it references comes back with it, so a reference</span>
+<span class="sd">added, taken out or moved since the graph was opened lands in the stack:</span>
+<span class="sd">the layers it now names are loaded, the ones it stopped naming are let</span>
+<span class="sd">go, and the rest are stacked in the order it gives, because that order</span>
+<span class="sd">decides whose opinion wins. A reference that is still there keeps the</span>
+<span class="sd">layer it had, whatever state that layer is in, since nobody asked for</span>
+<span class="sd">that one to be read again.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+
+<div class="viewcode-block" id="write_graph">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.write_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_graph</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">(),</span> <span class="n">node_names</span><span class="o">=</span><span class="p">()):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.17"</span><span class="p">,</span>
+        <span class="s2">"alias"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+        <span class="s2">"mute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"solo"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"references"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">references</span><span class="p">),</span>
+        <span class="s2">"meta_data"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"/"</span> <span class="o">+</span> <span class="n">n</span><span class="p">:</span> <span class="p">{}</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">node_names</span><span class="p">},</span>
+    <span class="p">}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">file_object</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="ReloadingALayer">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReloadingALayer</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="ReloadingALayer.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_reload_'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_deep'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_a'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">],</span>
+                                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.write">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.write">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">(),</span> <span class="n">node_names</span><span class="o">=</span><span class="p">()):</span>
+        <span class="k">return</span> <span class="n">write_graph</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">.nxt'</span> <span class="o">%</span> <span class="n">name</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span>
+                           <span class="n">references</span><span class="o">=</span><span class="n">references</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="n">node_names</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.layer">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.layer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alias</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">layer</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="o">==</span> <span class="n">alias</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">layer</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.comped">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.comped">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">comped</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span><span class="o">.</span><span class="n">_nodes_path_as_key</span><span class="p">)</span></div>
+
+
+    <span class="c1"># -- what it reads --------------------------------------------------</span>
+
+<div class="viewcode-block" id="ReloadingALayer.test_it_picks_up_what_the_file_now_says">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_it_picks_up_what_the_file_now_says">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_picks_up_what_the_file_now_says</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/added_since'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_a'</span><span class="p">,</span> <span class="s1">'added_since'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/added_since'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_it_drops_what_the_file_no_longer_says">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_it_drops_what_the_file_no_longer_says">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_drops_what_the_file_no_longer_says</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/from_a'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_it_leaves_the_layers_it_was_not_given_alone">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_it_leaves_the_layers_it_was_not_given_alone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_leaves_the_layers_it_was_not_given_alone</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_deep'</span><span class="p">,</span> <span class="s1">'deep_added'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_a'</span><span class="p">,</span> <span class="s1">'a_added'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/a_added'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/deep_added'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">(),</span>
+                         <span class="s1">'a layer nobody asked to reload was read anyway'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_layer_that_was_never_saved_is_skipped">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_layer_that_was_never_saved_is_skipped">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_layer_that_was_never_saved_is_skipped</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">new_file</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">({},</span> <span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">]))</span></div>
+
+
+    <span class="c1"># -- and what it keeps ----------------------------------------------</span>
+
+<div class="viewcode-block" id="ReloadingALayer.test_the_layer_is_the_same_object">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_is_the_same_object">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_layer_is_the_same_object</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIs</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">,</span>
+                      <span class="s1">'the graph is holding a layer that is not in the '</span>
+                      <span class="s1">'stage any more'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_it_stays_where_it_was_in_the_stack">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_it_stays_where_it_was_in_the_stack">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_stays_where_it_was_in_the_stack</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">layer_idx</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">layer_idx</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span>
+                         <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_the_layer_that_references_it_still_reaches_it">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_that_references_it_still_reaches_it">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_layer_that_references_it_still_reaches_it</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">parent_layer</span><span class="p">)</span>
+        <span class="n">reached</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">sub_layers</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">reached</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_what_it_references_is_still_loaded">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_what_it_references_is_still_loaded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_what_it_references_is_still_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">layer</span><span class="p">])</span>
+        <span class="n">behind</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'layer'</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">layer</span><span class="o">.</span><span class="n">sub_layers</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">)],</span> <span class="n">behind</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_locked_layer_stays_locked">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_locked_layer_stays_locked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_locked_layer_stays_locked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Locking is a local opinion that is never written to a file, so</span>
+        <span class="c1"># reading the file back must not be able to unlock anything.</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)</span>
+        <span class="n">layer</span><span class="o">.</span><span class="n">set_locked</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="n">layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">get_locked</span><span class="p">())</span></div>
+
+
+    <span class="c1"># -- putting it back ------------------------------------------------</span>
+
+<div class="viewcode-block" id="ReloadingALayer.test_what_was_there_comes_back_out">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_what_was_there_comes_back_out">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_what_was_there_comes_back_out</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'different'</span><span class="p">])</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)],</span> <span class="n">source</span><span class="o">=</span><span class="n">previous</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">(),</span>
+                         <span class="s1">'a reload could not be undone'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_it_comes_back_without_reading_the_file_again">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_it_comes_back_without_reading_the_file_again">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_it_comes_back_without_reading_the_file_again</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Undoing a reload must put back what was in memory, not whatever</span>
+        <span class="c1"># the file has come to say in the meantime.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'first_change'</span><span class="p">])</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'second_change'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">)],</span> <span class="n">source</span><span class="o">=</span><span class="n">previous</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/from_a'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/second_change'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+    <span class="c1"># -- what a layer is built from -------------------------------------</span>
+
+<div class="viewcode-block" id="ReloadingALayer.test_the_dependencies_are_the_layer_and_what_it_references">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_the_dependencies_are_the_layer_and_what_it_references">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_dependencies_are_the_layer_and_what_it_references</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reference_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span>
+                         <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">found</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_they_start_from_the_layer_asked_about">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_they_start_from_the_layer_asked_about">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_they_start_from_the_layer_asked_about</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reference_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'a'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span> <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">found</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_file_referenced_twice_is_two_layers_and_both_are_listed">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_file_referenced_twice_is_two_layers_and_both_are_listed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_file_referenced_twice_is_two_layers_and_both_are_listed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Loading gives a layer per reference, even for the same file, and</span>
+        <span class="c1"># both of them are in the stack holding their own copy of it. A</span>
+        <span class="c1"># reload that refreshed one and not the other would leave the</span>
+        <span class="c1"># graph composited from the file as it was and as it is at once.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_b'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'b.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reference_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">]),</span>
+                         <span class="nb">sorted</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">found</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">found</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">found</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_reloading_a_file_reloads_every_layer_of_it">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_reloading_a_file_reloads_every_layer_of_it">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_reloading_a_file_reloads_every_layer_of_it</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_b'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'b.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span>
+        <span class="n">deeps</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span>
+                 <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'deep'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">deeps</span><span class="p">),</span> <span class="s1">'this graph loads it twice'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_deep'</span><span class="p">,</span> <span class="s1">'deep_added'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">(</span><span class="n">deeps</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">deeps</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/deep_added'</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">_nodes_path_as_key</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_reference_that_did_not_resolve_is_left_out">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_that_did_not_resolve_is_left_out">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_that_did_not_resolve_is_left_out</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'not_here.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reference_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span>
+                         <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">found</span><span class="p">],</span>
+                         <span class="s1">'there is no layer loaded to go and reload'</span><span class="p">)</span></div>
+
+
+    <span class="c1"># -- references that changed on disk --------------------------------</span>
+
+<div class="viewcode-block" id="ReloadingALayer.stacked">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.stacked">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stacked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_reference_added_since_is_loaded">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_added_since_is_loaded">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_added_since_is_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'new'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_new'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'new.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">,</span> <span class="s1">'new'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/from_new'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_what_an_added_reference_references_comes_with_it">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_what_an_added_reference_references_comes_with_it">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_what_an_added_reference_references_comes_with_it</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'nested'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_nested'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'new'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'nested.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_new'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'new.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">,</span> <span class="s1">'new'</span><span class="p">,</span> <span class="s1">'nested'</span><span class="p">],</span>
+                         <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/from_nested'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_reference_taken_out_since_is_let_go">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_taken_out_since_is_let_go">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_taken_out_since_is_let_go</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">(),</span>
+                         <span class="s1">'a layer nothing references any more is still in '</span>
+                         <span class="s1">'the stack, so its nodes are still comping'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'/from_top'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_the_layers_it_referenced_go_with_it">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_the_layers_it_referenced_go_with_it">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_layers_it_referenced_go_with_it</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/from_deep'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_references_put_in_a_different_order_restack">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_references_put_in_a_different_order_restack">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_references_put_in_a_different_order_restack</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_b'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'b.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'b.nxt'</span><span class="p">,</span> <span class="s1">'a.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">(),</span>
+                         <span class="s1">'the order references are listed in is the order '</span>
+                         <span class="s1">'the layers stack, which decides which of them '</span>
+                         <span class="s1">'wins'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span>
+                         <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">layer_idx</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_reference_still_there_keeps_the_layer_it_had">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_still_there_keeps_the_layer_it_had">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_still_there_keeps_the_layer_it_had</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Nobody asked for that layer to be read again, so whatever is in</span>
+        <span class="c1"># it, including work nobody has saved, stays in it.</span>
+        <span class="n">deep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'new'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_new'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'new.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIs</span><span class="p">(</span><span class="n">deep</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s1">'deep'</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_a_reference_this_machine_cannot_find_is_kept_as_written">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_this_machine_cannot_find_is_kept_as_written">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_this_machine_cannot_find_is_kept_as_written</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'not_here.nxt'</span><span class="p">],</span>
+                   <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'a.nxt'</span><span class="p">,</span> <span class="s1">'not_here.nxt'</span><span class="p">],</span>
+                         <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">get_references</span><span class="p">(),</span>
+                         <span class="s1">'a reference that resolves on somebody else</span><span class="se">\'</span><span class="s1">s '</span>
+                         <span class="s1">'machine is still what the graph asks for'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">,</span> <span class="s1">'deep'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_undoing_puts_the_stack_back">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_the_stack_back">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_undoing_puts_the_stack_back</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'new'</span><span class="p">,</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_new'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'new.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'top'</span><span class="p">,</span> <span class="s1">'new'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">],</span> <span class="n">source</span><span class="o">=</span><span class="n">previous</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stacked</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/from_deep'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="ReloadingALayer.test_undoing_puts_back_what_a_dropped_layer_held">
+<a class="viewcode-back" href="../../../nxt.test.test_reload_layers.html#nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_back_what_a_dropped_layer_held">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_undoing_puts_back_what_a_dropped_layer_held</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The layer went out of the stage with the reference to it, so</span>
+        <span class="c1"># what it held has to come back from the undo rather than from</span>
+        <span class="c1"># the file, which by then may say something else.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'top'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'from_top'</span><span class="p">])</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="s1">'deep.nxt'</span><span class="p">],</span> <span class="n">node_names</span><span class="o">=</span><span class="p">[</span><span class="s1">'changed_on_disk'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">reload_layers</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">],</span> <span class="n">source</span><span class="o">=</span><span class="n">previous</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'/from_a'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s1">'/changed_on_disk'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comped</span><span class="p">())</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,25 +1,26 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.nxt_io module &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="nxt.nxt_layer module" href="nxt.nxt_layer.html" />
-    <link rel="prev" title="nxt.legacy module" href="nxt.legacy.html" /> 
+    <link rel="prev" title="nxt.native module" href="nxt.native.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,30 +43,47 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.nxt_io module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.nxt_io module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.NewerFileError"><code class="docutils literal notranslate"><span class="pre">NewerFileError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.allow_newer_files"><code class="docutils literal notranslate"><span class="pre">allow_newer_files</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.register_reference_path_expander"><code class="docutils literal notranslate"><span class="pre">register_reference_path_expander()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.expand_reference_path"><code class="docutils literal notranslate"><span class="pre">expand_reference_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.is_absolute"><code class="docutils literal notranslate"><span class="pre">is_absolute()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.relative_path_under"><code class="docutils literal notranslate"><span class="pre">relative_path_under()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.register_reference_path_compactor"><code class="docutils literal notranslate"><span class="pre">register_reference_path_compactor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.compact_reference_path"><code class="docutils literal notranslate"><span class="pre">compact_reference_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.stored_reference_path"><code class="docutils literal notranslate"><span class="pre">stored_reference_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.read_text"><code class="docutils literal notranslate"><span class="pre">read_text()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.load_file_data"><code class="docutils literal notranslate"><span class="pre">load_file_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.warn_duplicates"><code class="docutils literal notranslate"><span class="pre">warn_duplicates()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.save_file_data"><code class="docutils literal notranslate"><span class="pre">save_file_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.generate_temp_file"><code class="docutils literal notranslate"><span class="pre">generate_temp_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_io.generate_temp_dir"><code class="docutils literal notranslate"><span class="pre">generate_temp_dir()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -84,7 +102,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
       <li class="breadcrumb-item active">nxt.nxt_io module</li>
       <li class="wy-breadcrumbs-aside">
@@ -97,14 +114,49 @@
            <div itemprop="articleBody">
              
   <section id="module-nxt.nxt_io">
-<span id="nxt-nxt-io-module"></span><h1>nxt.nxt_io module<a class="headerlink" href="#module-nxt.nxt_io" title="Permalink to this headline"></a></h1>
+<span id="nxt-nxt-io-module"></span><h1>nxt.nxt_io module<a class="headerlink" href="#module-nxt.nxt_io" title="Link to this heading"></a></h1>
 <p>Methods for file input and output of nxt file data.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="nxt.nxt_io.NewerFileError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NewerFileError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#NewerFileError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.NewerFileError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">OSError</span></code></p>
+<p>A file saved by a newer nxt than this one, which may hold things
+this one does not understand. Still an IOError, as it always was.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nxt.nxt_io.NewerFileError.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="#nxt.nxt_io.NewerFileError.version" title="Link to this definition"></a></dt>
+<dd><p>The version the file was saved with, as written in it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nxt.nxt_io.NewerFileError.path">
+<span class="sig-name descname"><span class="pre">path</span></span><a class="headerlink" href="#nxt.nxt_io.NewerFileError.path" title="Link to this definition"></a></dt>
+<dd><p>The file.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.nxt_io.allow_newer_files">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">allow_newer_files</span></span><a class="reference internal" href="_modules/nxt/nxt_io.html#allow_newer_files"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.allow_newer_files" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Open files saved by a newer nxt anyway, inside this block:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">allow_newer_files</span><span class="p">():</span>
+    <span class="n">stage</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Everything loaded inside it counts, references included. A newer file
+may hold things this nxt does not understand, which are dropped, and
+saving it then writes it without them. Each one opened is warned
+about in the log.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.register_reference_path_expander">
-<span class="sig-name descname"><span class="pre">register_reference_path_expander</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expander</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#register_reference_path_expander"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.register_reference_path_expander" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">register_reference_path_expander</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expander</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#register_reference_path_expander"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.register_reference_path_expander" title="Link to this definition"></a></dt>
 <dd><p>Register a method to expand reference paths. An expander is a callable     that takes exactly 1 argument, a filepath.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>expander</strong> (<em>callable</em>) – A python callable that takes a single argument, and     returns an expanded filepath.</p>
 </dd>
 </dl>
@@ -112,7 +164,7 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.expand_reference_path">
-<span class="sig-name descname"><span class="pre">expand_reference_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#expand_reference_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.expand_reference_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">expand_reference_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#expand_reference_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.expand_reference_path" title="Link to this definition"></a></dt>
 <dd><p>Where a reference points, resolved the way loading resolves it.</p>
 <p>A reference is stored as written, which is often partial, so anything
 that wants to show a person where it actually lands has to ask the
@@ -123,19 +175,19 @@ NXT_FILE_ROOTS, and then against the referring layer’s own directory,
 so a root wins over a file beside the layer, as it does on load.
 Without a layer directory the working directory stands in for it.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filepath</strong> (<em>str</em>) – the reference as stored on the layer</p></li>
 <li><p><strong>layer_dir</strong> (<em>str</em><em> | </em><em>None</em>) – directory of the layer holding the reference, which
 is how a path relative to its own file resolves</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>(resolved path, whether a file is there). The path is
 returned even when nothing is there, because where it looked is
 the useful thing to show.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>tuple</p>
 </dd>
 </dl>
@@ -143,48 +195,140 @@ the useful thing to show.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.is_absolute">
-<span class="sig-name descname"><span class="pre">is_absolute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#is_absolute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.is_absolute" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">is_absolute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#is_absolute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.is_absolute" title="Link to this definition"></a></dt>
 <dd><p>Whether a path is absolute once its variables and “~” are expanded.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – path as written</p>
 </dd>
-<dt class="field-even">Return type</dt>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="nxt.nxt_io.stored_reference_path">
-<span class="sig-name descname"><span class="pre">stored_reference_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#stored_reference_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.stored_reference_path" title="Permalink to this definition"></a></dt>
-<dd><p>How a file is written into a layer as a reference.</p>
-<p>Relative to the layer when it sits alongside it, which keeps a graph
-portable. Anything else is stored whole: making a path relative across
-drives or out of the layer’s folder would be worse than being explicit,
-and would get in the way of NXT_FILE_ROOTS. Symlinks are resolved on
-both sides first, so a file reached by another name for the same folder
-still counts as beside it.</p>
+<dt class="sig sig-object py" id="nxt.nxt_io.relative_path_under">
+<span class="sig-name descname"><span class="pre">relative_path_under</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#relative_path_under"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.relative_path_under" title="Link to this definition"></a></dt>
+<dd><p>A path written relative to a folder it is under.</p>
+<p>Worked out from the path as it was picked, not from where its symlinks
+lead. Picked as <cite>root/current/rig.nxt</cite>, with <cite>current</cite> a link to <cite>v12</cite>,
+it is <cite>current/rig.nxt</cite>, which keeps meaning the newest version after
+<cite>current</cite> moves on. Links are only followed to tell whether two
+spellings are the same folder, so a folder reached by another name,
+/var and /private/var on macOS say, still counts. A path that only gets
+into the folder through a link is written from where the link lands.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<em>str</em>) – the file to reference</p></li>
-<li><p><strong>layer_dir</strong> (<em>str</em><em> | </em><em>None</em>) – folder of the layer that holds the reference, or None
-when it has never been saved</p></li>
+<li><p><strong>path</strong> (<em>str</em>) – the file as it was picked</p></li>
+<li><p><strong>folder</strong> (<em>str</em>) – the folder it may be under</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
-<dd class="field-even"><p>forward slashed path, relative when the file is beside the layer</p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>forward slashed path relative to the folder, never with <cite>..</cite>
+in it, or an empty string when the file is not under the folder</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_io.register_reference_path_compactor">
+<span class="sig-name descname"><span class="pre">register_reference_path_compactor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">compactor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#register_reference_path_compactor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.register_reference_path_compactor" title="Link to this definition"></a></dt>
+<dd><p>Register a way to write a referenced file shorter than its whole path.</p>
+<p>The other half of an expander. An expander finds the file a partial
+path means; a compactor says which partial path means a given file, so
+a file picked from under a root can be stored the way someone would
+have typed it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>compactor</strong> (<em>callable</em>) – takes the path of an existing file and returns a
+partial path its expander resolves back to that file, or an empty
+string when it has nothing to offer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_io.compact_reference_path">
+<span class="sig-name descname"><span class="pre">compact_reference_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#compact_reference_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.compact_reference_path" title="Link to this definition"></a></dt>
+<dd><p>A partial path a plugin offers for a file, if it leads back to it.</p>
+<p>Whatever a compactor offers is resolved the way loading would resolve
+it, and only used if that lands on the same file. A file of the same
+name under an earlier root would otherwise be loaded in its place.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>) – the file to reference</p></li>
+<li><p><strong>layer_dir</strong> (<em>str</em><em> | </em><em>None</em>) – folder of the layer that holds the reference</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>forward slashed partial path, or the path as given</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_io.stored_reference_path">
+<span class="sig-name descname"><span class="pre">stored_reference_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#stored_reference_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.stored_reference_path" title="Link to this definition"></a></dt>
+<dd><p>How a file is written into a layer as a reference.</p>
+<p>Relative to the layer when it sits alongside it, which keeps a graph
+portable. Failing that, the way a plugin offers to write it: a file
+under one of NXT_FILE_ROOTS is stored relative to that root, which is
+how it would have been typed, and loads from whichever root holds it on
+another machine. This is so for anyone with NXT_FILE_ROOTS set, whether
+or not they use env files: a file picked from under a root used to be
+stored whole. Anything else is stored whole: making a path relative
+across drives or out of the layer’s folder would be worse than being
+explicit. The relative path is the one the file was picked by, see
+relative_path_under.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>) – the file to reference</p></li>
+<li><p><strong>layer_dir</strong> (<em>str</em><em> | </em><em>None</em>) – folder of the layer that holds the reference, or None
+when it has never been saved</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>forward slashed path, relative when the file is beside the
+layer or under a root</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_io.read_text">
+<span class="sig-name descname"><span class="pre">read_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#read_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.read_text" title="Link to this definition"></a></dt>
+<dd><p>The text of a file nxt reads: a graph, a parameters file, a file a
+token pulls in.</p>
+<p>Read as UTF-8, which is what nxt writes, whatever the system’s own
+encoding is. A file that is not UTF-8, saved by some other tool in the
+system’s encoding, is read in that instead, so a file that opened before
+still opens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – the file</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.load_file_data">
-<span class="sig-name descname"><span class="pre">load_file_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#load_file_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.load_file_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">load_file_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#load_file_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.load_file_data" title="Link to this definition"></a></dt>
 <dd><p>Given a file path this function determines if its a known nxt save
 format and attempts to open it. If the file is out of date it is passed
 to the legacy converter for conversion.</p>
@@ -192,34 +336,51 @@ to the legacy converter for conversion.</p>
 which is what walks NXT_FILE_ROOTS, and then relative to <cite>layer_dir</cite>,
 or to the working directory when no <cite>layer_dir</cite> is given.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filepath</strong> (<em>str</em>) – string of save file filepath</p></li>
 <li><p><strong>layer_dir</strong> (<em>str</em><em> | </em><em>None</em>) – directory of the layer referencing this file, which
 a relative path is resolved against</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>dict of file data</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_io.warn_duplicates">
+<span class="sig-name descname"><span class="pre">warn_duplicates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#warn_duplicates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.warn_duplicates" title="Link to this definition"></a></dt>
+<dd><p>Makes a json object_pairs_hook that warns about keys given more than
+once in the same object, which json would otherwise drop silently,
+keeping the last. The editor never writes them, a hand edit or a bad
+merge can.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – file being loaded, named in the warning</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>callable for json.load’s object_pairs_hook</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.save_file_data">
-<span class="sig-name descname"><span class="pre">save_file_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">save_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.nxt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#save_file_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.save_file_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">save_file_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">save_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.nxt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#save_file_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.save_file_data" title="Link to this definition"></a></dt>
 <dd><p>Saves the given file data to the given file path in the given file
 format. If no filepath is provided a temp file is generated.
 The default file format is ASCII.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>save_data</strong> – dict of save data</p></li>
 <li><p><strong>filepath</strong> – string of desired output file path or None</p></li>
 <li><p><strong>file_format</strong> – FILE_FORMAT constant</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>string of output file path.</p>
 </dd>
 </dl>
@@ -227,13 +388,13 @@ The default file format is ASCII.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.generate_temp_file">
-<span class="sig-name descname"><span class="pre">generate_temp_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.nxt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#generate_temp_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.generate_temp_file" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_temp_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.nxt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#generate_temp_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.generate_temp_file" title="Link to this definition"></a></dt>
 <dd><p>Safely generates a temp file and returns a Windows safe path</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>suffix</strong> – Optional suffix for the file, default is <cite>.nxt</cite></p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>String filepath</p>
 </dd>
 </dl>
@@ -241,13 +402,13 @@ The default file format is ASCII.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_io.generate_temp_dir">
-<span class="sig-name descname"><span class="pre">generate_temp_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nxt_tmp_'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#generate_temp_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.generate_temp_dir" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_temp_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nxt_tmp_'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_io.html#generate_temp_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_io.generate_temp_dir" title="Link to this definition"></a></dt>
 <dd><p>Safely generates a temp dir and returns a Windows safe path</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>prefix</strong> – Optional prefix to the dir name, default is <cite>nxt_tmp_</cite></p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>String dir path</p>
 </dd>
 </dl>
@@ -259,7 +420,7 @@ The default file format is ASCII.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="nxt.legacy.html" class="btn btn-neutral float-left" title="nxt.legacy module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.native.html" class="btn btn-neutral float-left" title="nxt.native module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="nxt.nxt_layer.html" class="btn btn-neutral float-right" title="nxt.nxt_layer module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

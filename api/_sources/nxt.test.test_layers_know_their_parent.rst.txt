@@ -1,0 +1,7 @@
+nxt.test.test\_layers\_know\_their\_parent module
+=================================================
+
+.. automodule:: nxt.test.test_layers_know_their_parent
+   :members:
+   :show-inheritance:
+   :undoc-members:

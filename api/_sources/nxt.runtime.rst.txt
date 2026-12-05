@@ -3,5 +3,5 @@ nxt.runtime module
 
 .. automodule:: nxt.runtime
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

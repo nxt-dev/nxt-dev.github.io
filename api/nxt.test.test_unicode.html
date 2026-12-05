@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_unicode module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_variable_references module" href="nxt.test.test_variable_references.html" />
+    <link rel="prev" title="nxt.test.test_tokens module" href="nxt.test.test_tokens.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_unicode module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_unicode.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_unicode">
+<span id="nxt-test-test-unicode-module"></span><h1>nxt.test.test_unicode module<a class="headerlink" href="#module-nxt.test.test_unicode" title="Link to this heading"></a></h1>
+<p>Graphs can be written in any language.</p>
+<p>Node names, attribute names and values, comments and code can hold letters
+from any script, and so can the folders and files a graph lives in. Files
+are read and written as UTF-8 whatever the system’s own encoding is, which
+on Windows is not UTF-8. A graph saved by another tool with the characters
+written out, rather than escaped the way nxt saves them, opens too, as do
+files with a byte order mark and older files in the system’s encoding.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.WORDS">
+<span class="sig-name descname"><span class="pre">WORDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'accents':</span> <span class="pre">'Ñandú_çà',</span> <span class="pre">'arabic':</span> <span class="pre">'عربي',</span> <span class="pre">'chinese':</span> <span class="pre">'中文',</span> <span class="pre">'emoji':</span> <span class="pre">'smile😀',</span> <span class="pre">'greek':</span> <span class="pre">'Ελληνικά',</span> <span class="pre">'hindi':</span> <span class="pre">'हिन्दी',</span> <span class="pre">'japanese':</span> <span class="pre">'日本語',</span> <span class="pre">'korean':</span> <span class="pre">'한국어',</span> <span class="pre">'russian':</span> <span class="pre">'Русский'}</span></span><a class="headerlink" href="#nxt.test.test_unicode.WORDS" title="Link to this definition"></a></dt>
+<dd><p>A word in each of several scripts, and a name that python accepts for
+each, so they can be node and attribute names too.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.write_json">
+<span class="sig-name descname"><span class="pre">write_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ascii_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#write_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.write_json" title="Link to this definition"></a></dt>
+<dd><p>Write a graph the way another tool might: the characters as they are,
+in UTF-8, unless ascii_only, which is how nxt itself saves.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.graph_data">
+<span class="sig-name descname"><span class="pre">graph_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#graph_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.graph_data" title="Link to this definition"></a></dt>
+<dd><p>A graph with a node per name, each writing its words to out_path.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnyLanguage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.written">
+<span class="sig-name descname"><span class="pre">written</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.written"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.written" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_a_graph_with_the_characters_written_out_opens_and_runs">
+<span class="sig-name descname"><span class="pre">test_a_graph_with_the_characters_written_out_opens_and_runs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_a_graph_with_the_characters_written_out_opens_and_runs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_a_graph_with_the_characters_written_out_opens_and_runs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_a_graph_nxt_saved_opens_and_runs">
+<span class="sig-name descname"><span class="pre">test_a_graph_nxt_saved_opens_and_runs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_a_graph_nxt_saved_opens_and_runs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_a_graph_nxt_saved_opens_and_runs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_names_and_values_survive_a_save">
+<span class="sig-name descname"><span class="pre">test_names_and_values_survive_a_save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_names_and_values_survive_a_save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_names_and_values_survive_a_save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_a_byte_order_mark_is_fine">
+<span class="sig-name descname"><span class="pre">test_a_byte_order_mark_is_fine</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_a_byte_order_mark_is_fine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_a_byte_order_mark_is_fine" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_a_file_in_the_systems_own_encoding_still_opens">
+<span class="sig-name descname"><span class="pre">test_a_file_in_the_systems_own_encoding_still_opens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_a_file_in_the_systems_own_encoding_still_opens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_a_file_in_the_systems_own_encoding_still_opens" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_a_file_token_reads_any_language">
+<span class="sig-name descname"><span class="pre">test_a_file_token_reads_any_language</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_a_file_token_reads_any_language"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_a_file_token_reads_any_language" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_parameters_from_a_file_in_any_language">
+<span class="sig-name descname"><span class="pre">test_parameters_from_a_file_in_any_language</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_parameters_from_a_file_in_any_language"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_parameters_from_a_file_in_any_language" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_unicode.AnyLanguage.test_the_session_log_takes_any_language">
+<span class="sig-name descname"><span class="pre">test_the_session_log_takes_any_language</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_unicode.html#AnyLanguage.test_the_session_log_takes_any_language"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_unicode.AnyLanguage.test_the_session_log_takes_any_language" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_tokens.html" class="btn btn-neutral float-left" title="nxt.test.test_tokens module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_variable_references.html" class="btn btn-neutral float-right" title="nxt.test.test_variable_references module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

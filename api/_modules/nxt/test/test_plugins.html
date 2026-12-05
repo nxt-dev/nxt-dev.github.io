@@ -1,0 +1,380 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_plugins &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_plugins</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_plugins</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.plugins.file_fallbacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">NXT_FILE_ROOTS</span><span class="p">,</span> <span class="n">ROOT_PATH_SEP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.stage</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_STATE</span>
+
+
+<div class="viewcode-block" id="TestFallbacks">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestFallbacks</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="TestFallbacks.setUpClass">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.setUpClass">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUpClass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_fallbacks">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_fallbacks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_fallbacks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that fallbacks works."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/base"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'biped_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'filepath'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_multi_file_tokens">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_multi_file_tokens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_multi_file_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that an attr with multiple file tokens resolves as "</span>
+              <span class="s2">"expected (using Stage.resolve_file_token)."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">p1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">p2</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="s1">'..'</span><span class="p">,</span> <span class="s1">'base'</span><span class="p">,</span>
+                                          <span class="s1">'biped_base.txt'</span><span class="p">))</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span>
+                                                                     <span class="s1">'/'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node2'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="s2">"['</span><span class="si">{}</span><span class="s2">', '', '</span><span class="si">{}</span><span class="s2">']"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'limitation'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_instance_fallbacks">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_instance_fallbacks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_instance_fallbacks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that fallback work with instances."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">fb_graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/base/fallbacks2.nxt"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">fb_graph</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init2/node'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'biped_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'filepath'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_code_file_tokens">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_code_file_tokens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_code_file_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that fallback give full path in code"</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'dummy.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">get_node_code_string</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">,</span>
+                                                 <span class="n">DATA_STATE</span><span class="o">.</span><span class="n">RESOLVED</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_muted_layers_fallbacks">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_muted_layers_fallbacks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_muted_layers_fallbacks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that fallback respects muted layers."</span><span class="p">)</span>
+        <span class="c1"># Test base without muting anything</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/test_mute'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'dummy.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'filepath'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span>
+        <span class="c1"># Mute and test again</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">set_muted</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/test_mute'</span><span class="p">)</span>
+        <span class="n">expanded2</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">"../test/plugins/fallbacks/base"</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded2</span><span class="p">,</span> <span class="s1">'biped_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span>
+                                                                     <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'filepath'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_file_list">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_file_list">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_file_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test file list token works."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/base"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span>
+                                 <span class="s1">'biped_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">),</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span>
+                                 <span class="s1">'quad_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+                    <span class="p">]</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'file_list'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expected</span><span class="p">),</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_nested_file_tokens">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_nested_file_tokens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_nested_file_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test nested file tokens"</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'dummy.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'nested'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_env_var">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_env_var">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_env_var</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test that NXT_FILE_ROOTS env var works."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/base"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'NXT_FILE_ROOTS'</span><span class="p">]</span> <span class="o">=</span> <span class="n">expanded</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node3'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">expanded</span><span class="p">,</span> <span class="s1">'biped_base.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'env'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'NXT_FILE_ROOTS'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TestFallbacks.test_token_resolve_to_nothing">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestFallbacks.test_token_resolve_to_nothing">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_token_resolve_to_nothing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Test a token containing failed attr subs returns nothing."</span><span class="p">)</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/another/fallbacks_top.nxt"</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/base"</span>
+        <span class="n">expanded</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="n">comp_layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">comp_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/init/node4'</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="n">attr_name</span> <span class="o">=</span> <span class="s1">'nothing'</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">),</span>
+                                    <span class="n">comp_layer</span><span class="p">,</span> <span class="n">attr_name</span><span class="o">=</span><span class="n">attr_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="TestPathWithRoots">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestPathWithRoots">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestPathWithRoots</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<div class="viewcode-block" id="TestPathWithRoots.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestPathWithRoots.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">test_filename</span> <span class="o">=</span> <span class="s1">'NotAFile.txt'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">test_input</span> <span class="o">=</span> <span class="s1">'${path::'</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_filename</span> <span class="o">+</span> <span class="s1">'}'</span></div>
+
+
+<div class="viewcode-block" id="TestPathWithRoots.test_empty">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestPathWithRoots.test_empty">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_empty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Test that in an empty file with no environment,'</span>
+              <span class="s1">' path:: resolves to cwd'</span><span class="p">)</span>
+        <span class="n">test_stage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">new_file</span><span class="p">()</span>
+        <span class="n">test_node</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">add_node</span><span class="p">()</span>
+        <span class="n">test_node</span> <span class="o">=</span> <span class="n">test_node</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">test_attr</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">add_node_attr</span><span class="p">(</span><span class="n">test_node</span><span class="p">,</span> <span class="s1">'path_test'</span><span class="p">,</span>
+                                             <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_input</span><span class="p">},</span>
+                                             <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">)</span>
+        <span class="n">my_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+        <span class="n">old_cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="c1"># Keep any environment out of this test</span>
+        <span class="n">old_env_roots</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="k">if</span> <span class="n">NXT_FILE_ROOTS</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+            <span class="n">old_env_roots</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">my_dir</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">my_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_filename</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">get_node_attr_value</span><span class="p">(</span><span class="n">test_node</span><span class="p">,</span> <span class="n">test_attr</span><span class="p">,</span>
+                                               <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">,</span>
+                                               <span class="n">resolved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">old_cwd</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_env_roots</span></div>
+
+
+<div class="viewcode-block" id="TestPathWithRoots.test_saved">
+<a class="viewcode-back" href="../../../nxt.test.test_plugins.html#nxt.test.test_plugins.TestPathWithRoots.test_saved">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_saved</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Test in a saved file with no environment, path:: '</span>
+              <span class="s1">'resolves to graph dir'</span><span class="p">)</span>
+        <span class="c1"># Keep any existing environment out of this test</span>
+        <span class="n">old_env_roots</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="k">if</span> <span class="n">NXT_FILE_ROOTS</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+            <span class="n">old_env_roots</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="n">old_cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="n">my_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">my_dir</span><span class="p">)</span>
+
+        <span class="n">graph_path</span> <span class="o">=</span> <span class="s2">"../test/plugins/fallbacks/pathroots.nxt"</span>
+        <span class="n">graph_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">graph_path</span><span class="p">)</span>
+        <span class="n">graph_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">graph_path</span><span class="p">)</span>
+        <span class="n">test_stage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">graph_path</span><span class="p">)</span>
+        <span class="n">test_node</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="s1">'/test_node'</span><span class="p">)</span>
+        <span class="n">test_attr</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">add_node_attr</span><span class="p">(</span><span class="n">test_node</span><span class="p">,</span> <span class="s1">'path_test'</span><span class="p">,</span>
+                                             <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_input</span><span class="p">},</span>
+                                             <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">graph_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_filename</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span>
+                                                                       <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">get_node_attr_value</span><span class="p">(</span><span class="n">test_node</span><span class="p">,</span> <span class="n">test_attr</span><span class="p">,</span>
+                                               <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">,</span>
+                                               <span class="n">resolved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Test in a saved file with an environment, path:: '</span>
+              <span class="s1">'resolves to first real env root'</span><span class="p">)</span>
+        <span class="n">test_root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">my_dir</span><span class="p">)</span>
+        <span class="n">test_roots</span> <span class="o">=</span> <span class="s1">'a super fake root'</span> <span class="o">+</span> <span class="n">ROOT_PATH_SEP</span> <span class="o">+</span> <span class="n">test_root</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">test_roots</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">test_root</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_filename</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span>
+                                                                       <span class="s1">'/'</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">test_stage</span><span class="o">.</span><span class="n">get_node_attr_value</span><span class="p">(</span><span class="n">test_node</span><span class="p">,</span> <span class="n">test_attr</span><span class="p">,</span>
+                                               <span class="n">test_stage</span><span class="o">.</span><span class="n">top_layer</span><span class="p">,</span>
+                                               <span class="n">resolved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">old_cwd</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_env_roots</span></div>
+</div>
+
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

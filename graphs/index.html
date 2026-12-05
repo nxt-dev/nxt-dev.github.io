@@ -55,6 +55,14 @@
 </li>
                                     
 <li>
+    <a href="../headless/" class="dropdown-item">Running Headless</a>
+</li>
+                                    
+<li>
+    <a href="../optional_components/" class="dropdown-item">Optional Components</a>
+</li>
+                                    
+<li>
     <a href="../concepts/" class="dropdown-item">Concepts</a>
 </li>
                                     
@@ -96,7 +104,7 @@
                                 <a href="../extensions/" class="nav-link">Extensions</a>
                             </li>
                             <li class="nav-item">
-                                <a href="../api/index.html" class="nav-link">API</a>
+                                <a href="../api/" class="nav-link">API</a>
                             </li>
                             <li class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
@@ -260,6 +268,13 @@ print(Stage.anyattr)
 <p class="admonition-title">Attribute connections</p>
 <p>It is best practice to display inter-node dependencies via hierarchy or connections of attributes, rather than hide that dependency in the code. This will make your layers more portable and friendly to other users. Despite this best practice, other nodes and their attributes can be accessed inside a code <code>block using STAGE.lookup('path/to/node')</code> and <code>STAGE.lookup('path/to/node.otherattr')</code>.</p>
 </div>
+<h3 id="renaming-an-attribute">Renaming an attribute</h3>
+<p>Renaming an attribute also renames the <a href="#tokens">tokens</a> in its layer
+that use it, <code>${attr}</code> on its own node and <code>${/path/to/node.attr}</code>
+anywhere, in attribute values and code, so they keep working. An
+attribute of the same name on another node is left alone. Undo puts the
+tokens back with the name. To rename only the attribute, turn off
+<strong>Update Tokens on Attr Rename</strong> in <strong>Edit &gt; Preferences &gt; Editing</strong>.</p>
 <h2 id="tokens">Tokens</h2>
 <p>A token is like a <a href="../workflows/#transition-map">reference or pointer</a> to another token or value. <a href="../workflows/#transition-map">OS </a>style pathing is used to resolve attribute and file tokens.</p>
 <p>Attribute token syntax is <code>${}</code>: if it can resolve, it substitutes the attribute, if not it will be empty.<br />
@@ -268,6 +283,9 @@ print(Stage.anyattr)
         ${/absolute_node_path.attribute}
         ${../relative_nodepath.attribute}
 </code></pre>
+<p><code>${/node._code}</code> gives that node's code as text, its lines joined with
+newlines and its own tokens resolved, the same way an attribute from another
+node is.</p>
 <p>File validation syntax <code>${file::}</code>: this will always resolve to a real file, and will return an empty string if the file doesn't exist. Used to validate files for reading.</p>
 <pre><code>        ${file::file.nxt}
         ${file::C:/absolute_path/file.nxt}
@@ -327,7 +345,9 @@ self.attribute = w(my_attr)</code></p>
 <p><img alt="graph_intro.PNG" src="../images/graph_intro.PNG" /></p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>We don't have checks for circular dependencies yet. So don't setup loops.</p>
+<p>Don't set up loops. Exec inputs that lead back round to a node already in
+the chain are stopped rather than followed forever, but the order such a
+loop gives is not something to build on.</p>
 </div>
 <h3 id="hierarchiesstacks">Hierarchies/Stacks</h3>
 <p>Nodes have relationships we refer to as “parent”, “child”, and “sibling” to describe their relationship to one another inside the stage to influence composition and execution order. </p>

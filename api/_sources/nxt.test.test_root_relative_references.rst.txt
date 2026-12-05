@@ -1,0 +1,7 @@
+nxt.test.test\_root\_relative\_references module
+================================================
+
+.. automodule:: nxt.test.test_root_relative_references
+   :members:
+   :show-inheritance:
+   :undoc-members:

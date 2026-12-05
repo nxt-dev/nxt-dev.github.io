@@ -1,0 +1,7 @@
+nxt.test.test\_large\_stage\_attrs module
+=========================================
+
+.. automodule:: nxt.test.test_large_stage_attrs
+   :members:
+   :show-inheritance:
+   :undoc-members:

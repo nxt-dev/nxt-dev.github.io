@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.plugins.file_fallbacks &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
-        <script src="../../../_static/jquery.js"></script>
-        <script src="../../../_static/underscore.js"></script>
-        <script src="../../../_static/doctools.js"></script>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -95,15 +96,23 @@
 <span class="n">INVALID_PATH</span> <span class="o">=</span> <span class="s1">'&lt;invalid&gt;'</span>
 
 
-<div class="viewcode-block" id="detect_filepath_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_filepath_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">detect_filepath_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<div class="viewcode-block" id="detect_filepath_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_filepath_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_filepath_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">FILEPATH_PREFIX</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="detect_file_list_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_file_list_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">detect_file_list_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+
+<div class="viewcode-block" id="detect_file_list_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_file_list_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_file_list_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">FILE_LIST_PREFIX</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="resolve_filepath_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_filepath_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_filepath_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="resolve_filepath_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_filepath_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_filepath_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Custom resolver for `file::` tokens. Can resolve multiple file tokens</span>
 <span class="sd">    in a single attr value. The initial raw value is NOT retrieved from the</span>
 <span class="sd">    node again as fallbacks happen.</span>
@@ -131,7 +140,10 @@
     <span class="k">return</span> <span class="n">out_value</span></div>
 
 
-<div class="viewcode-block" id="resolve_filelist_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_filelist_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_filelist_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="resolve_filelist_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_filelist_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_filelist_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">as_string</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'as_string'</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
     <span class="n">token</span> <span class="o">=</span> <span class="n">make_token_str</span><span class="p">(</span><span class="n">FILE_LIST_PREFIX</span><span class="o">+</span><span class="n">cleaned</span><span class="p">)</span>
     <span class="n">genny</span> <span class="o">=</span> <span class="n">resolve_file_list_token</span><span class="p">(</span><span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="o">=</span><span class="n">node</span><span class="p">,</span>
@@ -140,6 +152,7 @@
     <span class="k">if</span> <span class="n">as_string</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">file_list</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">file_list</span></div>
+
 
 
 <span class="c1"># Whole filelist walks, for tokens that cannot depend on the node asking.</span>
@@ -162,7 +175,9 @@
     <span class="k">return</span> <span class="ow">not</span> <span class="n">get_standalone_tokens</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="resolve_file_list_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_file_list_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_file_list_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">):</span>
+<div class="viewcode-block" id="resolve_file_list_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_file_list_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_file_list_token</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">comp_layer</span><span class="p">,</span> <span class="n">CompLayer</span><span class="p">):</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'File list resolve requires a comp layer or a '</span>
                      <span class="s1">'sub-class of a comp layer!'</span><span class="p">)</span>
@@ -188,7 +203,10 @@
     <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="resolve_file_token_with_fallbacks"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_file_token_with_fallbacks">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_file_token_with_fallbacks</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">):</span>
+
+<div class="viewcode-block" id="resolve_file_token_with_fallbacks">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_file_token_with_fallbacks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_file_token_with_fallbacks</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Given a node, who's attr_name has a value only containing a file</span>
 <span class="sd">    token we will fall back through all possible historical comps until</span>
 <span class="sd">    we bottom out or find a valid file path.</span>
@@ -214,7 +232,10 @@
     <span class="k">return</span> <span class="n">valid_path</span></div>
 
 
-<div class="viewcode-block" id="generate_historical_values"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.generate_historical_values">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">generate_historical_values</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span>
+
+<div class="viewcode-block" id="generate_historical_values">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.generate_historical_values">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_historical_values</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span>
                                <span class="n">comp_layer</span><span class="p">,</span> <span class="n">token</span><span class="p">):</span>
     <span class="n">seen</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">):</span>
@@ -236,7 +257,10 @@
             <span class="n">seen</span> <span class="o">+=</span> <span class="p">[</span><span class="n">resolved</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="historical_resolve_file_ref"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.historical_resolve_file_ref">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">historical_resolve_file_ref</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">,</span>
+
+<div class="viewcode-block" id="historical_resolve_file_ref">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.historical_resolve_file_ref">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">historical_resolve_file_ref</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">,</span>
                                 <span class="n">active_layers</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">historical_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Attempts to resolve a file token in the attribute</span>
 <span class="sd">    specified at the historical depth given. See `Stage.infer_lower_comp` for</span>
@@ -273,7 +297,10 @@
     <span class="k">return</span> <span class="n">resolved</span></div>
 
 
-<div class="viewcode-block" id="historical_resolve_attr_ref"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.historical_resolve_attr_ref">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">historical_resolve_attr_ref</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">,</span>
+
+<div class="viewcode-block" id="historical_resolve_attr_ref">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.historical_resolve_attr_ref">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">historical_resolve_attr_ref</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">comp_node</span><span class="p">,</span> <span class="n">comp_layer</span><span class="p">,</span>
                                 <span class="n">active_layers</span><span class="p">,</span> <span class="n">historical_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Attempts to resolve an attr ref token at the historical depth given.</span>
 <span class="sd">    See `Stage.infer_lower_comp` for more details on comping at a historical</span>
@@ -332,11 +359,14 @@
     <span class="k">return</span> <span class="n">resolved_token</span></div>
 
 
+
 <span class="c1"># Usable roots, keyed by the raw env var value they came from.</span>
 <span class="n">_ENV_ROOTS_CACHE</span> <span class="o">=</span> <span class="p">{}</span>
 
 
-<div class="viewcode-block" id="iter_env_roots"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.iter_env_roots">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">iter_env_roots</span><span class="p">(</span><span class="n">only_exsiting</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<div class="viewcode-block" id="iter_env_roots">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.iter_env_roots">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">iter_env_roots</span><span class="p">(</span><span class="n">only_exsiting</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Yield the roots in NXT_FILE_ROOTS, skipping any that do not exist.</span>
 
 <span class="sd">    Resolving one build's file tokens calls this tens of thousands of times,</span>
@@ -365,7 +395,10 @@
         <span class="k">yield</span> <span class="n">root</span></div>
 
 
-<div class="viewcode-block" id="file_root_fallback"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.file_root_fallback">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">file_root_fallback</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">layer_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+<div class="viewcode-block" id="file_root_fallback">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.file_root_fallback">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_root_fallback</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">layer_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Test a given filepath against the list of possible root paths</span>
 <span class="sd">    specified in the env var NXT_FILE_ROOTS.</span>
 <span class="sd">    :param filepath: string of file path</span>
@@ -384,6 +417,32 @@
     <span class="k">return</span> <span class="s1">''</span></div>
 
 
+
+<div class="viewcode-block" id="file_root_compact">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.file_root_compact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">file_root_compact</span><span class="p">(</span><span class="n">filepath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A file under one of NXT_FILE_ROOTS, written relative to that root.</span>
+
+<span class="sd">    What file_root_fallback undoes: the path this returns is found again</span>
+<span class="sd">    from any machine whose roots hold the file, wherever they are.</span>
+
+<span class="sd">    :param filepath: path of an existing file</span>
+<span class="sd">    :type filepath: str</span>
+<span class="sd">    :return: forward slashed path relative to the first root the file is</span>
+<span class="sd">        under, or an empty string when it is under none</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">iter_env_roots</span><span class="p">():</span>
+        <span class="n">relative</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">relative_path_under</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">relative</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">relative</span>
+    <span class="k">return</span> <span class="s1">''</span></div>
+
+
+
+<span class="n">nxt_io</span><span class="o">.</span><span class="n">register_reference_path_compactor</span><span class="p">(</span><span class="n">file_root_compact</span><span class="p">)</span>
+
+
 <span class="n">nxt_io</span><span class="o">.</span><span class="n">register_reference_path_expander</span><span class="p">(</span><span class="n">file_root_fallback</span><span class="p">)</span>
 
 
@@ -394,11 +453,16 @@
                                  <span class="n">resolve_filelist_token</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="detect_path_token"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_path_token">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">detect_path_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<div class="viewcode-block" id="detect_path_token">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.detect_path_token">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_path_token</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">TOKENTYPE</span><span class="o">.</span><span class="n">FILEPATH</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="resolve_path_token_in_roots"><a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_path_token_in_roots">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">resolve_path_token_in_roots</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+<div class="viewcode-block" id="resolve_path_token_in_roots">
+<a class="viewcode-back" href="../../../nxt.plugins.file_fallbacks.html#nxt.plugins.file_fallbacks.resolve_path_token_in_roots">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_path_token_in_roots</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">value</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">layer</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">root</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">iter_env_roots</span><span class="p">())</span>
@@ -409,6 +473,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">full_file_expand</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">root</span><span class="p">)</span></div>
+
 
 
 <span class="n">roots_path_token</span> <span class="o">=</span> <span class="n">register_token</span><span class="p">(</span><span class="n">TOKENTYPE</span><span class="o">.</span><span class="n">FILEPATH</span><span class="o">.</span><span class="n">prefix</span><span class="p">,</span> <span class="n">detect_path_token</span><span class="p">,</span>

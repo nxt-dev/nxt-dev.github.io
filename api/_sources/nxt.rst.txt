@@ -9,6 +9,7 @@ Subpackages
 
    nxt.plugins
    nxt.remote
+   nxt.test
 
 Submodules
 ----------
@@ -18,8 +19,11 @@ Submodules
 
    nxt.clean_json
    nxt.cli
+   nxt.comp_plan
    nxt.constants
+   nxt.env_files
    nxt.legacy
+   nxt.native
    nxt.nxt_io
    nxt.nxt_layer
    nxt.nxt_log
@@ -36,5 +40,5 @@ Module contents
 
 .. automodule:: nxt
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

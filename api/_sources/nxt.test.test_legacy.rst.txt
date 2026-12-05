@@ -1,0 +1,7 @@
+nxt.test.test\_legacy module
+============================
+
+.. automodule:: nxt.test.test_legacy
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/doctools.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -80,6 +81,15 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_log</span>
 <span class="n">nxt_log</span><span class="o">.</span><span class="n">initial_setup</span><span class="p">()</span>
 
+<span class="c1"># Environment variables from env files, before anything below reads them.</span>
+<span class="c1"># A problem in a file is logged by apply, and anything else is caught here:</span>
+<span class="c1"># importing nxt must not fail over a file somebody else maintains.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">env_files</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">env_files</span><span class="o">.</span><span class="n">apply</span><span class="p">()</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s1">'Could not apply the nxt env files'</span><span class="p">)</span>
+
 <span class="c1"># Internal</span>
 <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">plugin_loader</span>
@@ -100,10 +110,17 @@
 <span class="c1"># Load plugins</span>
 <span class="n">plugin_loader</span><span class="o">.</span><span class="n">load_plugins</span><span class="p">()</span>
 
+<span class="c1"># After the plugins, so a file root is tried before a declared variable when</span>
+<span class="c1"># a picked reference is written down.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_io</span>
+<span class="n">nxt_io</span><span class="o">.</span><span class="n">register_reference_path_compactor</span><span class="p">(</span><span class="n">env_files</span><span class="o">.</span><span class="n">variable_compact</span><span class="p">)</span>
+
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="execute_graph"><a class="viewcode-back" href="../nxt.html#nxt.execute_graph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="execute_graph">
+<a class="viewcode-back" href="../nxt.html#nxt.execute_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Shortest code path to executing a graph from the nxt package.</span>
 <span class="sd">    Creates a 1 off session and executes the graph within that session.</span>
 <span class="sd">    Arguments are a direct copy of Session.execute_graph, see there for full</span>
@@ -125,12 +142,18 @@
                     <span class="s1">'</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">contexts</span><span class="o">.</span><span class="n">iter_context_names</span><span class="p">())))</span>
         <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s1">'Unknown context: "</span><span class="si">{}</span><span class="s1">"'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="p">))</span>
     <span class="n">one_shot_session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span>
-    <span class="n">one_shot_session</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span>
-                                   <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
-                                   <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span></div>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">one_shot_session</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span>
+                                       <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
+                                       <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">one_shot_session</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="create_context"><a class="viewcode-back" href="../nxt.html#nxt.create_context">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">create_context</span><span class="p">(</span><span class="n">custom_name</span><span class="p">,</span> <span class="n">interpreter_exe</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
+
+<div class="viewcode-block" id="create_context">
+<a class="viewcode-back" href="../nxt.html#nxt.create_context">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_context</span><span class="p">(</span><span class="n">custom_name</span><span class="p">,</span> <span class="n">interpreter_exe</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
                    <span class="n">context_graph</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exe_script_args</span><span class="o">=</span><span class="p">()):</span>
 <span class="w">    </span><span class="sd">"""Generate a remote context given the path to an interpreter executable,</span>
 <span class="sd">    if none is provided the current sys.executable is used. You must provide a</span>
@@ -160,7 +183,7 @@
     <span class="n">default_c_path</span> <span class="o">=</span> <span class="n">default_c_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
     <span class="n">template_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span>
                                  <span class="s1">'remote/remote_context_template.py'</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">template_path</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">template_path</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
         <span class="n">py_str</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
     <span class="n">context_py_file</span> <span class="o">=</span> <span class="s1">'custom_</span><span class="si">{name}</span><span class="s1">_context.py'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">custom_name</span><span class="p">)</span>
@@ -202,10 +225,11 @@
 
     <span class="n">py_str</span> <span class="o">=</span> <span class="n">py_str</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">custom_name</span><span class="p">,</span> <span class="n">interpreter_exe</span><span class="o">=</span><span class="n">interpreter_exe</span><span class="p">,</span>
                            <span class="n">context_graph</span><span class="o">=</span><span class="n">context_graph</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="n">exe_script_args</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">context_py_filepath</span><span class="p">,</span> <span class="s1">'w+'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">context_py_filepath</span><span class="p">,</span> <span class="s1">'w+'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
         <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">py_str</span><span class="p">)</span>
     <span class="n">exec</span><span class="p">(</span><span class="n">py_str</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">custom_name</span></div>
+
 </pre></div>
 
            </div>

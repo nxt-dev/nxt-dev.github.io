@@ -1,0 +1,7 @@
+nxt.test.test\_enabled\_comp module
+===================================
+
+.. automodule:: nxt.test.test_enabled_comp
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,0 +1,7 @@
+nxt.test.test\_reference\_paths module
+======================================
+
+.. automodule:: nxt.test.test_reference_paths
+   :members:
+   :show-inheritance:
+   :undoc-members:

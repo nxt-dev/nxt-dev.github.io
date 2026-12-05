@@ -1,0 +1,7 @@
+nxt.test.test\_session\_log module
+==================================
+
+.. automodule:: nxt.test.test_session_log
+   :members:
+   :show-inheritance:
+   :undoc-members:

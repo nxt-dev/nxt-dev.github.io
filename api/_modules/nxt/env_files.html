@@ -1,0 +1,608 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.env_files &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../nxt.html">nxt</a></li>
+      <li class="breadcrumb-item active">nxt.env_files</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.env_files</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Environment variables from files, set as nxt starts.</span>
+
+<span class="sd">Graphs lean on environment variables: a `$PROJECT_GRAPHS/rig.nxt` reference,</span>
+<span class="sd">the roots in NXT_FILE_ROOTS, whatever the code in a node reads. Somebody has</span>
+<span class="sd">to set them before nxt starts, in every place nxt starts from: a shell, a</span>
+<span class="sd">host's own startup scripts, a farm job. An env file says them once, in a</span>
+<span class="sd">file that can sit beside the graphs under version control, and nxt sets them</span>
+<span class="sd">itself wherever it is imported, the editor and a headless run alike.</span>
+
+<span class="sd">An env file is json::</span>
+
+<span class="sd">    {</span>
+<span class="sd">        "version": 1,</span>
+<span class="sd">        "include": ["$NXT_ENV_FILE_DIR/shared_env.json"],</span>
+<span class="sd">        "variables": {</span>
+<span class="sd">            "PROJECT_GRAPHS": "$NXT_ENV_FILE_DIR/graphs",</span>
+<span class="sd">            "NXT_FILE_ROOTS": ["$PROJECT_GRAPHS", "//server/graphs"]</span>
+<span class="sd">        }</span>
+<span class="sd">    }</span>
+
+<span class="sd">- A value is a string, or a list that is joined with the platform's path</span>
+<span class="sd">  separator, so one file serves Windows and Linux.</span>
+<span class="sd">- `$NXT_ENV_FILE_DIR` is the folder of the file it is written in, which is</span>
+<span class="sd">  what lets a file travel with a project. Other variables are expanded from</span>
+<span class="sd">  the environment as it is when the value is set, so a value can build on</span>
+<span class="sd">  one set above it, or in a file read earlier.</span>
+<span class="sd">- `include` names other env files. They are read first, so the file that</span>
+<span class="sd">  includes them has the last word. A relative path is relative to the file.</span>
+
+<span class="sd">Which files are read, in this order, later ones winning:</span>
+
+<span class="sd">1. `env.json` in the site config dir (NXT_SITE_DIR)</span>
+<span class="sd">2. `env.json` in the user config dir, `~/nxt/config/&lt;major api version&gt;`</span>
+<span class="sd">3. the files listed in the environment variable NXT_ENV_FILES</span>
+
+<span class="sd">A variable that is already set when nxt starts is left alone: whoever</span>
+<span class="sd">launched the process has the last word, as with a .env file. The files are</span>
+<span class="sd">read before plugins load, so a plugin sees what they set. NXT_USER_DIR,</span>
+<span class="sd">NXT_SITE_DIR and NXT_ENV_FILES decide which files are read, so a file that</span>
+<span class="sd">sets one of them is logged and the variable is passed over.</span>
+
+<span class="sd">A `$NAME` that is not set is left in the value as written, and logged with</span>
+<span class="sd">the file and the variable it is in. Names are matched the way the</span>
+<span class="sd">environment matches them: ignoring case on Windows, exactly elsewhere.</span>
+<span class="sd">"""</span>
+<span class="c1"># Builtin</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">USER_CONFIG_DIR</span><span class="p">,</span> <span class="n">SITE_CONFIG_DIR</span><span class="p">,</span> <span class="n">USER_DIR_ENV_VAR</span><span class="p">,</span>
+                        <span class="n">SITE_DIR_ENV_VAR</span><span class="p">)</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">ENV_FILES_ENV_VAR</span> <span class="o">=</span> <span class="s1">'NXT_ENV_FILES'</span>
+<span class="n">FILE_DIR_VAR</span> <span class="o">=</span> <span class="s1">'NXT_ENV_FILE_DIR'</span>
+<span class="n">ENV_FILE_NAME</span> <span class="o">=</span> <span class="s1">'env.json'</span>
+<span class="n">FORMAT_VERSION</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">USER_ENV_FILE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">USER_CONFIG_DIR</span><span class="p">,</span> <span class="n">ENV_FILE_NAME</span><span class="p">)</span>
+<span class="n">SITE_ENV_FILE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SITE_CONFIG_DIR</span><span class="p">,</span> <span class="n">ENV_FILE_NAME</span><span class="p">)</span>
+<span class="c1">#: Read before any env file is, to decide which files are read, so one set</span>
+<span class="c1">#: from a file would come too late to mean anything.</span>
+<span class="n">NOT_FROM_A_FILE</span> <span class="o">=</span> <span class="p">(</span><span class="n">USER_DIR_ENV_VAR</span><span class="p">,</span> <span class="n">SITE_DIR_ENV_VAR</span><span class="p">,</span> <span class="n">ENV_FILES_ENV_VAR</span><span class="p">)</span>
+
+<span class="c1">#: `${NAME}`, `$NAME` and `%NAME%`. A name ends at the first character that</span>
+<span class="c1">#: cannot be in one, so `$NXT_ENV_FILE_DIRX` is a variable of its own.</span>
+<span class="n">_NAME</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'[A-Za-z_][A-Za-z0-9_]*'</span>
+<span class="n">_REFERENCE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\$\{(?P&lt;braced&gt;'</span> <span class="o">+</span> <span class="n">_NAME</span> <span class="o">+</span> <span class="sa">r</span><span class="s1">')\}|'</span>
+                        <span class="sa">r</span><span class="s1">'\$(?P&lt;bare&gt;'</span> <span class="o">+</span> <span class="n">_NAME</span> <span class="o">+</span> <span class="sa">r</span><span class="s1">')|'</span>
+                        <span class="sa">r</span><span class="s1">'%(?P&lt;percent&gt;'</span> <span class="o">+</span> <span class="n">_NAME</span> <span class="o">+</span> <span class="sa">r</span><span class="s1">')%'</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="KEYS">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.KEYS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KEYS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="n">VERSION</span> <span class="o">=</span> <span class="s1">'version'</span>
+    <span class="n">INCLUDE</span> <span class="o">=</span> <span class="s1">'include'</span>
+    <span class="n">VARIABLES</span> <span class="o">=</span> <span class="s1">'variables'</span></div>
+
+
+
+<span class="c1">#: What this module has put in the environment, {name: value}. Telling its</span>
+<span class="c1">#: own values from ones set outside is what lets a file be edited and</span>
+<span class="c1">#: applied again in a running session without ever replacing somebody</span>
+<span class="c1">#: else's value.</span>
+<span class="n">_applied</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="c1">#: The names the env files declare, in the order read, whether or not nxt</span>
+<span class="c1">#: was the one to set them.</span>
+<span class="n">_declared</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<div class="viewcode-block" id="EnvFileError">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFileError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnvFileError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An env file that cannot be used, and why."""</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_identity</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One spelling for a file, however it was reached."""</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One spelling for a variable name, compared the way the environment</span>
+<span class="sd">    compares them: Windows ignores case in names, everywhere else does not.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'nt'</span> <span class="k">else</span> <span class="n">name</span>
+
+
+<div class="viewcode-block" id="applied">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.applied">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">applied</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""What the env files have put in the environment.</span>
+
+<span class="sd">    :return: a copy of {name: value}, names spelled as the environment</span>
+<span class="sd">        compares them</span>
+<span class="sd">    :rtype: dict</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_applied</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="is_applied">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.is_applied">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_applied</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether a variable holds the value an env file gave it.</span>
+
+<span class="sd">    False for one set outside nxt, which the files leave alone, and for one</span>
+<span class="sd">    that something changed after nxt set it.</span>
+
+<span class="sd">    :param name: the variable, spelled any way the environment accepts</span>
+<span class="sd">    :type name: str</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">_applied</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="n">_applied</span><span class="p">[</span><span class="n">key</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="EnvFile">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnvFile</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One env file: the files it includes and the variables it sets.</span>
+
+<span class="sd">    :param path: where the file is, or will be saved</span>
+<span class="sd">    :type path: str</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">include</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">variables</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">directory</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+
+<div class="viewcode-block" id="EnvFile.load">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.load">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Read an env file.</span>
+
+<span class="sd">        :raises EnvFileError: when it is not json, or not shaped like an</span>
+<span class="sd">            env file</span>
+<span class="sd">        :raises OSError: when it cannot be read</span>
+<span class="sd">        :rtype: EnvFile</span>
+<span class="sd">        """</span>
+        <span class="n">env_file</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="c1"># UTF-8 like every file nxt reads; -sig drops the byte order mark</span>
+        <span class="c1"># some Windows editors put first.</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_object</span><span class="p">,</span> <span class="n">object_pairs_hook</span><span class="o">=</span><span class="n">OrderedDict</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> is not valid json: </span><span class="si">{}</span><span class="s1">'</span>
+                                   <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">error</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> must hold a json object'</span>
+                               <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">VERSION</span><span class="p">,</span> <span class="n">FORMAT_VERSION</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">version</span> <span class="o">&gt;</span> <span class="n">FORMAT_VERSION</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> is env file version </span><span class="si">{}</span><span class="s1">, this nxt reads up '</span>
+                               <span class="s1">'to </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span>
+                                              <span class="n">FORMAT_VERSION</span><span class="p">))</span>
+        <span class="n">include</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">include</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">include</span> <span class="o">=</span> <span class="p">[</span><span class="n">include</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">include</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span>
+                <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">include</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'"</span><span class="si">{}</span><span class="s1">" in </span><span class="si">{}</span><span class="s1"> must be a list of file paths'</span>
+                               <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">,</span> <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">variables</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">VARIABLES</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">variables</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'"</span><span class="si">{}</span><span class="s1">" in </span><span class="si">{}</span><span class="s1"> must be an object of name: value'</span>
+                               <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">VARIABLES</span><span class="p">,</span> <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">env_file</span><span class="o">.</span><span class="n">include</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">include</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">variables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">env_file</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">clean_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span>
+                                                       <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">env_file</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.clean_value">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.clean_value">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clean_value</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""A value as an env file holds it: a string or a list of them.</span>
+
+<span class="sd">        :raises EnvFileError: for anything that is not text, a number or a</span>
+<span class="sd">            list of those</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">'='</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'"</span><span class="si">{}</span><span class="s1">" in </span><span class="si">{}</span><span class="s1"> cannot name an environment '</span>
+                               <span class="s1">'variable'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span>
+        <span class="n">cleaned</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span>
+                                                        <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="n">EnvFileError</span><span class="p">(</span><span class="s1">'The value of "</span><span class="si">{}</span><span class="s1">" in </span><span class="si">{}</span><span class="s1"> must be text or '</span>
+                                   <span class="s1">'a list of text'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">))</span>
+            <span class="n">cleaned</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">cleaned</span>
+        <span class="k">return</span> <span class="n">cleaned</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.as_data">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.as_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">as_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""What is written to disk.</span>
+
+<span class="sd">        :rtype: OrderedDict</span>
+<span class="sd">        """</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">KEYS</span><span class="o">.</span><span class="n">VERSION</span><span class="p">]</span> <span class="o">=</span> <span class="n">FORMAT_VERSION</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">include</span><span class="p">:</span>
+            <span class="n">data</span><span class="p">[</span><span class="n">KEYS</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">include</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="n">KEYS</span><span class="o">.</span><span class="n">VARIABLES</span><span class="p">]</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.save">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Write the file, making its folder if need be."""</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">folder</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file_object</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">as_data</span><span class="p">(),</span> <span class="n">file_object</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                      <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">file_object</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.expand">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.expand">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">unset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fill in the file's own folder, then the environment's variables.</span>
+
+<span class="sd">        A variable that is not set is left as written, as a shell would.</span>
+<span class="sd">        `%NAME%` is only a variable on Windows, where that is how one is</span>
+<span class="sd">        written, apart from `%NXT_ENV_FILE_DIR%`, the file's folder</span>
+<span class="sd">        everywhere.</span>
+
+<span class="sd">        :param text: a value or an include path, as written in the file</span>
+<span class="sd">        :param unset: a list that gets the name of each variable that is</span>
+<span class="sd">            not set</span>
+<span class="sd">        :type unset: list | None</span>
+<span class="sd">        :rtype: str</span>
+<span class="sd">        """</span>
+        <span class="n">file_dir</span> <span class="o">=</span> <span class="n">_key</span><span class="p">(</span><span class="n">FILE_DIR_VAR</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="n">match</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'braced'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'bare'</span><span class="p">)</span> <span class="ow">or</span>
+                    <span class="k">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'percent'</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="n">file_dir</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span>
+            <span class="k">if</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'percent'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s1">'nt'</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">unset</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">unset</span><span class="p">:</span>
+                <span class="n">unset</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">_REFERENCE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">fill</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.include_paths">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.include_paths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">include_paths</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">unset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The files this one includes, as absolute paths.</span>
+
+<span class="sd">        :param unset: a list that gets the name of each variable that is</span>
+<span class="sd">            not set</span>
+<span class="sd">        :type unset: list | None</span>
+<span class="sd">        :rtype: list</span>
+<span class="sd">        """</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">written</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">include</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">written</span><span class="p">,</span> <span class="n">unset</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+            <span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">paths</span></div>
+
+
+<div class="viewcode-block" id="EnvFile.resolve">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.EnvFile.resolve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">unset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The text one variable is set to, in the environment as it is.</span>
+
+<span class="sd">        :param unset: a list that gets the name of each variable that is</span>
+<span class="sd">            not set</span>
+<span class="sd">        :type unset: list | None</span>
+<span class="sd">        :rtype: str</span>
+<span class="sd">        """</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">unset</span><span class="p">)</span>
+                                   <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">unset</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_warn_unset</span><span class="p">(</span><span class="n">env_file</span><span class="p">,</span> <span class="n">unset</span><span class="p">,</span> <span class="n">where</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Say which variables a file uses that are not set. Left as written,</span>
+<span class="sd">    `$PROJECT/graphs` quietly becomes a folder nobody has."""</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">unset</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1">: $</span><span class="si">{}</span><span class="s1"> in </span><span class="si">{}</span><span class="s1"> is not set, so it is left as written'</span>
+                       <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">where</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="start_files">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.start_files">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">start_files</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""The env files nxt looks for when it starts, existing or not.</span>
+
+<span class="sd">    :return: paths, the first to be read first</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">_identity</span><span class="p">(</span><span class="n">SITE_ENV_FILE</span><span class="p">)</span> <span class="o">!=</span> <span class="n">_identity</span><span class="p">(</span><span class="n">USER_ENV_FILE</span><span class="p">):</span>
+        <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SITE_ENV_FILE</span><span class="p">)</span>
+    <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">USER_ENV_FILE</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ENV_FILES_ENV_VAR</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">files</span></div>
+
+
+
+<div class="viewcode-block" id="read_files">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.read_files">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_files</span><span class="p">(</span><span class="n">paths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">problems</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load env files and everything they include, in the order they apply.</span>
+
+<span class="sd">    A file that is missing or broken is skipped and noted, never raised:</span>
+<span class="sd">    this runs when nxt is imported, and a typo in a file must not be what</span>
+<span class="sd">    keeps a host from starting.</span>
+
+<span class="sd">    :param paths: the files to start from, start_files() by default</span>
+<span class="sd">    :param problems: a list that gets a (path, message) for each file that</span>
+<span class="sd">        could not be used</span>
+<span class="sd">    :return: EnvFile objects, an included file before the one including it,</span>
+<span class="sd">        each file once</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">start_files</span><span class="p">()</span> <span class="k">if</span> <span class="n">paths</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paths</span>
+    <span class="n">problems</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">problems</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">problems</span>
+    <span class="n">loaded</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">wanted_by</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">_identity</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">wanted_by</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="s1">'included by </span><span class="si">{}</span><span class="s1"> but does not exist'</span>
+                                       <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">wanted_by</span><span class="p">)))</span>
+            <span class="k">return</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">env_file</span> <span class="o">=</span> <span class="n">EnvFile</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">EnvFileError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+            <span class="k">return</span>
+        <span class="n">unset</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">includes</span> <span class="o">=</span> <span class="n">env_file</span><span class="o">.</span><span class="n">include_paths</span><span class="p">(</span><span class="n">unset</span><span class="p">)</span>
+        <span class="n">_warn_unset</span><span class="p">(</span><span class="n">env_file</span><span class="p">,</span> <span class="n">unset</span><span class="p">,</span> <span class="s1">'"</span><span class="si">{}</span><span class="s1">"'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">KEYS</span><span class="o">.</span><span class="n">INCLUDE</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">include</span> <span class="ow">in</span> <span class="n">includes</span><span class="p">:</span>
+            <span class="n">visit</span><span class="p">(</span><span class="n">include</span><span class="p">,</span> <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">loaded</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">env_file</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+        <span class="n">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">loaded</span></div>
+
+
+
+<div class="viewcode-block" id="apply">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.apply">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">paths</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Set the variables the env files hold.</span>
+
+<span class="sd">    A variable set outside nxt is left as it is. One this function set</span>
+<span class="sd">    before is updated, and removed when no file sets it any more, so</span>
+<span class="sd">    calling it again after editing a file brings a running session in step.</span>
+
+<span class="sd">    :param paths: the files to start from, start_files() by default</span>
+<span class="sd">    :return: {name: (value, path of the file that set it)} for what is now</span>
+<span class="sd">        set from files, names spelled as the environment compares them,</span>
+<span class="sd">        and a list of (path, message) problems</span>
+<span class="sd">    :rtype: (OrderedDict, list)</span>
+<span class="sd">    """</span>
+    <span class="n">environ</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span>
+    <span class="n">applied</span> <span class="o">=</span> <span class="n">_applied</span>
+    <span class="n">problems</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+    <span class="n">declared</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">refused</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">NOT_FROM_A_FILE</span><span class="p">)</span>
+    <span class="k">del</span> <span class="n">_declared</span><span class="p">[:]</span>
+    <span class="k">for</span> <span class="n">env_file</span> <span class="ow">in</span> <span class="n">read_files</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">problems</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">env_file</span><span class="o">.</span><span class="n">variables</span><span class="p">:</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">refused</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="s1"> cannot be set from an env file, it '</span>
+                               <span class="s1">'decides which env files are read. Set it '</span>
+                               <span class="s1">'before nxt starts.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
+                                                           <span class="n">name</span><span class="p">))</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">declared</span><span class="p">:</span>
+                <span class="n">declared</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+                <span class="n">_declared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">ours</span> <span class="o">=</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">applied</span> <span class="ow">and</span> <span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">==</span> <span class="n">applied</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">environ</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ours</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> is already set, </span><span class="si">{}</span><span class="s1"> does not change it'</span>
+                             <span class="s1">''</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">))</span>
+                <span class="k">continue</span>
+            <span class="n">unset</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">env_file</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">unset</span><span class="p">)</span>
+            <span class="n">_warn_unset</span><span class="p">(</span><span class="n">env_file</span><span class="p">,</span> <span class="n">unset</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">environ</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">applied</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">env_file</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">applied</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">==</span> <span class="n">applied</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
+            <span class="k">del</span> <span class="n">environ</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">del</span> <span class="n">applied</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">problems</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'Env file skipped: </span><span class="si">{}</span><span class="s1"> (</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">problems</span></div>
+
+
+
+<div class="viewcode-block" id="variable_compact">
+<a class="viewcode-back" href="../../nxt.env_files.html#nxt.env_files.variable_compact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">variable_compact</span><span class="p">(</span><span class="n">filepath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A file under a folder an env file variable names, written from it.</span>
+
+<span class="sd">    A reference compactor, see nxt_io.register_reference_path_compactor.</span>
+<span class="sd">    With PROJECT_GRAPHS declared in an env file, a file picked from that</span>
+<span class="sd">    folder is stored as `$PROJECT_GRAPHS/rig.nxt`, the way it would have</span>
+<span class="sd">    been typed, instead of the whole path it has on this machine.</span>
+
+<span class="sd">    Only variables an env file declares are considered, whoever set their</span>
+<span class="sd">    value: a project names those on purpose, which cannot be said of</span>
+<span class="sd">    whatever else is in the environment. The deepest folder wins.</span>
+
+<span class="sd">    :param filepath: path of an existing file</span>
+<span class="sd">    :type filepath: str</span>
+<span class="sd">    :return: forward slashed `$NAME/relative/path`, or an empty string</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.nxt_io</span><span class="w"> </span><span class="kn">import</span> <span class="n">relative_path_under</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="n">best_depth</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_declared</span><span class="p">:</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">folder</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span> <span class="ow">in</span> <span class="n">folder</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">relative</span> <span class="o">=</span> <span class="n">relative_path_under</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">folder</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">relative</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">depth</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">folder</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">depth</span> <span class="o">&gt;</span> <span class="n">best_depth</span><span class="p">:</span>
+            <span class="n">best_depth</span> <span class="o">=</span> <span class="n">depth</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="s1">'$</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">relative</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">best</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

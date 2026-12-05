@@ -1,0 +1,7 @@
+nxt.remote.remote\_context\_template module
+===========================================
+
+.. automodule:: nxt.remote.remote_context_template
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -1,0 +1,7 @@
+nxt.test.test\_comp\_engines module
+===================================
+
+.. automodule:: nxt.test.test_comp_engines
+   :members:
+   :show-inheritance:
+   :undoc-members:

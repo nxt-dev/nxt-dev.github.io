@@ -1,20 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.nxt_layer module &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -42,30 +43,51 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.nxt_layer module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.nxt_layer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.SAVE_KEY"><code class="docutils literal notranslate"><span class="pre">SAVE_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.META_DATA_KEY"><code class="docutils literal notranslate"><span class="pre">META_DATA_KEY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.LAYERS"><code class="docutils literal notranslate"><span class="pre">LAYERS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.AUTHORING"><code class="docutils literal notranslate"><span class="pre">AUTHORING</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.LayerReturnTypes"><code class="docutils literal notranslate"><span class="pre">LayerReturnTypes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.SpecLayer"><code class="docutils literal notranslate"><span class="pre">SpecLayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.comp_differences"><code class="docutils literal notranslate"><span class="pre">comp_differences()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.changed_nodes"><code class="docutils literal notranslate"><span class="pre">changed_nodes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.CompLayer"><code class="docutils literal notranslate"><span class="pre">CompLayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.CacheLayer"><code class="docutils literal notranslate"><span class="pre">CacheLayer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_active_layers"><code class="docutils literal notranslate"><span class="pre">get_active_layers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_soloed_layers"><code class="docutils literal notranslate"><span class="pre">get_soloed_layers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_muted_layers"><code class="docutils literal notranslate"><span class="pre">get_muted_layers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_node_local_attr_names"><code class="docutils literal notranslate"><span class="pre">get_node_local_attr_names()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_comped_layer_overs"><code class="docutils literal notranslate"><span class="pre">get_comped_layer_overs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.get_root_parent"><code class="docutils literal notranslate"><span class="pre">get_root_parent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.order_nodes_dict"><code class="docutils literal notranslate"><span class="pre">order_nodes_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.RankedList"><code class="docutils literal notranslate"><span class="pre">RankedList</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_layer.sort_multidimensional_list"><code class="docutils literal notranslate"><span class="pre">sort_multidimensional_list()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -84,7 +106,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
       <li class="breadcrumb-item active">nxt.nxt_layer module</li>
       <li class="wy-breadcrumbs-aside">
@@ -97,226 +118,226 @@
            <div itemprop="articleBody">
              
   <section id="module-nxt.nxt_layer">
-<span id="nxt-nxt-layer-module"></span><h1>nxt.nxt_layer module<a class="headerlink" href="#module-nxt.nxt_layer" title="Permalink to this headline"></a></h1>
+<span id="nxt-nxt-layer-module"></span><h1>nxt.nxt_layer module<a class="headerlink" href="#module-nxt.nxt_layer" title="Link to this heading"></a></h1>
 <p>Ways to operate on and ask questions of nxt layers.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SAVE_KEY</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SAVE_KEY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SAVE_KEY</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SAVE_KEY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.VERSION">
-<span class="sig-name descname"><span class="pre">VERSION</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'version'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.VERSION" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">VERSION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'version'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.VERSION" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.ALIAS">
-<span class="sig-name descname"><span class="pre">ALIAS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'alias'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.ALIAS" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ALIAS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'alias'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.ALIAS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.MUTE">
-<span class="sig-name descname"><span class="pre">MUTE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mute'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.MUTE" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">MUTE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mute'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.MUTE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.SOLO">
-<span class="sig-name descname"><span class="pre">SOLO</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'solo'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.SOLO" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">SOLO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'solo'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.SOLO" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.REFERENCES">
-<span class="sig-name descname"><span class="pre">REFERENCES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'references'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.REFERENCES" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">REFERENCES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'references'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.REFERENCES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.COMP_ORVERRIDES">
-<span class="sig-name descname"><span class="pre">COMP_ORVERRIDES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'comp_overrides'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.COMP_ORVERRIDES" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">COMP_ORVERRIDES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'comp_overrides'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.COMP_ORVERRIDES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.COLOR">
-<span class="sig-name descname"><span class="pre">COLOR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'color'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.COLOR" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">COLOR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'color'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.COLOR" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.META_DATA">
-<span class="sig-name descname"><span class="pre">META_DATA</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'meta_data'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.META_DATA" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">META_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'meta_data'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.META_DATA" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.NODES">
-<span class="sig-name descname"><span class="pre">NODES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nodes'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.NODES" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">NODES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nodes'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.NODES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.CWD">
-<span class="sig-name descname"><span class="pre">CWD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cwd'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.CWD" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">CWD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cwd'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.CWD" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.FILEPATH">
-<span class="sig-name descname"><span class="pre">FILEPATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'filepath'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.FILEPATH" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">FILEPATH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'filepath'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.FILEPATH" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.REAL_PATH">
-<span class="sig-name descname"><span class="pre">REAL_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'real_path'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.REAL_PATH" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">REAL_PATH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'real_path'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.REAL_PATH" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.ATTRS">
-<span class="sig-name descname"><span class="pre">ATTRS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'attrs'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.ATTRS" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ATTRS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'attrs'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.ATTRS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.NAME">
-<span class="sig-name descname"><span class="pre">NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'name'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.NAME" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'name'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.NAME" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SAVE_KEY.LOCK">
-<span class="sig-name descname"><span class="pre">LOCK</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'lock'</span></em><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.LOCK" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">LOCK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'lock'</span></span><a class="headerlink" href="#nxt.nxt_layer.SAVE_KEY.LOCK" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">META_DATA_KEY</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#META_DATA_KEY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">META_DATA_KEY</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#META_DATA_KEY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY.POSITIONS">
-<span class="sig-name descname"><span class="pre">POSITIONS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'positions'</span></em><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.POSITIONS" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">POSITIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'positions'</span></span><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.POSITIONS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY.COLLAPSE">
-<span class="sig-name descname"><span class="pre">COLLAPSE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'collapse'</span></em><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.COLLAPSE" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">COLLAPSE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'collapse'</span></span><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.COLLAPSE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY.COLORS">
-<span class="sig-name descname"><span class="pre">COLORS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'colors'</span></em><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.COLORS" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">COLORS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'colors'</span></span><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.COLORS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY.ALIASES">
-<span class="sig-name descname"><span class="pre">ALIASES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'aliases'</span></em><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.ALIASES" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ALIASES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'aliases'</span></span><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.ALIASES" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.META_DATA_KEY.LOCKS">
-<span class="sig-name descname"><span class="pre">LOCKS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'locks'</span></em><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.LOCKS" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">LOCKS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'locks'</span></span><a class="headerlink" href="#nxt.nxt_layer.META_DATA_KEY.LOCKS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LAYERS">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LAYERS</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#LAYERS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.LAYERS" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LAYERS</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#LAYERS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.LAYERS" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LAYERS.COMP">
-<span class="sig-name descname"><span class="pre">COMP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;display&gt;'</span></em><a class="headerlink" href="#nxt.nxt_layer.LAYERS.COMP" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">COMP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;display&gt;'</span></span><a class="headerlink" href="#nxt.nxt_layer.LAYERS.COMP" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LAYERS.TARGET">
-<span class="sig-name descname"><span class="pre">TARGET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;target&gt;'</span></em><a class="headerlink" href="#nxt.nxt_layer.LAYERS.TARGET" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">TARGET</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;target&gt;'</span></span><a class="headerlink" href="#nxt.nxt_layer.LAYERS.TARGET" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LAYERS.TOP">
-<span class="sig-name descname"><span class="pre">TOP</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;top&gt;'</span></em><a class="headerlink" href="#nxt.nxt_layer.LAYERS.TOP" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">TOP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'&lt;top&gt;'</span></span><a class="headerlink" href="#nxt.nxt_layer.LAYERS.TOP" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.AUTHORING">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AUTHORING</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#AUTHORING"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.AUTHORING" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AUTHORING</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#AUTHORING"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.AUTHORING" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.AUTHORING.CREATE">
-<span class="sig-name descname"><span class="pre">CREATE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'create'</span></em><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.CREATE" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">CREATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'create'</span></span><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.CREATE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.AUTHORING.REFERENCE">
-<span class="sig-name descname"><span class="pre">REFERENCE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'reference'</span></em><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.REFERENCE" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">REFERENCE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'reference'</span></span><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.REFERENCE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.AUTHORING.ABOVE">
-<span class="sig-name descname"><span class="pre">ABOVE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.ABOVE" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ABOVE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.ABOVE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.AUTHORING.BELOW">
-<span class="sig-name descname"><span class="pre">BELOW</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.BELOW" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">BELOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#nxt.nxt_layer.AUTHORING.BELOW" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LayerReturnTypes</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#LayerReturnTypes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerReturnTypes</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#LayerReturnTypes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.Node">
-<span class="sig-name descname"><span class="pre">Node</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Node'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Node" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Node</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Node'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Node" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.Path">
-<span class="sig-name descname"><span class="pre">Path</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Path'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Path</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Path'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Path" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.NodeTable">
-<span class="sig-name descname"><span class="pre">NodeTable</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NodeTable'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.NodeTable" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">NodeTable</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NodeTable'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.NodeTable" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.NameDict">
-<span class="sig-name descname"><span class="pre">NameDict</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NameDict'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.NameDict" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">NameDict</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'NameDict'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.NameDict" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.PathDict">
-<span class="sig-name descname"><span class="pre">PathDict</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PathDict'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.PathDict" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">PathDict</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PathDict'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.PathDict" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.LayerReturnTypes.Boolean">
-<span class="sig-name descname"><span class="pre">Boolean</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Boolean'</span></em><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Boolean" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Boolean</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Boolean'</span></span><a class="headerlink" href="#nxt.nxt_layer.LayerReturnTypes.Boolean" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SpecLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SpecLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Layer object representing layer data from disk.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.RETURNS">
-<span class="sig-name descname"><span class="pre">RETURNS</span></span><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.RETURNS" title="Permalink to this definition"></a></dt>
-<dd><p>alias of <a class="reference internal" href="#nxt.nxt_layer.LayerReturnTypes" title="nxt.nxt_layer.LayerReturnTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">nxt.nxt_layer.LayerReturnTypes</span></code></a></p>
+<span class="sig-name descname"><span class="pre">RETURNS</span></span><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.RETURNS" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="#nxt.nxt_layer.LayerReturnTypes" title="nxt.nxt_layer.LayerReturnTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayerReturnTypes</span></code></a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.load_from_filepath">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_from_filepath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.load_from_filepath"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.load_from_filepath" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_from_filepath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.load_from_filepath"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.load_from_filepath" title="Link to this definition"></a></dt>
 <dd><p>Given a filepath, return a SpecLayer loaded from that path.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – path to file to load</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Loaded SpecLayer</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer">SpecLayer</a></p>
 </dd>
 </dl>
@@ -324,12 +345,12 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.load_from_layer_data">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.load_from_layer_data" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.load_from_layer_data" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.reload_from_data">
-<span class="sig-name descname"><span class="pre">reload_from_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.reload_from_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.reload_from_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">reload_from_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.reload_from_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.reload_from_data" title="Link to this definition"></a></dt>
 <dd><p>Replace everything this layer holds with what the data says.</p>
 <p>The layer object is kept. A stage holds its layers by object and
 so does everything looking at one – the target layer, the
@@ -348,7 +369,7 @@ arrived, letting go of what went, and stacking them in the order
 the file gives – is <cite>Stage.settle_references</cite>, because the stack
 is the stage’s to hold, not one layer’s.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>layer_data</strong> (<em>dict</em>) – clean dict of an nxt save file</p>
 </dd>
 </dl>
@@ -356,68 +377,68 @@ is the stage’s to hold, not one layer’s.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_cwd">
-<span class="sig-name descname"><span class="pre">get_cwd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_cwd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_cwd" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_cwd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_cwd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_cwd" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.refresh">
-<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.refresh" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.refresh" title="Link to this definition"></a></dt>
 <dd><p>Re-populates the node table, and sets nodes’ source layer.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.sort_node_table">
-<span class="sig-name descname"><span class="pre">sort_node_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.sort_node_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.sort_node_table" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">sort_node_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.sort_node_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.sort_node_table" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.layer_idx">
-<span class="sig-name descname"><span class="pre">layer_idx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.layer_idx"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.layer_idx" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">layer_idx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.layer_idx"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.layer_idx" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.lookup">
-<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.lookup" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.lookup" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.node_exists">
-<span class="sig-name descname"><span class="pre">node_exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.node_exists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.node_exists" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">node_exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.node_exists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.node_exists" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_exec_in">
-<span class="sig-name descname"><span class="pre">get_exec_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_exec_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_exec_in" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_exec_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_exec_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_exec_in" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_node_path">
-<span class="sig-name descname"><span class="pre">get_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_node_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_node_path" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.ancestors">
-<span class="sig-name descname"><span class="pre">ancestors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.ancestors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.ancestors" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">ancestors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.ancestors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.ancestors" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.children">
-<span class="sig-name descname"><span class="pre">children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.children" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.children" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_cached_child_paths">
-<span class="sig-name descname"><span class="pre">get_cached_child_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_cached_child_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_cached_child_paths" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_cached_child_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_cached_child_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_cached_child_paths" title="Link to this definition"></a></dt>
 <dd><p>Get the cached child paths for the given parent path. If no cache
 exists, None is returned.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>parent_path</strong> (<em>str</em>) – Path to node that has children</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>List of node paths or None</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list | None</p>
 </dd>
 </dl>
@@ -425,84 +446,84 @@ exists, None is returned.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.descendants">
-<span class="sig-name descname"><span class="pre">descendants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Path'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.descendants"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.descendants" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">descendants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Path'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ordered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_implied</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.descendants"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.descendants" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.add_child_to_child_cache">
-<span class="sig-name descname"><span class="pre">add_child_to_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.add_child_to_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.add_child_to_child_cache" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">add_child_to_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.add_child_to_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.add_child_to_child_cache" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.remove_child_from_child_cache">
-<span class="sig-name descname"><span class="pre">remove_child_from_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.remove_child_from_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.remove_child_from_child_cache" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">remove_child_from_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.remove_child_from_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.remove_child_from_child_cache" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.clear_node_child_cache">
-<span class="sig-name descname"><span class="pre">clear_node_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.clear_node_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.clear_node_child_cache" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">clear_node_child_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.clear_node_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.clear_node_child_cache" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_exec_order">
-<span class="sig-name descname"><span class="pre">get_exec_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_exec_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_exec_order" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_exec_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_exec_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_exec_order" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_root_exec_order">
-<span class="sig-name descname"><span class="pre">get_root_exec_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_root_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_root_exec_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_root_exec_order" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_root_exec_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_root_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_root_exec_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_root_exec_order" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_muted">
-<span class="sig-name descname"><span class="pre">get_muted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_muted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_muted" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_muted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_muted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_muted" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_muted">
-<span class="sig-name descname"><span class="pre">set_muted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_muted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_muted" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_muted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_muted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_muted" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_mute_over">
-<span class="sig-name descname"><span class="pre">set_mute_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_mute_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_mute_over" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_mute_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_mute_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_mute_over" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_soloed">
-<span class="sig-name descname"><span class="pre">get_soloed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_soloed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_soloed" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_soloed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_soloed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_soloed" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_soloed">
-<span class="sig-name descname"><span class="pre">set_soloed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_soloed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_soloed" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_soloed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_soloed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_soloed" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_solo_over">
-<span class="sig-name descname"><span class="pre">set_solo_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_solo_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_solo_over" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_solo_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_solo_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_solo_over" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.add_reference">
-<span class="sig-name descname"><span class="pre">add_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">insert_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.add_reference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.add_reference" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">add_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">insert_idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.add_reference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.add_reference" title="Link to this definition"></a></dt>
 <dd><p>Given a layer path, a layer object, or both, add a reference to
 specified layer on this layer, optionally at a specified insert index.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>layer_path</strong> (<em>str</em><em>, </em><em>optional</em>) – Path to use as reference path, defaults to None,         if None is given, defaults to given <cite>layer.real_path</cite></p></li>
 <li><p><strong>layer</strong> (<a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer"><em>SpecLayer</em></a>) – layer to add as reference layer in this layer</p></li>
 <li><p><strong>insert_idx</strong> (<em>int</em><em>, </em><em>optional</em>) – index to insert given layer at, defaults to None,         if None is given, defaults to lowest reference layer.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>index given layer was inserted at.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
 </dd>
-<dt class="field-even">Raises</dt>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>ValueError</strong> – If not provided with a layer path or layer.</p>
 </dd>
 </dl>
@@ -510,12 +531,12 @@ specified layer on this layer, optionally at a specified insert index.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_references">
-<span class="sig-name descname"><span class="pre">get_references</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_references" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_references</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_references" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.rebased_references">
-<span class="sig-name descname"><span class="pre">rebased_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.rebased_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.rebased_references" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rebased_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.rebased_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.rebased_references" title="Link to this definition"></a></dt>
 <dd><p>How this layer’s relative references read from another folder.</p>
 <p>A reference relative to this layer’s folder means a different file
 once the layer is somewhere else, so a copy saved elsewhere would
@@ -526,16 +547,16 @@ a variable or a token, are found through NXT_FILE_ROOTS, or find
 nothing at all are left as written, since none of those depend on
 this layer’s folder.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>old_dir</strong> – the folder the layer was saved in</p></li>
 <li><p><strong>new_dir</strong> – the folder it is being saved to</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>{reference as written now: reference to write instead}</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
@@ -543,11 +564,11 @@ this layer’s folder.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.rebase_references">
-<span class="sig-name descname"><span class="pre">rebase_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">renamed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.rebase_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.rebase_references" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rebase_references</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">renamed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.rebase_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.rebase_references" title="Link to this definition"></a></dt>
 <dd><p>Write references, and the comp overrides that belong to them,
 under new names. See rebased_references.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>renamed</strong> (<em>dict</em>) – {reference as written now: reference to write instead}</p>
 </dd>
 </dl>
@@ -555,7 +576,7 @@ under new names. See rebased_references.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_alias">
-<span class="sig-name descname"><span class="pre">get_alias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_alias"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_alias" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_alias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_alias"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_alias" title="Link to this definition"></a></dt>
 <dd><p>Get the layer’s alias (nice name). By default the local alias is
 returned, if local is False the parent layer’s opinion of the alias is
 returned.
@@ -570,19 +591,19 @@ override opinion is found None is returned.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_alias">
-<span class="sig-name descname"><span class="pre">set_alias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_alias"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_alias" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_alias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_alias"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_alias" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_alias_over">
-<span class="sig-name descname"><span class="pre">set_alias_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_alias_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_alias_over" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_alias_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_alias_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_alias_over" title="Link to this definition"></a></dt>
 <dd><p>Set a alias override on the root parent of a layer.
 :param alias: new alias string</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_color">
-<span class="sig-name descname"><span class="pre">get_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_color"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_color" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_color"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_color" title="Link to this definition"></a></dt>
 <dd><p>Get the layer’s color. By default the local color is
 retuned, if local is False the parent layer’s opinion of the alias is
 returned.
@@ -595,14 +616,14 @@ override opinion is found None is returned.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_color_over">
-<span class="sig-name descname"><span class="pre">set_color_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_color_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_color_over" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_color_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_color_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_color_over" title="Link to this definition"></a></dt>
 <dd><p>Set a color override on the root parent of a layer.
 :param color: hex color</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_locked">
-<span class="sig-name descname"><span class="pre">get_locked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_locked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_locked" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_locked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_to_local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_locked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_locked" title="Link to this definition"></a></dt>
 <dd><p>Get the locked state of the layer. By
 default the local opinion is returned, if local is False the parent
 layer’s opinion of the alias is returned.
@@ -617,24 +638,24 @@ override opinion is found None is returned.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_locked">
-<span class="sig-name descname"><span class="pre">set_locked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_locked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_locked" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_locked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_locked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_locked" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.set_locked_over">
-<span class="sig-name descname"><span class="pre">set_locked_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_locked_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_locked_over" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_locked_over</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.set_locked_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.set_locked_over" title="Link to this definition"></a></dt>
 <dd><p>Set a lock override on the root parent of a layer.
 :param lock: bool</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">as_copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.save" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">as_copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.save" title="Link to this definition"></a></dt>
 <dd><p>Save this layer, optionally to new, given filepath.</p>
 <p>Saved to another folder, relative references are written so they
 still find the same files from there. See rebased_references.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filepath</strong> (<em>str</em><em>, </em><em>optional</em>) – file path to save to, defaults to None</p></li>
 <li><p><strong>as_copy</strong> (<em>bool</em>) – write a copy and leave this layer as it is, where it
@@ -646,23 +667,23 @@ is, rather than moving it to the new file</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_meta_data">
-<span class="sig-name descname"><span class="pre">get_meta_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_meta_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_meta_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_meta_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_meta_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_meta_data" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_comp_overrides">
-<span class="sig-name descname"><span class="pre">get_comp_overrides</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_comp_overrides"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_comp_overrides" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_comp_overrides</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_comp_overrides"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_comp_overrides" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_save_data">
-<span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_save_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_save_data" title="Link to this definition"></a></dt>
 <dd><p>Returns save data for this layer.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.order_save_dict">
-<span class="sig-name descname"><span class="pre">order_save_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">save_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.order_save_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.order_save_dict" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">order_save_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">save_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.order_save_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.order_save_dict" title="Link to this definition"></a></dt>
 <dd><p>Given a save dictionary, returns an ordered dictionary where the
 save keys are ordered correctly. Leftover keys are put at the end.
 :param data: dictionary to order
@@ -673,36 +694,108 @@ save keys are ordered correctly. Leftover keys are put at the end.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.get_nodes_save_data">
-<span class="sig-name descname"><span class="pre">get_nodes_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_nodes_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_nodes_save_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_nodes_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.get_nodes_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.get_nodes_save_data" title="Link to this definition"></a></dt>
 <dd><p>Gets an ordered dict of all of the spec nodes
 :return: OrderedDict</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.SpecLayer.propegate_real_path">
-<span class="sig-name descname"><span class="pre">propegate_real_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.propegate_real_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.propegate_real_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">propegate_real_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#SpecLayer.propegate_real_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.SpecLayer.propegate_real_path" title="Link to this definition"></a></dt>
 <dd><p>Update nodes source layer to current real path</p>
 </dd></dl>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_layer.comp_differences">
+<span class="sig-name descname"><span class="pre">comp_differences</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">comp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#comp_differences"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.comp_differences" title="Link to this definition"></a></dt>
+<dd><p>How two comps of the same layers differ, as a run would see them:
+which nodes there are, each node’s own values, its bases and the order
+it inherits in, and each node’s children in order. Empty when they are
+the same.</p>
+<p>A comp kept up to date as the graph is edited, as the editor keeps
+one, is meant to be the same as a fresh comp of the graph; this says
+where it is not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>comp</strong> – CompLayer</p></li>
+<li><p><strong>other</strong> – CompLayer</p></li>
+<li><p><strong>limit</strong> – how many differences to give at most</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a line for each difference</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_layer.changed_nodes">
+<span class="sig-name descname"><span class="pre">changed_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#changed_nodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.changed_nodes" title="Link to this definition"></a></dt>
+<dd><p>The nodes that are not the same in a new comp of the layers as in an
+old one: added, removed, with other values or bases of their own, and
+any that inherit from one of those. A view of the old comp has only
+these to bring up to date for the new one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>old</strong> – CompLayer</p></li>
+<li><p><strong>new</strong> – CompLayer</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>node paths</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CompLayer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CompLayer</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">nxt.nxt_layer.SpecLayer</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CompLayer</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecLayer</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CompLayer.load_from_layer_data">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.load_from_layer_data" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.load_from_layer_data" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CompLayer.layer_idx">
-<span class="sig-name descname"><span class="pre">layer_idx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.layer_idx"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.layer_idx" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">layer_idx</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.layer_idx"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.layer_idx" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="nxt.nxt_layer.CompLayer.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.copy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.copy" title="Link to this definition"></a></dt>
+<dd><p>A copy of this comp to run in, the same as a fresh comp of the
+same layers, made without compositing again.</p>
+<p>A run sets values on the node classes it runs in, so it can not run
+in a comp that is still being looked at. The copy has its own node
+classes, made with the same names, attributes and bases as these,
+with any base the comp made copied too, and its own lists and dicts
+where these have them. The spec layers’ nodes are shared, as they
+are by a fresh comp.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a CompLayer that is not a runtime layer yet, see
+Stage.setup_runtime_layer</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#nxt.nxt_layer.CompLayer" title="nxt.nxt_layer.CompLayer">CompLayer</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CompLayer.get_node_dirties">
-<span class="sig-name descname"><span class="pre">get_node_dirties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.get_node_dirties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.get_node_dirties" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_node_dirties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CompLayer.get_node_dirties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CompLayer.get_node_dirties" title="Link to this definition"></a></dt>
 <dd><p>Get all nodes that depend on the given node path. The given node
 path will be the 0th item in the return list.
 :param node_path: String of node path
@@ -713,11 +806,11 @@ path will be the 0th item in the return list.
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CacheLayer</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer" title="Permalink to this definition"></a></dt>
-<dd><p>Bases: <a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">nxt.nxt_layer.SpecLayer</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CacheLayer</span></span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.nxt_layer.SpecLayer" title="nxt.nxt_layer.SpecLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpecLayer</span></code></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.was_during_node_exec">
-<span class="sig-name descname"><span class="pre">was_during_node_exec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.was_during_node_exec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.was_during_node_exec" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">was_during_node_exec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.was_during_node_exec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.was_during_node_exec" title="Link to this definition"></a></dt>
 <dd><p>Checks if given time float is within any executed node’s exec
 timeframe.
 :param time_float: float of time
@@ -726,37 +819,37 @@ timeframe.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.set_node_enter_time">
-<span class="sig-name descname"><span class="pre">set_node_enter_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.set_node_enter_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.set_node_enter_time" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_node_enter_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.set_node_enter_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.set_node_enter_time" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.set_node_exit_time">
-<span class="sig-name descname"><span class="pre">set_node_exit_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.set_node_exit_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.set_node_exit_time" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_node_exit_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.set_node_exit_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.set_node_exit_time" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.get_node_run_time">
-<span class="sig-name descname"><span class="pre">get_node_run_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-</span> <span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.get_node_run_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.get_node_run_time" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_node_run_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.get_node_run_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.get_node_run_time" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.lookup">
-<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.lookup" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">lookup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.lookup" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.add_node">
-<span class="sig-name descname"><span class="pre">add_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.add_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.add_node" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">add_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.add_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.add_node" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.save" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.save" title="Link to this definition"></a></dt>
 <dd><p>Save this layer, optionally to new, given filepath.</p>
 <p>Saved to another folder, relative references are written so they
 still find the same files from there. See rebased_references.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filepath</strong> (<em>str</em><em>, </em><em>optional</em>) – file path to save to, defaults to None</p></li>
 <li><p><strong>as_copy</strong> (<em>bool</em>) – write a copy and leave this layer as it is, where it
@@ -768,32 +861,32 @@ is, rather than moving it to the new file</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.get_save_data">
-<span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.get_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.get_save_data" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.get_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.get_save_data" title="Link to this definition"></a></dt>
 <dd><p>Returns save data for this layer.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.CacheLayer.load_from_layer_data">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.load_from_layer_data" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_from_layer_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer_data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#CacheLayer.load_from_layer_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.CacheLayer.load_from_layer_data" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_active_layers">
-<span class="sig-name descname"><span class="pre">get_active_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_active_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_active_layers" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_active_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_active_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_active_layers" title="Link to this definition"></a></dt>
 <dd><p>Given a list of layers, return those that should contribute to comp.</p>
 <p>If there are soloed layers, only the soloed layers that are not muted
 will be returned. If there are not soloed layers, only the non-muted
 layers will be returned.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>layers</strong> (<em>list</em>) – list of layers to filter</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>list of layers that should contribute to a comp.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
 </dd>
 </dl>
@@ -801,16 +894,16 @@ layers will be returned.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_soloed_layers">
-<span class="sig-name descname"><span class="pre">get_soloed_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_soloed_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_soloed_layers" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_soloed_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_soloed_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_soloed_layers" title="Link to this definition"></a></dt>
 <dd><p>Given a list of layers, return only those that are soloed</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>layers</strong> (<em>list</em>) – list of layers to filter</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>list of layers that are soloed.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
 </dd>
 </dl>
@@ -818,16 +911,16 @@ layers will be returned.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_muted_layers">
-<span class="sig-name descname"><span class="pre">get_muted_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_muted_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_muted_layers" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_muted_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_muted_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_muted_layers" title="Link to this definition"></a></dt>
 <dd><p>Given a list of layers, return only those that are muted</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>layers</strong> (<em>list</em>) – list of layers to filter</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>list of layers that are muted.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
 </dd>
 </dl>
@@ -835,21 +928,21 @@ layers will be returned.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_node_local_attr_names">
-<span class="sig-name descname"><span class="pre">get_node_local_attr_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_node_local_attr_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_node_local_attr_names" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_node_local_attr_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_node_local_attr_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_node_local_attr_names" title="Link to this definition"></a></dt>
 <dd><p>Get all attribute names that are local to the given node path within
 the given layers.</p>
 <p>NOTE that layers are filtered to active layers.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>node_path</strong> (<em>str</em>) – node path to find local attributes of</p></li>
 <li><p><strong>layers</strong> (<em>list</em>) – list of layers to look for attributes of given node within</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>list of local attributes found in given layers</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
 </dd>
 </dl>
@@ -857,27 +950,27 @@ the given layers.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_comped_layer_overs">
-<span class="sig-name descname"><span class="pre">get_comped_layer_overs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">over_dict_attr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_comped_layer_overs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_comped_layer_overs" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_comped_layer_overs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">over_dict_attr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_comped_layer_overs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_comped_layer_overs" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.get_root_parent">
-<span class="sig-name descname"><span class="pre">get_root_parent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_root_parent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_root_parent" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_root_parent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#get_root_parent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.get_root_parent" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.order_nodes_dict">
-<span class="sig-name descname"><span class="pre">order_nodes_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#order_nodes_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.order_nodes_dict" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">order_nodes_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#order_nodes_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.order_nodes_dict" title="Link to this definition"></a></dt>
 <dd><p>Given a dictionary mapping node paths to node data, return an ordered
 dict where the keys are sorted.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>node_dict</strong> (<em>dict</em>) – dictionary mapping node paths to node data</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>ordered dctionary with keys sosrted</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>OrderedDict</p>
 </dd>
 </dl>
@@ -885,7 +978,7 @@ dict where the keys are sorted.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nxt.nxt_layer.RankedList">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RankedList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList" title="Permalink to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RankedList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>List that answers “where is this item” and “put this item at index i”
 in log time rather than by scanning.</p>
@@ -898,29 +991,29 @@ equality, but the items are (trace, node) pairs holding distinct node
 classes, so no two of them ever compare equal.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.RankedList.index">
-<span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.index" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.index" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.RankedList.remove">
-<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.remove" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.remove" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.RankedList.insert">
-<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.insert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.insert" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.insert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.insert" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="nxt.nxt_layer.RankedList.to_list">
-<span class="sig-name descname"><span class="pre">to_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.to_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.to_list" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">to_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#RankedList.to_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.RankedList.to_list" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_layer.sort_multidimensional_list">
-<span class="sig-name descname"><span class="pre">sort_multidimensional_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_by_idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#sort_multidimensional_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.sort_multidimensional_list" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">sort_multidimensional_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multi_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_by_idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_layer.html#sort_multidimensional_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_layer.sort_multidimensional_list" title="Link to this definition"></a></dt>
 <dd><p>Takes a multi-dimensional list and sorts it by the length of a sub-list
 item. The item who’s length we sort by is
 determined by the idx parameter.
@@ -941,17 +1034,20 @@ sort_multidimensional_list(
 <div><p>[[1,2,3], [‘a’]],
 [[4,5,6], [‘a’, ‘b’]]</p>
 </div></blockquote>
+<section id="id3">
+<h2>]<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>multi_list</strong> – multi-dimensional list</p></li>
-<li><p><strong>sort_by_idx</strong> – Index of sub list item to sort by</p></li>
-</ul>
+<dt class="field-odd">param multi_list<span class="colon">:</span></dt>
+<dd class="field-odd"><p>multi-dimensional list</p>
 </dd>
-<dt class="field-even">Returns</dt>
-<dd class="field-even"><p>list</p>
+<dt class="field-even">param sort_by_idx<span class="colon">:</span></dt>
+<dd class="field-even"><p>Index of sub list item to sort by</p>
+</dd>
+<dt class="field-odd">return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
 </dd>
 </dl>
+</section>
 </dd></dl>
 
 </section>

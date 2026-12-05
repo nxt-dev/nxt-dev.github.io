@@ -1,0 +1,671 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_stage module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_tokens module" href="nxt.test.test_tokens.html" />
+    <link rel="prev" title="nxt.test.test_spec_graphs module" href="nxt.test.test_spec_graphs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_stage module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_stage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_stage">
+<span id="nxt-test-test-stage-module"></span><h1>nxt.test.test_stage module<a class="headerlink" href="#module-nxt.test.test_stage" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageGeneral">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageGeneral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageGeneral"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageGeneral" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageGeneral.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageGeneral.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageGeneral.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageGeneral.test_load_data_against_save_data">
+<span class="sig-name descname"><span class="pre">test_load_data_against_save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageGeneral.test_load_data_against_save_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageGeneral.test_load_data_against_save_data" title="Link to this definition"></a></dt>
+<dd><p>Orders predefined save data and tests against save data generated
+by the stage.
+:return: None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageGeneral.test_lookup">
+<span class="sig-name descname"><span class="pre">test_lookup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageGeneral.test_lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageGeneral.test_lookup" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageGeneral.test_runtime_lookup">
+<span class="sig-name descname"><span class="pre">test_runtime_lookup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageGeneral.test_runtime_lookup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageGeneral.test_runtime_lookup" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageParentPaths">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageParentPaths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageParentPaths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageParentPaths" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageParentPaths.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageParentPaths.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageParentPaths.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageParentPaths.test_internal_attr_inherit">
+<span class="sig-name descname"><span class="pre">test_internal_attr_inherit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageParentPaths.test_internal_attr_inherit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageParentPaths.test_internal_attr_inherit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageParentPaths.test_inherit_attrs">
+<span class="sig-name descname"><span class="pre">test_inherit_attrs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageParentPaths.test_inherit_attrs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageParentPaths.test_inherit_attrs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageParentPaths.test_parent_function">
+<span class="sig-name descname"><span class="pre">test_parent_function</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageParentPaths.test_parent_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageParentPaths.test_parent_function" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageInstance1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_editor_time1">
+<span class="sig-name descname"><span class="pre">test_editor_time1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_editor_time1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_editor_time1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_editor_time2">
+<span class="sig-name descname"><span class="pre">test_editor_time2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_editor_time2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_editor_time2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_runtime_setup1">
+<span class="sig-name descname"><span class="pre">test_runtime_setup1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_runtime_setup1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_runtime_setup1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_runtime_setup2">
+<span class="sig-name descname"><span class="pre">test_runtime_setup2</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_runtime_setup2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_runtime_setup2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_name_edege_case1">
+<span class="sig-name descname"><span class="pre">test_name_edege_case1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_name_edege_case1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_name_edege_case1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_ns_depth_case1">
+<span class="sig-name descname"><span class="pre">test_ns_depth_case1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_ns_depth_case1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_ns_depth_case1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_instance_child_attr_overload">
+<span class="sig-name descname"><span class="pre">test_instance_child_attr_overload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_instance_child_attr_overload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_instance_child_attr_overload" title="Link to this definition"></a></dt>
+<dd><p>Test that an instance source child can overload its parent attr
+value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_instance_parent_attr_overload">
+<span class="sig-name descname"><span class="pre">test_instance_parent_attr_overload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_instance_parent_attr_overload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_instance_parent_attr_overload" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance1.test_instance_mid_to_top">
+<span class="sig-name descname"><span class="pre">test_instance_mid_to_top</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance1.test_instance_mid_to_top"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance1.test_instance_mid_to_top" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageInstance2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2.setUp">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2.test_editor_time1">
+<span class="sig-name descname"><span class="pre">test_editor_time1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2.test_editor_time1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2.test_editor_time1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2.test_runtime_time1">
+<span class="sig-name descname"><span class="pre">test_runtime_time1</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2.test_runtime_time1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2.test_runtime_time1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2.test_editor_add_node_hierarchy">
+<span class="sig-name descname"><span class="pre">test_editor_add_node_hierarchy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2.test_editor_add_node_hierarchy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2.test_editor_add_node_hierarchy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance2.test_localizing_proxy_child">
+<span class="sig-name descname"><span class="pre">test_localizing_proxy_child</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance2.test_localizing_proxy_child"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance2.test_localizing_proxy_child" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageInstance3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_localized_by_code">
+<span class="sig-name descname"><span class="pre">test_localized_by_code</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_localized_by_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_localized_by_code" title="Link to this definition"></a></dt>
+<dd><p>Tests the when a node is localized by setting its code the comp
+node is properly updated.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_deep_localized_node">
+<span class="sig-name descname"><span class="pre">test_deep_localized_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_deep_localized_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_deep_localized_node" title="Link to this definition"></a></dt>
+<dd><p>Tests that if a node, deep in a hierarchy, is localized and then
+instanced, does not result in the instances getting mangled into
+implied nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_incidental_node_creation">
+<span class="sig-name descname"><span class="pre">test_incidental_node_creation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_incidental_node_creation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_incidental_node_creation" title="Link to this definition"></a></dt>
+<dd><p>Test creating a node via adding an attr on a layer lower than
+the one who calls for the instance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_name_clash">
+<span class="sig-name descname"><span class="pre">test_name_clash</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_name_clash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_name_clash" title="Link to this definition"></a></dt>
+<dd><p>Test that child nodes with the same name as their parent ”
+“instance correctly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_2_deep_instances">
+<span class="sig-name descname"><span class="pre">test_2_deep_instances</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_2_deep_instances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_2_deep_instances" title="Link to this definition"></a></dt>
+<dd><p>Test that instances of instances have the expected children.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_3_deep_instances">
+<span class="sig-name descname"><span class="pre">test_3_deep_instances</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_3_deep_instances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_3_deep_instances" title="Link to this definition"></a></dt>
+<dd><p>Test instances of instances as well as twin instancing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_4_deep_instances">
+<span class="sig-name descname"><span class="pre">test_4_deep_instances</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_4_deep_instances"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_4_deep_instances" title="Link to this definition"></a></dt>
+<dd><p>Test instancing an entire hierarchy that contains 3 level deep
+instances as well as twins.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_instance_node_on_layer_above">
+<span class="sig-name descname"><span class="pre">test_instance_node_on_layer_above</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_instance_node_on_layer_above"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_instance_node_on_layer_above" title="Link to this definition"></a></dt>
+<dd><p>Test that the proper instance nodes are created for a node who’s
+instance path can not be resolved on its or any layer below itself.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance3.test_instance_attr_names">
+<span class="sig-name descname"><span class="pre">test_instance_attr_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance3.test_instance_attr_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance3.test_instance_attr_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance4">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageInstance4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance4"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance4" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance4.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance4.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance4.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance4.test_child_orders">
+<span class="sig-name descname"><span class="pre">test_child_orders</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance4.test_child_orders"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance4.test_child_orders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageInstance4.test_child_order_propagation">
+<span class="sig-name descname"><span class="pre">test_child_order_propagation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageInstance4.test_child_order_propagation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageInstance4.test_child_order_propagation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageRuntimeResolveScenarios</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_run_with_no_change">
+<span class="sig-name descname"><span class="pre">test_run_with_no_change</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_run_with_no_change"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_run_with_no_change" title="Link to this definition"></a></dt>
+<dd><p>Test Stage Runtime Resolve Scenario1</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_run_with_change_in_code_a">
+<span class="sig-name descname"><span class="pre">test_run_with_change_in_code_a</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_run_with_change_in_code_a"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_run_with_change_in_code_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_runtime_prop">
+<span class="sig-name descname"><span class="pre">test_runtime_prop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_runtime_prop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_runtime_prop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_future_tokens">
+<span class="sig-name descname"><span class="pre">test_future_tokens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_future_tokens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_future_tokens" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_exit_exceptions">
+<span class="sig-name descname"><span class="pre">test_exit_exceptions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_exit_exceptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_exit_exceptions" title="Link to this definition"></a></dt>
+<dd><p>Test the various gracefully exit exceptions</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_sub_graph_exit">
+<span class="sig-name descname"><span class="pre">test_sub_graph_exit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_sub_graph_exit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_sub_graph_exit" title="Link to this definition"></a></dt>
+<dd><p>Test the various gracefully exit exceptions work in sub-graphs</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeResolveScenarios.test_python_sets">
+<span class="sig-name descname"><span class="pre">test_python_sets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeResolveScenarios.test_python_sets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeResolveScenarios.test_python_sets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageChildOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<p>Unit test relies on the following save files:
+./StageChildOrderTest_TopLayer.nxt
+./StageChildOrderTest.nxt</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.setUp" title="Link to this definition"></a></dt>
+<dd><p>Opens ./StageChildOrderTest_TopLayer.nxt which has the sub-layer
+./StageChildOrderTest.nxt</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.test_get_child_order">
+<span class="sig-name descname"><span class="pre">test_get_child_order</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.test_get_child_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.test_get_child_order" title="Link to this definition"></a></dt>
+<dd><p>Test getting a node’s child order via a get attr and the stages
+method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.test_set_child_order_basic">
+<span class="sig-name descname"><span class="pre">test_set_child_order_basic</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.test_set_child_order_basic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.test_set_child_order_basic" title="Link to this definition"></a></dt>
+<dd><p>Test setting a node’s child order via stage’s method. Validated
+via a getattr and the stage’s method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.test_set_child_order_with_propagate">
+<span class="sig-name descname"><span class="pre">test_set_child_order_with_propagate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.test_set_child_order_with_propagate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.test_set_child_order_with_propagate" title="Link to this definition"></a></dt>
+<dd><p>Tests that child order is properly propagated through instances.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.test_child_order_with_add_node">
+<span class="sig-name descname"><span class="pre">test_child_order_with_add_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.test_child_order_with_add_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.test_child_order_with_add_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildOrder.test_child_order_merger">
+<span class="sig-name descname"><span class="pre">test_child_order_merger</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildOrder.test_child_order_merger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildOrder.test_child_order_merger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildProxyOrder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageChildProxyOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildProxyOrder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildProxyOrder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<p>Unit test relies on the following save files:
+./test_proxy_stack.nxt</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildProxyOrder.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildProxyOrder.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildProxyOrder.setUp" title="Link to this definition"></a></dt>
+<dd><p>Opens ./StageChildOrderTest_TopLayer.nxt which has the sub-layer
+./StageChildOrderTest.nxt</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageChildProxyOrder.test_get_child_order">
+<span class="sig-name descname"><span class="pre">test_get_child_order</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageChildProxyOrder.test_get_child_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageChildProxyOrder.test_get_child_order" title="Link to this definition"></a></dt>
+<dd><p>Test getting a node’s child order via a get attr and the stages
+method</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageAddNode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageAddNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageAddNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageAddNode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageAddNode.test_basic_name_collision">
+<span class="sig-name descname"><span class="pre">test_basic_name_collision</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageAddNode.test_basic_name_collision"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageAddNode.test_basic_name_collision" title="Link to this definition"></a></dt>
+<dd><p>Verify when adding nodes without specific names to a layer they
+will not collide.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageAddNode.test_upper_respects_lower">
+<span class="sig-name descname"><span class="pre">test_upper_respects_lower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageAddNode.test_upper_respects_lower"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageAddNode.test_upper_respects_lower" title="Link to this definition"></a></dt>
+<dd><p>Verify that when an add node command is given targeting an upper layer,
+an override of a lower layer will not be created.
+NOTE: this test depends on the test graphs <cite>UpperLowerRespect.nxt</cite> and
+<cite>LowerRespect.nxt</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeScope">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageRuntimeScope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeScope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeScope" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeScope.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeScope.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeScope.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeScope.test_global_scope">
+<span class="sig-name descname"><span class="pre">test_global_scope</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeScope.test_global_scope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeScope.test_global_scope" title="Link to this definition"></a></dt>
+<dd><p>Test executes a node that sets “math” as a global and imports math.
+Next another node tries to access the global “math” by running
+math.floor(1.5)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageRuntimeScope.test_lambda_scope">
+<span class="sig-name descname"><span class="pre">test_lambda_scope</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageRuntimeScope.test_lambda_scope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageRuntimeScope.test_lambda_scope" title="Link to this definition"></a></dt>
+<dd><p>Executes a node that tests a lambda that used to fail for Zach.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StageNamespaceMerger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<p>Based on real world test cases we test the the namespace merger does
+what is expected.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case01">
+<span class="sig-name descname"><span class="pre">test_namespace_case01</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case01"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case01" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case02">
+<span class="sig-name descname"><span class="pre">test_namespace_case02</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case02"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case02" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case03">
+<span class="sig-name descname"><span class="pre">test_namespace_case03</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case03"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case03" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case04">
+<span class="sig-name descname"><span class="pre">test_namespace_case04</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case04"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case04" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case05">
+<span class="sig-name descname"><span class="pre">test_namespace_case05</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case05"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case05" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case06">
+<span class="sig-name descname"><span class="pre">test_namespace_case06</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case06"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case06" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case07">
+<span class="sig-name descname"><span class="pre">test_namespace_case07</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case07"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case07" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case08">
+<span class="sig-name descname"><span class="pre">test_namespace_case08</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case08"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case08" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case09">
+<span class="sig-name descname"><span class="pre">test_namespace_case09</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case09"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case09" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case10">
+<span class="sig-name descname"><span class="pre">test_namespace_case10</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case10"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case11">
+<span class="sig-name descname"><span class="pre">test_namespace_case11</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case11"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case12">
+<span class="sig-name descname"><span class="pre">test_namespace_case12</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case12"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case13">
+<span class="sig-name descname"><span class="pre">test_namespace_case13</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case13"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.StageNamespaceMerger.test_namespace_case14">
+<span class="sig-name descname"><span class="pre">test_namespace_case14</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#StageNamespaceMerger.test_namespace_case14"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.StageNamespaceMerger.test_namespace_case14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TestExecOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder.test_roots_order">
+<span class="sig-name descname"><span class="pre">test_roots_order</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder.test_roots_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder.test_roots_order" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder.test_full_order">
+<span class="sig-name descname"><span class="pre">test_full_order</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder.test_full_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder.test_full_order" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder.test_with_disabled">
+<span class="sig-name descname"><span class="pre">test_with_disabled</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder.test_with_disabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder.test_with_disabled" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder.test_under_disabled_parent">
+<span class="sig-name descname"><span class="pre">test_under_disabled_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder.test_under_disabled_parent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder.test_under_disabled_parent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder2">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TestExecOrder2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder2" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder2.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder2.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder2.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestExecOrder2.test_child_cache">
+<span class="sig-name descname"><span class="pre">test_child_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestExecOrder2.test_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestExecOrder2.test_child_cache" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestFutureImport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TestFutureImport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestFutureImport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestFutureImport" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestFutureImport.setUpClass">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setUpClass</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestFutureImport.setUpClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestFutureImport.setUpClass" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up class fixture before running tests in the class.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_stage.TestFutureImport.test_child_cache">
+<span class="sig-name descname"><span class="pre">test_child_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_stage.html#TestFutureImport.test_child_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_stage.TestFutureImport.test_child_cache" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_spec_graphs.html" class="btn btn-neutral float-left" title="nxt.test.test_spec_graphs module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_tokens.html" class="btn btn-neutral float-right" title="nxt.test.test_tokens module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

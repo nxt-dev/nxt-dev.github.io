@@ -1,20 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.nxt_path module &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-        <script src="_static/jquery.js"></script>
-        <script src="_static/underscore.js"></script>
-        <script src="_static/doctools.js"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -42,30 +43,54 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.nxt_path module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
-<li class="toctree-l4"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">nxt.nxt_path module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.file_expand_generation"><code class="docutils literal notranslate"><span class="pre">file_expand_generation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.clear_file_expand_cache"><code class="docutils literal notranslate"><span class="pre">clear_file_expand_cache()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.full_file_expand"><code class="docutils literal notranslate"><span class="pre">full_file_expand()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.unify_env_vars"><code class="docutils literal notranslate"><span class="pre">unify_env_vars()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.expand_relative_node_path"><code class="docutils literal notranslate"><span class="pre">expand_relative_node_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.relative_node_path"><code class="docutils literal notranslate"><span class="pre">relative_node_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.path_attr_partition"><code class="docutils literal notranslate"><span class="pre">path_attr_partition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.str_path_to_node_namespace"><code class="docutils literal notranslate"><span class="pre">str_path_to_node_namespace()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.node_namespace_to_str_path"><code class="docutils literal notranslate"><span class="pre">node_namespace_to_str_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.node_path_from_attr_path"><code class="docutils literal notranslate"><span class="pre">node_path_from_attr_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.attr_name_from_attr_path"><code class="docutils literal notranslate"><span class="pre">attr_name_from_attr_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.node_name_from_node_path"><code class="docutils literal notranslate"><span class="pre">node_name_from_node_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.get_parent_path"><code class="docutils literal notranslate"><span class="pre">get_parent_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.get_root_path"><code class="docutils literal notranslate"><span class="pre">get_root_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.is_attr_path"><code class="docutils literal notranslate"><span class="pre">is_attr_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.make_attr_path"><code class="docutils literal notranslate"><span class="pre">make_attr_path()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.join_node_paths"><code class="docutils literal notranslate"><span class="pre">join_node_paths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.replace_ancestor"><code class="docutils literal notranslate"><span class="pre">replace_ancestor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.is_ancestor"><code class="docutils literal notranslate"><span class="pre">is_ancestor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.all_ancestor_paths"><code class="docutils literal notranslate"><span class="pre">all_ancestor_paths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.get_path_depth"><code class="docutils literal notranslate"><span class="pre">get_path_depth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nxt.nxt_path.trim_to_depth"><code class="docutils literal notranslate"><span class="pre">trim_to_depth()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
 </ul>
 </li>
 </ul>
@@ -84,7 +109,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
           <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
       <li class="breadcrumb-item active">nxt.nxt_path module</li>
       <li class="wy-breadcrumbs-aside">
@@ -97,17 +121,17 @@
            <div itemprop="articleBody">
              
   <section id="module-nxt.nxt_path">
-<span id="nxt-nxt-path-module"></span><h1>nxt.nxt_path module<a class="headerlink" href="#module-nxt.nxt_path" title="Permalink to this headline"></a></h1>
+<span id="nxt-nxt-path-module"></span><h1>nxt.nxt_path module<a class="headerlink" href="#module-nxt.nxt_path" title="Link to this heading"></a></h1>
 <p>Common nxt pathing operations. Both for file and node paths.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.file_expand_generation">
-<span class="sig-name descname"><span class="pre">file_expand_generation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#file_expand_generation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.file_expand_generation" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">file_expand_generation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#file_expand_generation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.file_expand_generation" title="Link to this definition"></a></dt>
 <dd><p>Counter that changes whenever cached path expansions are dropped.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.clear_file_expand_cache">
-<span class="sig-name descname"><span class="pre">clear_file_expand_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#clear_file_expand_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.clear_file_expand_cache" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">clear_file_expand_cache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#clear_file_expand_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.clear_file_expand_cache" title="Link to this definition"></a></dt>
 <dd><p>Forget cached path expansions.</p>
 <p>Called when a graph starts executing, so each run resolves against the
 filesystem as it is at that moment.</p>
@@ -115,22 +139,22 @@ filesystem as it is at that moment.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.full_file_expand">
-<span class="sig-name descname"><span class="pre">full_file_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#full_file_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.full_file_expand" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">full_file_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#full_file_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.full_file_expand" title="Link to this definition"></a></dt>
 <dd><p>A combination of commonly used os.path functions called to completely
 expand given <cite>path</cite>. If <cite>start</cite> is given, os.cwd is temporarily changed
 in order to influence the start of relative path expansion.
 Return value will always use forward slashes as seperator.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>) – path to expand</p></li>
 <li><p><strong>start</strong> (<em>str</em><em>, </em><em>optional</em>) – base directory to expand from, defaults to os cwd</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>given path expanded. Relative paths, environment     variables, and user character “~” are expanded.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>[type]</p>
 </dd>
 </dl>
@@ -138,7 +162,7 @@ Return value will always use forward slashes as seperator.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.unify_env_vars">
-<span class="sig-name descname"><span class="pre">unify_env_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_platform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'win32'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#unify_env_vars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.unify_env_vars" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">unify_env_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_platform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'win32'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#unify_env_vars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.unify_env_vars" title="Link to this definition"></a></dt>
 <dd><p>Replace foreign platform environment variables with platform native ones
 Environment variable patterns must be defined in PLATFORM_VAR_PATTERN_MAP
 and PLATFORM_VAR_PATTERN_MAP to be able to find and replace.</p>
@@ -146,16 +170,16 @@ and PLATFORM_VAR_PATTERN_MAP to be able to find and replace.</p>
 windows style. If you’re on linux, the reverse.</p>
 <p>Supports mixed type environment variables.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> – string to replace variables in</p></li>
 <li><p><strong>target_platform</strong> (<em>str</em><em>, </em><em>optional</em>) – platform to unify as, defaults to sys.platform</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>given path as unified as possible</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -163,21 +187,46 @@ windows style. If you’re on linux, the reverse.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.expand_relative_node_path">
-<span class="sig-name descname"><span class="pre">expand_relative_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rel_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#expand_relative_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.expand_relative_node_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">expand_relative_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rel_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#expand_relative_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.expand_relative_node_path" title="Link to this definition"></a></dt>
 <dd><p>Expands given node <cite>rel_path</cite> using <cite>start_node_path</cite> as root of
 relative path. This function does not validate the path, it is only a
 string machine.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>rel_path</strong> (<em>str</em>) – relative path to expand.</p></li>
 <li><p><strong>start_node_path</strong> (<em>str</em>) – node to treat as root of relative path.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>expanded node path</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.nxt_path.relative_node_path">
+<span class="sig-name descname"><span class="pre">relative_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#relative_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.relative_node_path" title="Link to this definition"></a></dt>
+<dd><p>The opposite of <cite>expand_relative_node_path</cite>, gives the path that
+expands to <cite>node_path</cite> from <cite>start_node_path</cite>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxt_path</span><span class="o">.</span><span class="n">relative_node_path</span><span class="p">(</span><span class="s1">'/base/src'</span><span class="p">,</span> <span class="s1">'/base/tgt'</span><span class="p">)</span>
+<span class="go">'../src'</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node_path</strong> (<em>str</em>) – node path to point at</p></li>
+<li><p><strong>start_node_path</strong> (<em>str</em>) – node the relative path starts from</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>relative node path</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -185,7 +234,7 @@ string machine.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.path_attr_partition">
-<span class="sig-name descname"><span class="pre">path_attr_partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">str_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#path_attr_partition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.path_attr_partition" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">path_attr_partition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">str_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#path_attr_partition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.path_attr_partition" title="Link to this definition"></a></dt>
 <dd><p>Returns a tuple of the node path and attribute name from the given path.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxt_path</span><span class="o">.</span><span class="n">node_path_partition</span><span class="p">(</span><span class="s1">'somewhere/else.attr'</span><span class="p">)</span>
 <span class="go">('somewhere/else', 'attr')</span>
@@ -196,13 +245,13 @@ string machine.</p>
 </pre></div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>str_path</strong> (<em>str</em>) – node or attribute path</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>tuple of node path and attr name (‘node/path’, ‘attr_name’)</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>tuple</p>
 </dd>
 </dl>
@@ -210,7 +259,7 @@ string machine.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.str_path_to_node_namespace">
-<span class="sig-name descname"><span class="pre">str_path_to_node_namespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">str_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#str_path_to_node_namespace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.str_path_to_node_namespace" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">str_path_to_node_namespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">str_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#str_path_to_node_namespace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.str_path_to_node_namespace" title="Link to this definition"></a></dt>
 <dd><p>Given an absolute node or attr <cite>str_path</cite>, split it into the
 list-“namespace” format used by stage.
 NOTE that if given an attribute path, that attribute name will not be
@@ -219,22 +268,22 @@ present in the returned path.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.node_namespace_to_str_path">
-<span class="sig-name descname"><span class="pre">node_namespace_to_str_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_namespace_to_str_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_namespace_to_str_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">node_namespace_to_str_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_namespace_to_str_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_namespace_to_str_path" title="Link to this definition"></a></dt>
 <dd><p>Given a node namespace, return it rejoined into a full string path.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.node_path_from_attr_path">
-<span class="sig-name descname"><span class="pre">node_path_from_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attr_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_path_from_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_path_from_attr_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">node_path_from_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attr_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_path_from_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_path_from_attr_path" title="Link to this definition"></a></dt>
 <dd><p>Given an attribute path, return the node path contained within.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>attr_path</strong> (<em>str</em>) – path to attribute</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>node path</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -242,16 +291,16 @@ present in the returned path.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.attr_name_from_attr_path">
-<span class="sig-name descname"><span class="pre">attr_name_from_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attr_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#attr_name_from_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.attr_name_from_attr_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">attr_name_from_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attr_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#attr_name_from_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.attr_name_from_attr_path" title="Link to this definition"></a></dt>
 <dd><p>Given an attribute path, return the attribute name.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>attr_path</strong> (<em>str</em>) – path to attribute</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>attr name contained within input</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -259,16 +308,16 @@ present in the returned path.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.node_name_from_node_path">
-<span class="sig-name descname"><span class="pre">node_name_from_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_name_from_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_name_from_node_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">node_name_from_node_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#node_name_from_node_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.node_name_from_node_path" title="Link to this definition"></a></dt>
 <dd><p>Given a node path, return the node name of specified node.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>node_path</strong> (<em>node path to get node name from</em>) – str</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>node name</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -276,16 +325,16 @@ present in the returned path.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.get_parent_path">
-<span class="sig-name descname"><span class="pre">get_parent_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_parent_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_parent_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_parent_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_parent_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_parent_path" title="Link to this definition"></a></dt>
 <dd><p>Returns the parent path implied by given <cite>node_path</cite></p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>node_path</strong> (<em>node path to get parent path from</em>) – str</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>parent path</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -293,17 +342,17 @@ present in the returned path.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.get_root_path">
-<span class="sig-name descname"><span class="pre">get_root_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_root_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_root_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_root_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_root_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_root_path" title="Link to this definition"></a></dt>
 <dd><p>Returns the implied “root” node of the given path.
 A root is a node with no parent.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>node_path</strong> (<em>node path to get root path from</em>) – str</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>root path</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -311,16 +360,16 @@ A root is a node with no parent.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.is_attr_path">
-<span class="sig-name descname"><span class="pre">is_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#is_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.is_attr_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">is_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#is_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.is_attr_path" title="Link to this definition"></a></dt>
 <dd><p>Whether the given <cite>path</cite> appears to be a path to an attribute.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>node_path</strong> (<em>path to check</em>) – str</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True/False whether path appears to be an attribute path.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
@@ -328,19 +377,19 @@ A root is a node with no parent.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.make_attr_path">
-<span class="sig-name descname"><span class="pre">make_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#make_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.make_attr_path" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">make_attr_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#make_attr_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.make_attr_path" title="Link to this definition"></a></dt>
 <dd><p>Given a node path and attr name, join them into an attribute path.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>node_path</strong> (<em>str</em>) – node path to join</p></li>
 <li><p><strong>attr_name</strong> (<em>str</em>) – attr name to join</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>constructed attribute path</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -348,20 +397,20 @@ A root is a node with no parent.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.join_node_paths">
-<span class="sig-name descname"><span class="pre">join_node_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_path2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#join_node_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.join_node_paths" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">join_node_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_path2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#join_node_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.join_node_paths" title="Link to this definition"></a></dt>
 <dd><p>Given 2 node paths, treat node_path1 as ancestor, and combine their
 paths together</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>node_path1</strong> (<em>str</em>) – intended ancestor of given paths</p></li>
 <li><p><strong>node_path2</strong> (<em>str</em>) – intended descendant of given paths</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>path to descendant of node_path1</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -369,20 +418,20 @@ paths together</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.replace_ancestor">
-<span class="sig-name descname"><span class="pre">replace_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old_ancestor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_ancestor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#replace_ancestor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.replace_ancestor" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">replace_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old_ancestor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_ancestor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#replace_ancestor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.replace_ancestor" title="Link to this definition"></a></dt>
 <dd><p>Given a node path, replace given old ancestor path with new ancestor         path.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>) – Original path which will have its ancestor replaced</p></li>
 <li><p><strong>old_ancestor</strong> (<em>str</em>) – Path to ancestor of <cite>path</cite> that will be replaced</p></li>
 <li><p><strong>new_ancestor</strong> (<em>str</em>) – New ancestor to replace <cite>old_ancestor</cite></p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>New path with <cite>old_ancestor</cite> replaced with <cite>new_ancestor</cite></p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>
@@ -390,19 +439,19 @@ paths together</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.is_ancestor">
-<span class="sig-name descname"><span class="pre">is_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_to_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ancestor_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#is_ancestor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.is_ancestor" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">is_ancestor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_to_check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ancestor_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#is_ancestor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.is_ancestor" title="Link to this definition"></a></dt>
 <dd><p>Returns if given ancestor_path is an ancestor path to path_to_check</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path_to_check</strong> (<em>str</em>) – potential descendant path</p></li>
 <li><p><strong>ancestor_path</strong> (<em>str</em>) – potential ancestor path</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Whether ancestor_path is ancestor of path_to_check</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
@@ -410,16 +459,16 @@ paths together</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.all_ancestor_paths">
-<span class="sig-name descname"><span class="pre">all_ancestor_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#all_ancestor_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.all_ancestor_paths" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">all_ancestor_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#all_ancestor_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.all_ancestor_paths" title="Link to this definition"></a></dt>
 <dd><p>Returns the ancestor paths implied by given path</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – node path</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>list of implied ancestor paths</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
 </dd>
 </dl>
@@ -427,17 +476,17 @@ paths together</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.get_path_depth">
-<span class="sig-name descname"><span class="pre">get_path_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_path_depth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_path_depth" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">get_path_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#get_path_depth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.get_path_depth" title="Link to this definition"></a></dt>
 <dd><p>Get depth of given path. Depth is number of nodes deep from world.
 World is depth 0.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – path to check depth of.</p>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>depth of given path.</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
 </dd>
 </dl>
@@ -445,22 +494,22 @@ World is depth 0.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nxt.nxt_path.trim_to_depth">
-<span class="sig-name descname"><span class="pre">trim_to_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_depth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#trim_to_depth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.trim_to_depth" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">trim_to_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim_depth</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/nxt_path.html#trim_to_depth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.nxt_path.trim_to_depth" title="Link to this definition"></a></dt>
 <dd><p>Trim a path to given depth. Removes nodes from the end of the path to
 trim to an ancestor path of given path. If trim depth is 0, world path
 is returned. If trim depth is greater than or equal to the depth of given
 path, path is returned unchanged.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>) – path to trim</p></li>
 <li><p><strong>trim_depth</strong> (<em>int</em>) – depth to trim to</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns</dt>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>path, trimmed to trim depth if possible</p>
 </dd>
-<dt class="field-odd">Return type</dt>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
 </dd>
 </dl>

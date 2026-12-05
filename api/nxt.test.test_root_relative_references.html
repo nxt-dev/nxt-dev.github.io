@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_root_relative_references module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_runtime_copy module" href="nxt.test.test_runtime_copy.html" />
+    <link rel="prev" title="nxt.test.test_retarget_instances module" href="nxt.test.test_retarget_instances.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_root_relative_references module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_root_relative_references.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_root_relative_references">
+<span id="nxt-test-test-root-relative-references-module"></span><h1>nxt.test.test_root_relative_references module<a class="headerlink" href="#module-nxt.test.test_root_relative_references" title="Link to this heading"></a></h1>
+<p>A file picked from under a root is stored relative to that root.</p>
+<p>A reference typed as <cite>shared/rig.nxt</cite> is found through NXT_FILE_ROOTS on any
+machine. The same file picked in a file browser used to be stored as the
+whole path it was picked at, which only loads on that machine, so graphs
+built by picking and graphs built by typing behaved differently.</p>
+<p>The rule stays narrow. Beside the layer still wins. A root relative path
+is only stored when it resolves back to the very file that was picked, and
+never with <cite>..</cite> in it. Nothing is rewritten on save: this is only how a
+picked file is written down.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RootRelativeCase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase.tearDown">
+<span class="sig-name descname"><span class="pre">tearDown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase.tearDown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase.tearDown" title="Link to this definition"></a></dt>
+<dd><p>Hook method for deconstructing the test fixture after testing it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase.folder">
+<span class="sig-name descname"><span class="pre">folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">parts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase.folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase.folder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase.set_roots">
+<span class="sig-name descname"><span class="pre">set_roots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">roots</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase.set_roots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase.set_roots" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.RootRelativeCase.write">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'layer'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">references</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#RootRelativeCase.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.RootRelativeCase.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedFromUnderARoot">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PickedFromUnderARoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedFromUnderARoot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedFromUnderARoot" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="nxt.test.test_root_relative_references.RootRelativeCase"><code class="xref py py-class docutils literal notranslate"><span class="pre">RootRelativeCase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedFromUnderARoot.test_stored_relative_to_the_root">
+<span class="sig-name descname"><span class="pre">test_stored_relative_to_the_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedFromUnderARoot.test_stored_relative_to_the_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_stored_relative_to_the_root" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedFromUnderARoot.test_any_root_will_do">
+<span class="sig-name descname"><span class="pre">test_any_root_will_do</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedFromUnderARoot.test_any_root_will_do"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_any_root_will_do" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedFromUnderARoot.test_it_loads_from_where_it_was_picked">
+<span class="sig-name descname"><span class="pre">test_it_loads_from_where_it_was_picked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedFromUnderARoot.test_it_loads_from_where_it_was_picked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_it_loads_from_where_it_was_picked" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedFromUnderARoot.test_a_layer_that_was_never_saved">
+<span class="sig-name descname"><span class="pre">test_a_layer_that_was_never_saved</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedFromUnderARoot.test_a_layer_that_was_never_saved"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedFromUnderARoot.test_a_layer_that_was_never_saved" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WhatStaysAsItWas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="nxt.test.test_root_relative_references.RootRelativeCase"><code class="xref py py-class docutils literal notranslate"><span class="pre">RootRelativeCase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas.test_beside_the_layer_still_wins">
+<span class="sig-name descname"><span class="pre">test_beside_the_layer_still_wins</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas.test_beside_the_layer_still_wins"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_beside_the_layer_still_wins" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas.test_under_no_root_is_stored_whole">
+<span class="sig-name descname"><span class="pre">test_under_no_root_is_stored_whole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas.test_under_no_root_is_stored_whole"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_under_no_root_is_stored_whole" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas.test_no_roots_at_all">
+<span class="sig-name descname"><span class="pre">test_no_roots_at_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas.test_no_roots_at_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_no_roots_at_all" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas.test_never_up_and_out_of_a_root">
+<span class="sig-name descname"><span class="pre">test_never_up_and_out_of_a_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas.test_never_up_and_out_of_a_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_never_up_and_out_of_a_root" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.WhatStaysAsItWas.test_a_file_an_earlier_root_would_hide_is_stored_whole">
+<span class="sig-name descname"><span class="pre">test_a_file_an_earlier_root_would_hide_is_stored_whole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#WhatStaysAsItWas.test_a_file_an_earlier_root_would_hide_is_stored_whole"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.WhatStaysAsItWas.test_a_file_an_earlier_root_would_hide_is_stored_whole" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.link_folder">
+<span class="sig-name descname"><span class="pre">link_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#link_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.link_folder" title="Link to this definition"></a></dt>
+<dd><p>A symlink to a folder, or a junction where Windows will not let a
+symlink be made. Skips the test when neither can be.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedThroughALink">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PickedThroughALink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedThroughALink"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedThroughALink" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="nxt.test.test_root_relative_references.RootRelativeCase"><code class="xref py py-class docutils literal notranslate"><span class="pre">RootRelativeCase</span></code></a></p>
+<p>A path picked through a link keeps the link. <cite>current</cite> is the point
+of <cite>root/current/rig.nxt</cite>: it moves on to the next version.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedThroughALink.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedThroughALink.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedThroughALink.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedThroughALink.test_under_a_root">
+<span class="sig-name descname"><span class="pre">test_under_a_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedThroughALink.test_under_a_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedThroughALink.test_under_a_root" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedThroughALink.test_beside_the_layer">
+<span class="sig-name descname"><span class="pre">test_beside_the_layer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedThroughALink.test_beside_the_layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedThroughALink.test_beside_the_layer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.PickedThroughALink.test_a_root_reached_by_another_name">
+<span class="sig-name descname"><span class="pre">test_a_root_reached_by_another_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#PickedThroughALink.test_a_root_reached_by_another_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.PickedThroughALink.test_a_root_reached_by_another_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.OddNames">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OddNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#OddNames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.OddNames" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="nxt.test.test_root_relative_references.RootRelativeCase"><code class="xref py py-class docutils literal notranslate"><span class="pre">RootRelativeCase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.OddNames.test_a_name_that_starts_with_two_dots">
+<span class="sig-name descname"><span class="pre">test_a_name_that_starts_with_two_dots</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#OddNames.test_a_name_that_starts_with_two_dots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.OddNames.test_a_name_that_starts_with_two_dots" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.OddNames.test_beside_the_layer_too">
+<span class="sig-name descname"><span class="pre">test_beside_the_layer_too</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#OddNames.test_beside_the_layer_too"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.OddNames.test_beside_the_layer_too" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.Compactors">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Compactors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#Compactors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.Compactors" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#nxt.test.test_root_relative_references.RootRelativeCase" title="nxt.test.test_root_relative_references.RootRelativeCase"><code class="xref py py-class docutils literal notranslate"><span class="pre">RootRelativeCase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.Compactors.test_one_that_raises_is_passed_over">
+<span class="sig-name descname"><span class="pre">test_one_that_raises_is_passed_over</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#Compactors.test_one_that_raises_is_passed_over"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.Compactors.test_one_that_raises_is_passed_over" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_root_relative_references.Compactors.test_one_that_points_somewhere_else_is_not_believed">
+<span class="sig-name descname"><span class="pre">test_one_that_points_somewhere_else_is_not_believed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_root_relative_references.html#Compactors.test_one_that_points_somewhere_else_is_not_believed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_root_relative_references.Compactors.test_one_that_points_somewhere_else_is_not_believed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_retarget_instances.html" class="btn btn-neutral float-left" title="nxt.test.test_retarget_instances module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_runtime_copy.html" class="btn btn-neutral float-right" title="nxt.test.test_runtime_copy module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

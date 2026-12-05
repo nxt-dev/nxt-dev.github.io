@@ -1,0 +1,324 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_unicode &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_unicode</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_unicode</h1><div class="highlight"><pre>
+<span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Graphs can be written in any language.</span>
+
+<span class="sd">Node names, attribute names and values, comments and code can hold letters</span>
+<span class="sd">from any script, and so can the folders and files a graph lives in. Files</span>
+<span class="sd">are read and written as UTF-8 whatever the system's own encoding is, which</span>
+<span class="sd">on Windows is not UTF-8. A graph saved by another tool with the characters</span>
+<span class="sd">written out, rather than escaped the way nxt saves them, opens too, as do</span>
+<span class="sd">files with a byte order mark and older files in the system's encoding.</span>
+<span class="sd">"""</span>
+<span class="c1"># Builtin</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">locale</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nxt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_io</span><span class="p">,</span> <span class="n">nxt_log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+<span class="c1">#: A word in each of several scripts, and a name that python accepts for</span>
+<span class="c1">#: each, so they can be node and attribute names too.</span>
+<span class="n">WORDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'chinese'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'中文'</span><span class="p">,</span> <span class="s1">'japanese'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'日本語'</span><span class="p">,</span> <span class="s1">'korean'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'한국어'</span><span class="p">,</span>
+    <span class="s1">'russian'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'Русский'</span><span class="p">,</span> <span class="s1">'greek'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'Ελληνικά'</span><span class="p">,</span> <span class="s1">'arabic'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'عربي'</span><span class="p">,</span>
+    <span class="s1">'hindi'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'हिन्दी'</span><span class="p">,</span> <span class="s1">'accents'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'Ñandú_çà'</span><span class="p">,</span> <span class="s1">'emoji'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'smile😀'</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">NAMES</span> <span class="o">=</span> <span class="p">[</span><span class="sa">u</span><span class="s1">'节点'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'ノード'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'노드'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'узел'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'κόμβος'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'عقدة'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'Ñandú'</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="write_json">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.write_json">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">ascii_only</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write a graph the way another tool might: the characters as they are,</span>
+<span class="sd">    in UTF-8, unless ascii_only, which is how nxt itself saves."""</span>
+    <span class="k">with</span> <span class="n">io</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+        <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="n">ascii_only</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="graph_data">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.graph_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">graph_data</span><span class="p">(</span><span class="n">out_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A graph with a node per name, each writing its words to out_path."""</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'/'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'attrs'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'out'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="nb">repr</span><span class="p">(</span><span class="n">out_path</span><span class="p">)}}}}</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">NAMES</span><span class="p">):</span>
+        <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="sa">u</span><span class="s1">'名字_</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">):</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="nb">repr</span><span class="p">(</span><span class="n">name</span><span class="p">),</span>
+                                           <span class="s1">'comment'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'属性说明 '</span> <span class="o">+</span> <span class="n">name</span><span class="p">}}</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'comment'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'注释 '</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="s1">'attrs'</span><span class="p">:</span> <span class="n">attrs</span><span class="p">,</span>
+                <span class="s1">'code'</span><span class="p">:</span> <span class="p">[</span><span class="sa">u</span><span class="s1">'# '</span> <span class="o">+</span> <span class="sa">u</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WORDS</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+                         <span class="sa">u</span><span class="s2">"with open($</span><span class="si">{out}</span><span class="s2">, 'a', encoding='utf-8') as fp:"</span><span class="p">,</span>
+                         <span class="sa">u</span><span class="s2">"    fp.write(${{名字_</span><span class="si">{}</span><span class="s2">}} + '</span><span class="se">\\</span><span class="s2">n')"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">)]}</span>
+        <span class="k">if</span> <span class="n">previous</span><span class="p">:</span>
+            <span class="n">node</span><span class="p">[</span><span class="s1">'execute_in'</span><span class="p">]</span> <span class="o">=</span> <span class="n">previous</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">node</span><span class="p">[</span><span class="s1">'start_point'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">nodes</span><span class="p">[</span><span class="sa">u</span><span class="s1">'/'</span> <span class="o">+</span> <span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="sa">u</span><span class="s1">'/'</span> <span class="o">+</span> <span class="n">name</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'图'</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">:</span> <span class="n">nodes</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="AnyLanguage">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AnyLanguage</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="AnyLanguage.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># A folder with a name outside English, as many people's are.</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_unicode_'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'项目 Проект'</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'输出.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.written">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.written">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">written</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">io</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_a_graph_with_the_characters_written_out_opens_and_runs">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_a_graph_with_the_characters_written_out_opens_and_runs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_graph_with_the_characters_written_out_opens_and_runs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">write_json</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'图表.nxt'</span><span class="p">),</span>
+                          <span class="n">graph_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">))</span>
+        <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">NAMES</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">written</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_a_graph_nxt_saved_opens_and_runs">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_a_graph_nxt_saved_opens_and_runs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_graph_nxt_saved_opens_and_runs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">write_json</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'escaped.nxt'</span><span class="p">),</span>
+                          <span class="n">graph_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">),</span> <span class="n">ascii_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">NAMES</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">written</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_names_and_values_survive_a_save">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_names_and_values_survive_a_save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_names_and_values_survive_a_save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">write_json</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'图表.nxt'</span><span class="p">),</span>
+                            <span class="n">graph_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">))</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+        <span class="n">layer</span> <span class="o">=</span> <span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'保存.nxt'</span><span class="p">)</span>
+        <span class="n">nxt_io</span><span class="o">.</span><span class="n">save_file_data</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">get_save_data</span><span class="p">(),</span> <span class="n">saved</span><span class="p">)</span>
+        <span class="n">again</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">load_file_data</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">NAMES</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="sa">u</span><span class="s1">'/'</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="n">again</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="sa">u</span><span class="s1">'注释 '</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span>
+                          <span class="n">again</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">][</span><span class="sa">u</span><span class="s1">'/'</span> <span class="o">+</span> <span class="n">name</span><span class="p">][</span><span class="s1">'comment'</span><span class="p">])</span>
+        <span class="c1"># Saved escaped, so any reader can open it, whatever its encoding.</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_a_byte_order_mark_is_fine">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_a_byte_order_mark_is_fine">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_byte_order_mark_is_fine</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'bom.nxt'</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">graph_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">u</span><span class="s1">'﻿'</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="o">+</span> <span class="n">data</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span>
+        <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">NAMES</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">written</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_a_file_in_the_systems_own_encoding_still_opens">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_a_file_in_the_systems_own_encoding_still_opens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_file_in_the_systems_own_encoding_still_opens</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">encoding</span> <span class="o">=</span> <span class="n">locale</span><span class="o">.</span><span class="n">getpreferredencoding</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="sa">u</span><span class="s1">'é'</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">UnicodeEncodeError</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">skipTest</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> has no é'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">encoding</span><span class="p">))</span>
+        <span class="k">if</span> <span class="sa">u</span><span class="s1">'é'</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span> <span class="o">==</span> <span class="sa">u</span><span class="s1">'é'</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">skipTest</span><span class="p">(</span><span class="s1">'the system encoding is UTF-8 already'</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'old.nxt'</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="s1">'old'</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'/node'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'comment'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'café'</span><span class="p">}}}</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">encoding</span><span class="p">))</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">disable</span><span class="p">,</span> <span class="n">logging</span><span class="o">.</span><span class="n">NOTSET</span><span class="p">)</span>
+        <span class="n">loaded</span> <span class="o">=</span> <span class="n">nxt_io</span><span class="o">.</span><span class="n">load_file_data</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="sa">u</span><span class="s1">'café'</span><span class="p">,</span> <span class="n">loaded</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">][</span><span class="s1">'/node'</span><span class="p">][</span><span class="s1">'comment'</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_a_file_token_reads_any_language">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_a_file_token_reads_any_language">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_file_token_reads_any_language</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">text_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'内容.txt'</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">io</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">text_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">u</span><span class="s1">'привет 你好'</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="s1">'contents'</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'/'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'attrs'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'out'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">)}}},</span>
+            <span class="s1">'/node'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'start_point'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'attrs'</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s1">'text'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="sa">u</span><span class="s1">'${contents::'</span> <span class="o">+</span>
+                         <span class="n">text_file</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span> <span class="o">+</span> <span class="sa">u</span><span class="s1">'}'</span><span class="p">}},</span>
+                <span class="s1">'code'</span><span class="p">:</span> <span class="p">[</span><span class="sa">u</span><span class="s2">"with open($</span><span class="si">{out}</span><span class="s2">, 'w', encoding='utf-8') as fp:"</span><span class="p">,</span>
+                         <span class="sa">u</span><span class="s2">"    fp.write('''$</span><span class="si">{text}</span><span class="s2">''')"</span><span class="p">]}}}</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">write_json</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'contents.nxt'</span><span class="p">),</span> <span class="n">data</span><span class="p">)</span>
+        <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">execute_graph</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="sa">u</span><span class="s1">'привет'</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'你好'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">written</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_parameters_from_a_file_in_any_language">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_parameters_from_a_file_in_any_language">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_parameters_from_a_file_in_any_language</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">write_json</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'图表.nxt'</span><span class="p">),</span>
+                          <span class="n">graph_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">))</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'参数.json'</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="c1"># A byte order mark, as Windows tools often write one.</span>
+            <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">u</span><span class="s1">'﻿'</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="o">+</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+                <span class="p">{</span><span class="sa">u</span><span class="s1">'/节点.名字_0'</span><span class="p">:</span> <span class="nb">repr</span><span class="p">(</span><span class="sa">u</span><span class="s1">'Привет'</span><span class="p">)},</span>
+                <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">PYTHONIOENCODING</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+        <span class="c1"># This nxt, wherever the tests before this one left the working</span>
+        <span class="c1"># directory.</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">nxt</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)))</span>
+        <span class="n">env</span><span class="p">[</span><span class="s1">'PYTHONPATH'</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">root</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'PYTHONPATH'</span><span class="p">)]</span> <span class="k">if</span> <span class="n">p</span><span class="p">])</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s1">'-m'</span><span class="p">,</span> <span class="s1">'nxt.cli'</span><span class="p">,</span> <span class="s1">'exec'</span><span class="p">,</span>
+                               <span class="n">path</span><span class="p">,</span> <span class="s1">'-p'</span><span class="p">,</span> <span class="n">params</span><span class="p">],</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">root</span><span class="p">,</span>
+                              <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">,</span>
+                              <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">DEVNULL</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="sa">u</span><span class="s1">'Привет'</span><span class="p">]</span> <span class="o">+</span> <span class="n">NAMES</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="bp">self</span><span class="o">.</span><span class="n">written</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="AnyLanguage.test_the_session_log_takes_any_language">
+<a class="viewcode-back" href="../../../nxt.test.test_unicode.html#nxt.test.test_unicode.AnyLanguage.test_the_session_log_takes_any_language">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_session_log_takes_any_language</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">log_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dir</span><span class="p">,</span> <span class="sa">u</span><span class="s1">'日志.nxtlog'</span><span class="p">)</span>
+        <span class="n">nxt_log</span><span class="o">.</span><span class="n">make_session_log</span><span class="p">(</span><span class="n">log_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">nxt_log</span><span class="o">.</span><span class="n">stop_session_log</span><span class="p">,</span> <span class="n">log_path</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">u</span><span class="s1">'Added node: /节点 😀'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">handler</span> <span class="ow">in</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span><span class="o">.</span><span class="n">handlers</span><span class="p">:</span>
+            <span class="n">handler</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">io</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">log_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="sa">u</span><span class="s1">'/节点 😀'</span><span class="p">,</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">())</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

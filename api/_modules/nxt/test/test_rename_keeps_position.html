@@ -1,0 +1,219 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_rename_keeps_position &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_rename_keeps_position</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_rename_keeps_position</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A rename must not move the node.</span>
+
+<span class="sd">Position and collapsed state are keyed by node path, and the comp layer</span>
+<span class="sd">keeps its own copy that build_stage refreshes from the spec layers. A</span>
+<span class="sd">targeted rename skips that rebuild, so it has to carry them across itself.</span>
+<span class="sd">It did not, and the renamed node lost its position and went back to the</span>
+<span class="sd">origin, which reads as the graph rearranging itself.</span>
+
+<span class="sd">Only root level nodes carry a position; children are drawn against their</span>
+<span class="sd">parent. That is exactly the case this got wrong.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span><span class="o">.</span><span class="n">propagate</span> <span class="o">=</span> <span class="kc">False</span>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RenameKeepsPosition</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RenameKeepsPosition.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">new_file</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">top_layer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">comp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.add_root_node">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.add_root_node">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_root_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">pos</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                            <span class="n">layer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">layer_idx</span><span class="p">(),</span> <span class="n">comp_layer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">join_node_paths</span><span class="p">(</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">positions</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.rename">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.rename">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rename</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">new_name</span><span class="p">):</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">set_node_name</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">new_name</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span>
+                                        <span class="n">comp_layer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.test_the_rename_is_targeted_at_all">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.test_the_rename_is_targeted_at_all">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_the_rename_is_targeted_at_all</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># If this stops being true the rest of the file is testing the</span>
+        <span class="c1"># rebuild instead, which was never broken.</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'alone'</span><span class="p">,</span> <span class="p">[</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">])</span>
+        <span class="n">can</span><span class="p">,</span> <span class="n">why</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">can_rename_targeted</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'/renamed'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span>
+                                                  <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">can</span><span class="p">,</span> <span class="n">why</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.test_position_survives_a_targeted_rename">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.test_position_survives_a_targeted_rename">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_position_survives_a_targeted_rename</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'alone'</span><span class="p">,</span> <span class="p">[</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">])</span>
+        <span class="n">new_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'renamed'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s1">'/renamed'</span><span class="p">,</span> <span class="n">new_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_path</span><span class="p">),</span>
+                         <span class="s1">'the comp layer lost the position'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">34.0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_path</span><span class="p">),</span>
+                         <span class="s1">'the spec layer lost the position'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.test_other_nodes_do_not_move">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.test_other_nodes_do_not_move">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_other_nodes_do_not_move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'keep'</span><span class="p">,</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">])</span>
+        <span class="n">move</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'move'</span><span class="p">,</span> <span class="p">[</span><span class="mf">300.0</span><span class="p">,</span> <span class="mf">400.0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">move</span><span class="p">,</span> <span class="s1">'moved'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">keep</span><span class="p">),</span>
+                         <span class="s1">'renaming one node moved another'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.test_collapsed_state_survives">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.test_collapsed_state_survives">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_collapsed_state_survives</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'alone'</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">collapse</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">collapse</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">new_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'renamed'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">collapse</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_path</span><span class="p">),</span>
+                        <span class="s1">'the node forgot it was collapsed'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">collapse</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RenameKeepsPosition.test_a_rebuild_agrees_with_the_targeted_result">
+<a class="viewcode-back" href="../../../nxt.test.test_rename_keeps_position.html#nxt.test.test_rename_keeps_position.RenameKeepsPosition.test_a_rebuild_agrees_with_the_targeted_result">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_rebuild_agrees_with_the_targeted_result</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The rebuild was always right; the targeted path has to match it.</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_root_node</span><span class="p">(</span><span class="s1">'alone'</span><span class="p">,</span> <span class="p">[</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">])</span>
+        <span class="n">new_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'renamed'</span><span class="p">)</span>
+        <span class="n">targeted</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">comp</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
+        <span class="n">rebuilt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="o">.</span><span class="n">build_stage</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">targeted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_path</span><span class="p">),</span>
+                         <span class="n">rebuilt</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_path</span><span class="p">))</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+nxt.test.test\_pathing module
+=============================
+
+.. automodule:: nxt.test.test_pathing
+   :members:
+   :show-inheritance:
+   :undoc-members:

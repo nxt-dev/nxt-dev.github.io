@@ -1,0 +1,7 @@
+nxt.test.test\_builtin\_attrs module
+====================================
+
+.. automodule:: nxt.test.test_builtin_attrs
+   :members:
+   :show-inheritance:
+   :undoc-members:

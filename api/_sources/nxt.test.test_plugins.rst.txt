@@ -1,0 +1,7 @@
+nxt.test.test\_plugins module
+=============================
+
+.. automodule:: nxt.test.test_plugins
+   :members:
+   :show-inheritance:
+   :undoc-members:

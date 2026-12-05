@@ -1,0 +1,194 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_relative_roots &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../nxt.html">nxt package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../nxt.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="../test.html">nxt.test</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_relative_roots</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.test.test_relative_roots</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""A relative root in NXT_FILE_ROOTS is looked for from where loading is.</span>
+
+<span class="sd">Loading a graph changes into each layer's folder, so a relative root can</span>
+<span class="sd">exist from one folder and not another. The roots are cached for speed, and</span>
+<span class="sd">the cache did not say which folder it was worked out in, so a relative</span>
+<span class="sd">root first checked from the wrong folder was skipped for good. That is how</span>
+<span class="sd">packaging nxt_editor, which finds nxt's packaging graph through</span>
+<span class="sd">NXT_FILE_ROOTS=../docs/api_docs, stopped finding it.</span>
+<span class="sd">"""</span>
+<span class="c1"># Builtin</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">file_fallbacks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+
+
+<div class="viewcode-block" id="RelativeRoots">
+<a class="viewcode-back" href="../../../nxt.test.test_relative_roots.html#nxt.test.test_relative_roots.RelativeRoots">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RelativeRoots</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+
+<div class="viewcode-block" id="RelativeRoots.setUp">
+<a class="viewcode-back" href="../../../nxt.test.test_relative_roots.html#nxt.test.test_relative_roots.RelativeRoots.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tmp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'nxt_rel_roots_'</span><span class="p">))</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="RelativeRoots.tearDown">
+<a class="viewcode-back" href="../../../nxt.test.test_relative_roots.html#nxt.test.test_relative_roots.RelativeRoots.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cwd</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">saved_roots</span>
+        <span class="n">file_fallbacks</span><span class="o">.</span><span class="n">_ENV_ROOTS_CACHE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RelativeRoots.test_a_relative_root_is_checked_from_each_folder">
+<a class="viewcode-back" href="../../../nxt.test.test_relative_roots.html#nxt.test.test_relative_roots.RelativeRoots.test_a_relative_root_is_checked_from_each_folder">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_relative_root_is_checked_from_each_folder</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">here</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'here'</span><span class="p">)</span>
+        <span class="n">there</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'there'</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">there</span><span class="p">,</span> <span class="s1">'root'</span><span class="p">))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">here</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'root'</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">here</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([],</span> <span class="nb">list</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">iter_env_roots</span><span class="p">()))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">there</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([</span><span class="s1">'root'</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">iter_env_roots</span><span class="p">()))</span></div>
+
+
+<div class="viewcode-block" id="RelativeRoots.test_a_reference_found_through_a_relative_root">
+<a class="viewcode-back" href="../../../nxt.test.test_relative_roots.html#nxt.test.test_relative_roots.RelativeRoots.test_a_reference_found_through_a_relative_root">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_a_reference_found_through_a_relative_root</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># The layout packaging nxt_editor in CI has: nxt checked out inside</span>
+        <span class="c1"># the editor's folder, found from the editor's build folder through</span>
+        <span class="c1"># a root that only exists relative to that build folder.</span>
+        <span class="n">repo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tmp</span><span class="p">,</span> <span class="s1">'repo'</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="s1">'build'</span><span class="p">))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="s1">'docs'</span><span class="p">,</span> <span class="s1">'api_docs'</span><span class="p">))</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="s1">'nxt'</span><span class="p">,</span> <span class="s1">'build'</span><span class="p">))</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="s1">'nxt'</span><span class="p">,</span> <span class="s1">'build'</span><span class="p">,</span> <span class="s1">'core.nxt'</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="s1">'core'</span><span class="p">,</span>
+                       <span class="s1">'nodes'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'/from_core'</span><span class="p">:</span> <span class="p">{}}},</span> <span class="n">f</span><span class="p">)</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repo</span><span class="p">,</span> <span class="s1">'build'</span><span class="p">,</span> <span class="s1">'editor.nxt'</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s1">'version'</span><span class="p">:</span> <span class="s1">'1.17'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">:</span> <span class="s1">'editor'</span><span class="p">,</span>
+                       <span class="s1">'references'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'../../nxt/build/core.nxt'</span><span class="p">],</span>
+                       <span class="s1">'nodes'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'/from_editor'</span><span class="p">:</span> <span class="p">{}}},</span> <span class="n">f</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">NXT_FILE_ROOTS</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'../docs/api_docs'</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">repo</span><span class="p">)</span>
+        <span class="c1"># Asked once from the repository, where the root does not exist.</span>
+        <span class="nb">list</span><span class="p">(</span><span class="n">file_fallbacks</span><span class="o">.</span><span class="n">iter_env_roots</span><span class="p">())</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span><span class="o">.</span><span class="n">load_file</span><span class="p">(</span><span class="n">top</span><span class="p">)</span>
+        <span class="n">aliases</span> <span class="o">=</span> <span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">get_alias</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">stage</span><span class="o">.</span><span class="n">_sub_layers</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">'core'</span><span class="p">,</span> <span class="n">aliases</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

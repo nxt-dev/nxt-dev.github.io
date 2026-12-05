@@ -1,0 +1,7 @@
+nxt.test.test\_missing\_reference\_kept module
+==============================================
+
+.. automodule:: nxt.test.test_missing_reference_kept
+   :members:
+   :show-inheritance:
+   :undoc-members:

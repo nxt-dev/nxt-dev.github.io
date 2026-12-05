@@ -1,0 +1,55 @@
+nxt.test package
+================
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   nxt.test.test_builtin_attrs
+   nxt.test.test_builtins
+   nxt.test.test_circular_paths
+   nxt.test.test_cli
+   nxt.test.test_comp_engines
+   nxt.test.test_duplicate_paths
+   nxt.test.test_enabled_comp
+   nxt.test.test_env_files
+   nxt.test.test_large_stage_attrs
+   nxt.test.test_layer
+   nxt.test.test_layers_know_their_parent
+   nxt.test.test_legacy
+   nxt.test.test_missing_reference_kept
+   nxt.test.test_native
+   nxt.test.test_newer_files
+   nxt.test.test_path_expand_cache
+   nxt.test.test_pathing
+   nxt.test.test_plugins
+   nxt.test.test_ranked_list
+   nxt.test.test_readme_versions
+   nxt.test.test_reference_leaves_files
+   nxt.test.test_reference_paths
+   nxt.test.test_relative_roots
+   nxt.test.test_reload_layers
+   nxt.test.test_remove_sublayer_recursion
+   nxt.test.test_rename_attr_refs
+   nxt.test.test_rename_keeps_position
+   nxt.test.test_resolve
+   nxt.test.test_retarget_instances
+   nxt.test.test_root_relative_references
+   nxt.test.test_runtime_copy
+   nxt.test.test_save_as_references
+   nxt.test.test_session_log
+   nxt.test.test_spec_graphs
+   nxt.test.test_stage
+   nxt.test.test_tokens
+   nxt.test.test_unicode
+   nxt.test.test_variable_references
+
+Module contents
+---------------
+
+.. automodule:: nxt.test
+   :members:
+   :show-inheritance:
+   :undoc-members:

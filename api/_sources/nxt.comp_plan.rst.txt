@@ -1,0 +1,7 @@
+nxt.comp\_plan module
+=====================
+
+.. automodule:: nxt.comp_plan
+   :members:
+   :show-inheritance:
+   :undoc-members:

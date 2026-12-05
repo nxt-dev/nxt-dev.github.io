@@ -1,0 +1,7 @@
+nxt.test.test\_unicode module
+=============================
+
+.. automodule:: nxt.test.test_unicode
+   :members:
+   :show-inheritance:
+   :undoc-members:

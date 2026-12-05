@@ -1,0 +1,306 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.test.test_reload_layers module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.test.test_remove_sublayer_recursion module" href="nxt.test.test_remove_sublayer_recursion.html" />
+    <link rel="prev" title="nxt.test.test_relative_roots module" href="nxt.test.test_relative_roots.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.plugins.html">nxt.plugins package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.remote.html">nxt.remote package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.test.html">nxt.test package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="nxt.test.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.test.html#module-nxt.test">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+          <li class="breadcrumb-item"><a href="nxt.test.html">nxt.test package</a></li>
+      <li class="breadcrumb-item active">nxt.test.test_reload_layers module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.test.test_reload_layers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.test.test_reload_layers">
+<span id="nxt-test-test-reload-layers-module"></span><h1>nxt.test.test_reload_layers module<a class="headerlink" href="#module-nxt.test.test_reload_layers" title="Link to this heading"></a></h1>
+<p>Re-reading a layer from disk, without rebuilding the stage around it.</p>
+<p>Somebody else saves a file the open graph is built on, and the graph
+should be able to go and get it. What arrives is a different set of nodes
+for a layer that is otherwise where it was: same place in the stack, same
+layer referencing it, same layer object, because a stage holds its layers
+by object and so does everything looking at one.</p>
+<p>What the file says it references comes back with it, so a reference
+added, taken out or moved since the graph was opened lands in the stack:
+the layers it now names are loaded, the ones it stopped naming are let
+go, and the rest are stacked in the order it gives, because that order
+decides whose opinion wins. A reference that is still there keeps the
+layer it had, whatever state that layer is in, since nobody asked for
+that one to be read again.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.write_graph">
+<span class="sig-name descname"><span class="pre">write_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">references</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#write_graph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.write_graph" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReloadingALayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.setUp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.tearDown">
+<span class="sig-name descname"><span class="pre">tearDown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.tearDown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.tearDown" title="Link to this definition"></a></dt>
+<dd><p>Hook method for deconstructing the test fixture after testing it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">references</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.layer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.comped">
+<span class="sig-name descname"><span class="pre">comped</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.comped"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.comped" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_it_picks_up_what_the_file_now_says">
+<span class="sig-name descname"><span class="pre">test_it_picks_up_what_the_file_now_says</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_it_picks_up_what_the_file_now_says"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_it_picks_up_what_the_file_now_says" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_it_drops_what_the_file_no_longer_says">
+<span class="sig-name descname"><span class="pre">test_it_drops_what_the_file_no_longer_says</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_it_drops_what_the_file_no_longer_says"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_it_drops_what_the_file_no_longer_says" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_it_leaves_the_layers_it_was_not_given_alone">
+<span class="sig-name descname"><span class="pre">test_it_leaves_the_layers_it_was_not_given_alone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_it_leaves_the_layers_it_was_not_given_alone"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_it_leaves_the_layers_it_was_not_given_alone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_layer_that_was_never_saved_is_skipped">
+<span class="sig-name descname"><span class="pre">test_a_layer_that_was_never_saved_is_skipped</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_layer_that_was_never_saved_is_skipped"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_layer_that_was_never_saved_is_skipped" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_is_the_same_object">
+<span class="sig-name descname"><span class="pre">test_the_layer_is_the_same_object</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_the_layer_is_the_same_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_is_the_same_object" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_it_stays_where_it_was_in_the_stack">
+<span class="sig-name descname"><span class="pre">test_it_stays_where_it_was_in_the_stack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_it_stays_where_it_was_in_the_stack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_it_stays_where_it_was_in_the_stack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_that_references_it_still_reaches_it">
+<span class="sig-name descname"><span class="pre">test_the_layer_that_references_it_still_reaches_it</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_the_layer_that_references_it_still_reaches_it"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_the_layer_that_references_it_still_reaches_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_what_it_references_is_still_loaded">
+<span class="sig-name descname"><span class="pre">test_what_it_references_is_still_loaded</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_what_it_references_is_still_loaded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_what_it_references_is_still_loaded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_locked_layer_stays_locked">
+<span class="sig-name descname"><span class="pre">test_a_locked_layer_stays_locked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_locked_layer_stays_locked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_locked_layer_stays_locked" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_what_was_there_comes_back_out">
+<span class="sig-name descname"><span class="pre">test_what_was_there_comes_back_out</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_what_was_there_comes_back_out"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_what_was_there_comes_back_out" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_it_comes_back_without_reading_the_file_again">
+<span class="sig-name descname"><span class="pre">test_it_comes_back_without_reading_the_file_again</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_it_comes_back_without_reading_the_file_again"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_it_comes_back_without_reading_the_file_again" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_the_dependencies_are_the_layer_and_what_it_references">
+<span class="sig-name descname"><span class="pre">test_the_dependencies_are_the_layer_and_what_it_references</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_the_dependencies_are_the_layer_and_what_it_references"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_the_dependencies_are_the_layer_and_what_it_references" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_they_start_from_the_layer_asked_about">
+<span class="sig-name descname"><span class="pre">test_they_start_from_the_layer_asked_about</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_they_start_from_the_layer_asked_about"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_they_start_from_the_layer_asked_about" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_file_referenced_twice_is_two_layers_and_both_are_listed">
+<span class="sig-name descname"><span class="pre">test_a_file_referenced_twice_is_two_layers_and_both_are_listed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_file_referenced_twice_is_two_layers_and_both_are_listed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_file_referenced_twice_is_two_layers_and_both_are_listed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_reloading_a_file_reloads_every_layer_of_it">
+<span class="sig-name descname"><span class="pre">test_reloading_a_file_reloads_every_layer_of_it</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_reloading_a_file_reloads_every_layer_of_it"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_reloading_a_file_reloads_every_layer_of_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_that_did_not_resolve_is_left_out">
+<span class="sig-name descname"><span class="pre">test_a_reference_that_did_not_resolve_is_left_out</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_reference_that_did_not_resolve_is_left_out"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_that_did_not_resolve_is_left_out" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.stacked">
+<span class="sig-name descname"><span class="pre">stacked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.stacked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.stacked" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_added_since_is_loaded">
+<span class="sig-name descname"><span class="pre">test_a_reference_added_since_is_loaded</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_reference_added_since_is_loaded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_added_since_is_loaded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_what_an_added_reference_references_comes_with_it">
+<span class="sig-name descname"><span class="pre">test_what_an_added_reference_references_comes_with_it</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_what_an_added_reference_references_comes_with_it"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_what_an_added_reference_references_comes_with_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_taken_out_since_is_let_go">
+<span class="sig-name descname"><span class="pre">test_a_reference_taken_out_since_is_let_go</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_reference_taken_out_since_is_let_go"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_taken_out_since_is_let_go" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_the_layers_it_referenced_go_with_it">
+<span class="sig-name descname"><span class="pre">test_the_layers_it_referenced_go_with_it</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_the_layers_it_referenced_go_with_it"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_the_layers_it_referenced_go_with_it" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_references_put_in_a_different_order_restack">
+<span class="sig-name descname"><span class="pre">test_references_put_in_a_different_order_restack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_references_put_in_a_different_order_restack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_references_put_in_a_different_order_restack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_still_there_keeps_the_layer_it_had">
+<span class="sig-name descname"><span class="pre">test_a_reference_still_there_keeps_the_layer_it_had</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_reference_still_there_keeps_the_layer_it_had"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_still_there_keeps_the_layer_it_had" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_this_machine_cannot_find_is_kept_as_written">
+<span class="sig-name descname"><span class="pre">test_a_reference_this_machine_cannot_find_is_kept_as_written</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_a_reference_this_machine_cannot_find_is_kept_as_written"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_a_reference_this_machine_cannot_find_is_kept_as_written" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_the_stack_back">
+<span class="sig-name descname"><span class="pre">test_undoing_puts_the_stack_back</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_undoing_puts_the_stack_back"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_the_stack_back" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_back_what_a_dropped_layer_held">
+<span class="sig-name descname"><span class="pre">test_undoing_puts_back_what_a_dropped_layer_held</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/test/test_reload_layers.html#ReloadingALayer.test_undoing_puts_back_what_a_dropped_layer_held"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.test.test_reload_layers.ReloadingALayer.test_undoing_puts_back_what_a_dropped_layer_held" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.test.test_relative_roots.html" class="btn btn-neutral float-left" title="nxt.test.test_relative_roots module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.test.test_remove_sublayer_recursion.html" class="btn btn-neutral float-right" title="nxt.test.test_remove_sublayer_recursion module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

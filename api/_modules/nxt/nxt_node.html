@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.nxt_node &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -94,7 +95,9 @@
     <span class="k">pass</span>
 
 
-<div class="viewcode-block" id="INTERNAL_ATTRS"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.INTERNAL_ATTRS">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">INTERNAL_ATTRS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="INTERNAL_ATTRS">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.INTERNAL_ATTRS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">INTERNAL_ATTRS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Class uses for easy access to internal attr constants and various</span>
 <span class="sd">    lists of them used for composition. Only modify if you are sure of the</span>
 <span class="sd">    ramifications to the comp engine.</span>
@@ -149,15 +152,21 @@
                                         <span class="n">ENABLED</span><span class="p">})</span>
 
 
-<div class="viewcode-block" id="INTERNAL_ATTRS.as_save_key"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.INTERNAL_ATTRS.as_save_key">[docs]</a>    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="INTERNAL_ATTRS.as_save_key">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.INTERNAL_ATTRS.as_save_key">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_save_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
         <span class="n">key</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">_prefix</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">attr</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">NAME</span><span class="p">:</span>
             <span class="n">key</span> <span class="o">=</span> <span class="s1">'name'</span>
-        <span class="k">return</span> <span class="n">key</span></div></div>
+        <span class="k">return</span> <span class="n">key</span></div>
+</div>
 
 
-<div class="viewcode-block" id="META_ATTRS"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.META_ATTRS">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">META_ATTRS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+<div class="viewcode-block" id="META_ATTRS">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.META_ATTRS">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">META_ATTRS</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="n">_prefix</span> <span class="o">=</span> <span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">_prefix</span>
     <span class="n">_suffix</span> <span class="o">=</span> <span class="s1">'__nxt'</span>
     <span class="n">COMMENT</span> <span class="o">=</span> <span class="n">_prefix</span> <span class="o">+</span> <span class="s1">'comment'</span> <span class="o">+</span> <span class="n">_suffix</span>
@@ -166,14 +175,20 @@
     <span class="n">VALUE</span> <span class="o">=</span> <span class="s1">'value'</span>
     <span class="n">ALL</span> <span class="o">=</span> <span class="p">(</span><span class="n">COMMENT</span><span class="p">,</span> <span class="n">TYPE</span><span class="p">,</span> <span class="n">SOURCE</span><span class="p">)</span>
 
-<div class="viewcode-block" id="META_ATTRS.as_save_key"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.META_ATTRS.as_save_key">[docs]</a>    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="META_ATTRS.as_save_key">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.META_ATTRS.as_save_key">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">as_save_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">VALUE</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">key</span>
-        <span class="k">return</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_prefix</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_suffix</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div></div>
+        <span class="k">return</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_prefix</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_suffix</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+</div>
 
 
-<div class="viewcode-block" id="Node"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.Node">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+<div class="viewcode-block" id="Node">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.Node">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="n">_name</span> <span class="o">=</span> <span class="s1">'node'</span>
     <span class="n">_parent_path</span> <span class="o">=</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span>
     <span class="n">_child_order</span> <span class="o">=</span> <span class="p">[]</span>
@@ -181,7 +196,10 @@
     <span class="n">_enabled</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
-<div class="viewcode-block" id="create_spec_node"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.create_spec_node">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">create_spec_node</span><span class="p">(</span><span class="n">node_data</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">parent_path</span><span class="o">=</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">,</span>
+
+<div class="viewcode-block" id="create_spec_node">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.create_spec_node">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_spec_node</span><span class="p">(</span><span class="n">node_data</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">parent_path</span><span class="o">=</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">,</span>
                      <span class="n">is_proxy</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
     <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">node_name</span> <span class="o">=</span> <span class="n">node_data</span><span class="p">[</span><span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">as_save_key</span><span class="p">(</span><span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">NAME</span><span class="p">)]</span>
@@ -245,29 +263,57 @@
     <span class="k">return</span> <span class="n">node_spec</span></div>
 
 
-<div class="viewcode-block" id="SpecNode"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.SpecNode">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">SpecNode</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<div class="viewcode-block" id="SpecNode.new"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.SpecNode.new">[docs]</a>    <span class="nd">@classmethod</span>
+
+<div class="viewcode-block" id="SpecNode">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.SpecNode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpecNode</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="SpecNode.new">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.SpecNode.new">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">attrs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">attrs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">(</span><span class="n">Node</span><span class="p">,),</span> <span class="n">attrs</span><span class="p">)</span></div></div>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="p">(</span><span class="n">Node</span><span class="p">,),</span> <span class="n">attrs</span><span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="CompNode"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.CompNode">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">CompNode</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
 
-<div class="viewcode-block" id="CompNode.new"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.CompNode.new">[docs]</a>    <span class="nd">@classmethod</span>
+<div class="viewcode-block" id="CompNode">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.CompNode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompNode</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+<div class="viewcode-block" id="CompNode.new">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.CompNode.new">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">spec_node</span><span class="p">,</span> <span class="n">attrs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">bases</span> <span class="o">=</span> <span class="p">(</span><span class="n">spec_node</span><span class="p">,)</span>
         <span class="k">if</span> <span class="n">attrs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span></div></div>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">attrs</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="get_node_attr"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_attr">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_node_attr</span><span class="p">(</span><span class="n">node_object</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="CompNode.new_with_bases">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.CompNode.new_with_bases">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">new_with_bases</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">attrs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""A comp node made with all its bases at once, see comp_plan."""</span>
+        <span class="k">if</span> <span class="n">attrs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">bases</span><span class="p">),</span> <span class="n">attrs</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="get_node_attr">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_attr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_node_attr</span><span class="p">(</span><span class="n">node_object</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node_object</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="get_opinion"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_opinion">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_opinion</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
+
+<div class="viewcode-block" id="get_opinion">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_opinion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_opinion</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Check if the node attr has an opinion.</span>
 <span class="sd">    Returns a tuple: (attr_value, bool_has_opinion)</span>
 <span class="sd">    :param node: NxtNode</span>
@@ -279,7 +325,10 @@
     <span class="k">return</span> <span class="n">attr_value</span><span class="p">,</span> <span class="n">op_exists</span></div>
 
 
-<div class="viewcode-block" id="get_node_enabled"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_enabled">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_node_enabled</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+
+<div class="viewcode-block" id="get_node_enabled">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_enabled">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_node_enabled</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Get the enabled state of the given node. If the enabled state is not</span>
 <span class="sd">    set it (None) the default return is True.</span>
 <span class="sd">    :param node: Node object</span>
@@ -288,11 +337,17 @@
     <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">ENABLED</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="has_opinion"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.has_opinion">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">has_opinion</span><span class="p">(</span><span class="n">attr_value</span><span class="p">):</span>
+
+<div class="viewcode-block" id="has_opinion">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.has_opinion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_opinion</span><span class="p">(</span><span class="n">attr_value</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">attr_value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">[])</span></div>
 
 
-<div class="viewcode-block" id="has_stronger_opinion"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.has_stronger_opinion">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">has_stronger_opinion</span><span class="p">(</span><span class="n">comp_node</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">target_layer</span><span class="p">):</span>
+
+<div class="viewcode-block" id="has_stronger_opinion">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.has_stronger_opinion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_stronger_opinion</span><span class="p">(</span><span class="n">comp_node</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">target_layer</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Check if the given attr on the given node has a stronger opinion than</span>
 <span class="sd">    the opinion on the target layer (if any). We check the source layers of</span>
 <span class="sd">    each base class. We are looping strong to weak so if there was no</span>
@@ -319,7 +374,10 @@
     <span class="k">return</span> <span class="n">result</span></div>
 
 
-<div class="viewcode-block" id="get_node_as_dict"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_as_dict">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_node_as_dict</span><span class="p">(</span><span class="n">spec_node</span><span class="p">):</span>
+
+<div class="viewcode-block" id="get_node_as_dict">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_as_dict">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_node_as_dict</span><span class="p">(</span><span class="n">spec_node</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Get a spec node as an ordered dictionary. The return data is</span>
 <span class="sd">    strcutred as it would be in a saved graph file.</span>
 <span class="sd">    :param spec_node: SpecNode object</span>
@@ -367,6 +425,7 @@
     <span class="k">return</span> <span class="n">_order_node_dict</span><span class="p">(</span><span class="n">spec_dict</span><span class="p">)</span></div>
 
 
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_order_node_dict</span><span class="p">(</span><span class="n">node_dict</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Given a node in dictionary format, order the node dictionary based on</span>
 <span class="sd">    INTERNAL_ATTRS.SAVED order. Any keys in given dictionary not found will</span>
@@ -390,7 +449,9 @@
     <span class="k">return</span> <span class="n">result</span>
 
 
-<div class="viewcode-block" id="get_node_path"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_path">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">get_node_path</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<div class="viewcode-block" id="get_node_path">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.get_node_path">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_node_path</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Only to be used for inferred nodes who do not belong to a layer.</span>
 <span class="sd">    :param node: Node object</span>
 <span class="sd">    :return: string of node path</span>
@@ -399,7 +460,10 @@
                                     <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">NAME</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="list_merger"><a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.list_merger">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">list_merger</span><span class="p">(</span><span class="n">base_list</span><span class="p">,</span> <span class="n">overlay_list</span><span class="p">):</span>
+
+<div class="viewcode-block" id="list_merger">
+<a class="viewcode-back" href="../../nxt.nxt_node.html#nxt.nxt_node.list_merger">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_merger</span><span class="p">(</span><span class="n">base_list</span><span class="p">,</span> <span class="n">overlay_list</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""It is important to note we expect both arg lists to be non-repeating.</span>
 <span class="sd">    Merges lists such that the `base_list` is preserved and</span>
 <span class="sd">    the `overlay_list` is overlaid onto it.</span>
@@ -463,6 +527,7 @@
         <span class="n">merged_list</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="n">merged_list</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">merged_list</span></div>
+
 </pre></div>
 
            </div>

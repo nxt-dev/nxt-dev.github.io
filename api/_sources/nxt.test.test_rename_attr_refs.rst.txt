@@ -1,0 +1,7 @@
+nxt.test.test\_rename\_attr\_refs module
+========================================
+
+.. automodule:: nxt.test.test_rename_attr_refs
+   :members:
+   :show-inheritance:
+   :undoc-members:

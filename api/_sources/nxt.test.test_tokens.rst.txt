@@ -1,0 +1,7 @@
+nxt.test.test\_tokens module
+============================
+
+.. automodule:: nxt.test.test_tokens
+   :members:
+   :show-inheritance:
+   :undoc-members:

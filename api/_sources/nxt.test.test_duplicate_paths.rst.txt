@@ -1,0 +1,7 @@
+nxt.test.test\_duplicate\_paths module
+======================================
+
+.. automodule:: nxt.test.test_duplicate_paths
+   :members:
+   :show-inheritance:
+   :undoc-members:

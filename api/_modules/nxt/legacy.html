@@ -1,19 +1,20 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.legacy &mdash; NXT  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/doctools.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -39,8 +40,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
 </ul>
 
         </div>
@@ -91,7 +92,9 @@
 <span class="n">PRE_RELEASE</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="FileConverter"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">FileConverter</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<div class="viewcode-block" id="FileConverter">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FileConverter</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Determines the version number of the given file. And steps</span>
 <span class="sd">        through our legacy converters until the version number matches the</span>
@@ -115,7 +118,9 @@
             <span class="c1"># Step version number by 1</span>
             <span class="n">v</span> <span class="o">+=</span> <span class="mi">1</span>
 
-<div class="viewcode-block" id="FileConverter.determine_version"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter.determine_version">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">determine_version</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="FileConverter.determine_version">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter.determine_version">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">determine_version</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Strips off the bug fix number then returns the major version</span>
 <span class="sd">        number and the feature number.</span>
 <span class="sd">        :return: Version number #.##</span>
@@ -134,7 +139,10 @@
                                       <span class="n">GRAPH_VERSION</span><span class="o">.</span><span class="n">VERSION_STR</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">minor_version</span></div>
 
-<div class="viewcode-block" id="FileConverter.get_converted_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter.get_converted_data">[docs]</a>    <span class="nd">@classmethod</span>
+
+<div class="viewcode-block" id="FileConverter.get_converted_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.FileConverter.get_converted_data">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_converted_data</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Sets up converter object and returns the converted data. Note the</span>
 <span class="sd">        input data and output data may be the same if no conversion is</span>
@@ -143,10 +151,14 @@
 <span class="sd">        :return: Updated file data dict</span>
 <span class="sd">        """</span>
         <span class="n">save_converter</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">OrderedDict</span><span class="p">(</span><span class="n">file_data</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">save_converter</span><span class="o">.</span><span class="n">file_data</span></div></div>
+        <span class="k">return</span> <span class="n">save_converter</span><span class="o">.</span><span class="n">file_data</span></div>
+</div>
 
 
-<div class="viewcode-block" id="LegacyFileConverter"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">LegacyFileConverter</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+<div class="viewcode-block" id="LegacyFileConverter">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LegacyFileConverter</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">,</span> <span class="n">from_version</span><span class="p">,</span> <span class="n">to_version</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Base class used by all converters</span>
 <span class="sd">        :param file_data: Dict of file data from NxtIo</span>
@@ -157,12 +169,17 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">from_version</span> <span class="o">=</span> <span class="n">from_version</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">to_version</span> <span class="o">=</span> <span class="n">to_version</span>
 
-<div class="viewcode-block" id="LegacyFileConverter.convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter.convert">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="LegacyFileConverter.convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Meant to be overloaded with conversion logic."""</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Converting graph </span><span class="si">{}</span><span class="s2"> --&gt; </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">from_version</span><span class="p">,</span>
                                                         <span class="bp">self</span><span class="o">.</span><span class="n">to_version</span><span class="p">))</span></div>
 
-<div class="viewcode-block" id="LegacyFileConverter.get_converted"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter.get_converted">[docs]</a>    <span class="nd">@classmethod</span>
+
+<div class="viewcode-block" id="LegacyFileConverter.get_converted">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.LegacyFileConverter.get_converted">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_converted</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Kicks off the conversion of the data and returns the converted data.</span>
 <span class="sd">        :param file_data: Dict of file data from NxtIo</span>
@@ -170,17 +187,23 @@
 <span class="sd">        """</span>
         <span class="n">converter</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">file_data</span><span class="p">)</span>
         <span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">converter</span><span class="o">.</span><span class="n">file_data</span></div></div>
+        <span class="k">return</span> <span class="n">converter</span><span class="o">.</span><span class="n">file_data</span></div>
+</div>
 
 
-<div class="viewcode-block" id="V1"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">V1</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">V1</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Converts from v0.38.x to 'v1.0.0'</span>
 <span class="sd">        :param file_data: Dict of save data.</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">file_data</span><span class="p">,</span> <span class="s1">'v0.45.x'</span><span class="p">,</span> <span class="s1">'v1.0.0'</span><span class="p">)</span>
 
-<div class="viewcode-block" id="V1.convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.convert">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="V1.convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">()</span>
         <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">if</span> <span class="s1">'children'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
@@ -197,7 +220,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">drop_nodes</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V1.unpack_node_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.unpack_node_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">unpack_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_data</span><span class="p">,</span> <span class="n">parent_path</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1.unpack_node_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.unpack_node_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unpack_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_data</span><span class="p">,</span> <span class="n">parent_path</span><span class="p">):</span>
         <span class="n">flat_data</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="n">widget</span> <span class="o">=</span> <span class="n">node_data</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'widget_type'</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_opinion</span><span class="p">(</span><span class="n">widget</span><span class="p">):</span>
@@ -232,7 +258,10 @@
         <span class="k">for</span> <span class="n">child_data</span> <span class="ow">in</span> <span class="n">node_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"children"</span><span class="p">,</span> <span class="p">[]):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">unpack_node_data</span><span class="p">(</span><span class="n">child_data</span><span class="p">,</span> <span class="n">path</span><span class="o">+</span><span class="s1">'/'</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V1.arrange_node_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.arrange_node_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1.arrange_node_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.arrange_node_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">unsorted_paths</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
@@ -270,7 +299,10 @@
             <span class="n">new_nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">][</span><span class="n">path</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_nodes</span></div>
 
-<div class="viewcode-block" id="V1.deep_order_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.deep_order_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1.deep_order_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.deep_order_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Recursively orders the ordered dicts"""</span>
         <span class="c1"># order keys</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'version'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'comment'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">,</span> <span class="s1">'mute'</span><span class="p">,</span>
@@ -290,7 +322,10 @@
                     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V1.drop_nodes"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.drop_nodes">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">drop_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1.drop_nodes">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.drop_nodes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">drop_nodes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">remove</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'nodes'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_name_from_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -302,14 +337,21 @@
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Dropping: '</span> <span class="o">+</span> <span class="n">path</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V1.has_opinion"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.has_opinion">[docs]</a>    <span class="nd">@staticmethod</span>
+
+<div class="viewcode-block" id="V1.has_opinion">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.has_opinion">[docs]</a>
+    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_opinion</span><span class="p">(</span><span class="n">attr_value</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">attr_value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">[],</span> <span class="p">{})</span></div>
 
-<div class="viewcode-block" id="V1.is_ancestor"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.is_ancestor">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V1.is_ancestor">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.is_ancestor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
         <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="n">ancestor_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span></div>
+
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
@@ -317,32 +359,46 @@
             <span class="n">path</span> <span class="o">+=</span> <span class="s1">'/'</span>
         <span class="k">return</span> <span class="n">path</span>
 
-<div class="viewcode-block" id="V1.get_parent_path"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.get_parent_path">[docs]</a>    <span class="nd">@staticmethod</span>
+<div class="viewcode-block" id="V1.get_parent_path">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.get_parent_path">[docs]</a>
+    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_parent_path</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
         <span class="n">parent_path</span> <span class="o">=</span> <span class="s1">'/'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">parent_path</span></div>
 
-<div class="viewcode-block" id="V1.get_name_from_path"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.get_name_from_path">[docs]</a>    <span class="nd">@staticmethod</span>
+
+<div class="viewcode-block" id="V1.get_name_from_path">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V1.get_name_from_path">[docs]</a>
+    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_name_from_path</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">name</span></div></div>
+        <span class="k">return</span> <span class="n">name</span></div>
+</div>
 
 
-<div class="viewcode-block" id="V109"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">V109</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">V109</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Converts from v1.x.x to 'v1.10.0'</span>
 <span class="sd">        :param file_data: Dict of save data.</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V109</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">file_data</span><span class="p">,</span> <span class="s1">'v0.9.x'</span><span class="p">,</span> <span class="s1">'v1.10.0'</span><span class="p">)</span>
 
-<div class="viewcode-block" id="V109.convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.convert">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="V109.convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V109</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_refs</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_meta_data</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">arrange_node_data</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V109.update_refs"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.update_refs">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_refs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109.update_refs">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.update_refs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_refs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ref_dicts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'references'</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">ref_dicts</span><span class="p">:</span>
             <span class="k">return</span>
@@ -385,7 +441,10 @@
         <span class="k">if</span> <span class="n">meta_data</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'meta_data'</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta_data</span></div>
 
-<div class="viewcode-block" id="V109.update_meta_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.update_meta_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">update_meta_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109.update_meta_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.update_meta_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_meta_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">meta_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'meta_data'</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">meta_data</span><span class="p">:</span>
             <span class="k">return</span>
@@ -396,7 +455,10 @@
             <span class="n">collapse</span> <span class="o">=</span> <span class="n">meta_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'collapse_data'</span><span class="p">)</span>
             <span class="n">meta_data</span><span class="p">[</span><span class="s1">'collapse'</span><span class="p">]</span> <span class="o">=</span> <span class="n">collapse</span></div>
 
-<div class="viewcode-block" id="V109.arrange_node_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.arrange_node_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109.arrange_node_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.arrange_node_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">unsorted_paths</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
@@ -434,7 +496,10 @@
             <span class="n">new_nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">][</span><span class="n">path</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_nodes</span></div>
 
-<div class="viewcode-block" id="V109.deep_order_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.deep_order_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109.deep_order_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.deep_order_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Recursively orders the ordered dicts"""</span>
         <span class="c1"># order keys</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'version'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'comment'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">,</span> <span class="s1">'mute'</span><span class="p">,</span>
@@ -455,10 +520,14 @@
                     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V109.is_ancestor"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.is_ancestor">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V109.is_ancestor">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V109.is_ancestor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
         <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="n">ancestor_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span></div>
+
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
@@ -467,14 +536,19 @@
         <span class="k">return</span> <span class="n">path</span></div>
 
 
-<div class="viewcode-block" id="V114"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">V114</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V114">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">V114</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Converts from v1.x.x to 'v1.15.0'</span>
 <span class="sd">        :param file_data: Dict of save data.</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V114</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">file_data</span><span class="p">,</span> <span class="s1">'v0.14.x'</span><span class="p">,</span> <span class="s1">'v1.15.0'</span><span class="p">)</span>
 
-<div class="viewcode-block" id="V114.convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.convert">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="V114.convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V114</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'version'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1.15'</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'mute'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
@@ -486,7 +560,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">arrange_node_data</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V114.arrange_node_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.arrange_node_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V114.arrange_node_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.arrange_node_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrange_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">unsorted_paths</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
@@ -524,7 +601,10 @@
             <span class="n">new_nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">][</span><span class="n">path</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'nodes'</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_nodes</span></div>
 
-<div class="viewcode-block" id="V114.deep_order_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.deep_order_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V114.deep_order_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.deep_order_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deep_order_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Recursively orders the ordered dicts"""</span>
         <span class="c1"># order keys</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'version'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'comment'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">,</span> <span class="s1">'mute'</span><span class="p">,</span>
@@ -545,10 +625,14 @@
                     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">deep_order_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V114.is_ancestor"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.is_ancestor">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V114.is_ancestor">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V114.is_ancestor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ancestor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">ancestor_path</span><span class="p">):</span>
         <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="n">ancestor_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_path_terminator</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ancestor_path</span><span class="p">)</span></div>
+
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_path_terminator</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
@@ -557,19 +641,27 @@
         <span class="k">return</span> <span class="n">path</span></div>
 
 
-<div class="viewcode-block" id="V115"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">V115</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V115">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">V115</span><span class="p">(</span><span class="n">LegacyFileConverter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Converts from 1.15 to 1.16</span>
 <span class="sd">        :param file_data: Dict of save data.</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V115</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">file_data</span><span class="p">,</span> <span class="s1">'0.15'</span><span class="p">,</span> <span class="s1">'1.16'</span><span class="p">)</span>
 
-<div class="viewcode-block" id="V115.convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.convert">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="viewcode-block" id="V115.convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">V115</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">[</span><span class="s1">'version'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1.16'</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">file_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order_save_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file_data</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="V115.order_save_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_save_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">order_save_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_dict</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V115.order_save_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_save_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">order_save_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_dict</span><span class="p">):</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'version'</span><span class="p">,</span> <span class="s1">'alias'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">,</span> <span class="s1">'mute'</span><span class="p">,</span> <span class="s1">'solo'</span><span class="p">,</span>
                       <span class="s1">'references'</span><span class="p">,</span> <span class="s1">'comp_overrides'</span><span class="p">,</span> <span class="s1">'meta_data'</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">,</span>
                       <span class="s1">'real_path'</span><span class="p">)</span>
@@ -596,7 +688,10 @@
             <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">file_dict</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">result</span></div>
 
-<div class="viewcode-block" id="V115.order_nodes_dict"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_nodes_dict">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">order_nodes_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes_dict</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V115.order_nodes_dict">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_nodes_dict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">order_nodes_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes_dict</span><span class="p">):</span>
         <span class="n">unsorted</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">nodes_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="n">out_nodes</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="n">sorted_paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">unsorted</span><span class="p">)</span>
@@ -604,7 +699,10 @@
             <span class="n">out_nodes</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order_node_data</span><span class="p">(</span><span class="n">nodes_dict</span><span class="p">[</span><span class="n">path</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">out_nodes</span></div>
 
-<div class="viewcode-block" id="V115.order_node_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_node_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">order_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_data</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V115.order_node_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_node_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">order_node_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_data</span><span class="p">):</span>
         <span class="n">out_node</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'start_point'</span><span class="p">,</span> <span class="s1">'instance'</span><span class="p">,</span> <span class="s1">'execute_in'</span><span class="p">,</span> <span class="s1">'child_order'</span><span class="p">,</span>
                       <span class="s1">'enabled'</span><span class="p">,</span> <span class="s1">'comment'</span><span class="p">,</span> <span class="s1">'attrs'</span><span class="p">,</span> <span class="s1">'code'</span><span class="p">)</span>
@@ -625,7 +723,10 @@
                 <span class="n">out_node</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">node_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">out_node</span></div>
 
-<div class="viewcode-block" id="V115.order_meta_data"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_meta_data">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">order_meta_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta_data</span><span class="p">):</span>
+
+<div class="viewcode-block" id="V115.order_meta_data">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.V115.order_meta_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">order_meta_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">meta_data</span><span class="p">):</span>
         <span class="n">keys_order</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'aliases'</span><span class="p">,</span> <span class="s1">'colors'</span><span class="p">,</span> <span class="s1">'positions'</span><span class="p">,</span> <span class="s1">'collapse'</span><span class="p">)</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
         <span class="n">data_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">meta_data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
@@ -638,7 +739,9 @@
         <span class="c1"># leftovers</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data_keys</span><span class="p">:</span>
             <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">result</span></div></div>
+        <span class="k">return</span> <span class="n">result</span></div>
+</div>
+
 
 
 <span class="n">FILE_VERSIONS</span> <span class="o">=</span> <span class="p">{</span>
@@ -649,11 +752,13 @@
 <span class="p">}</span>
 
 
-<div class="viewcode-block" id="cli_file_convert"><a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.cli_file_convert">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">cli_file_convert</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="viewcode-block" id="cli_file_convert">
+<a class="viewcode-back" href="../../nxt.legacy.html#nxt.legacy.cli_file_convert">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cli_file_convert</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Simple logic for converting files from the CLI"""</span>
     <span class="n">file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Trying to convert: "</span> <span class="o">+</span> <span class="n">file_path</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">json_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">object_hook</span><span class="o">=</span><span class="n">clean_json</span><span class="o">.</span><span class="n">_byteify</span><span class="p">)</span>
         <span class="n">old_file_data</span> <span class="o">=</span> <span class="n">clean_json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">json_data</span><span class="p">)</span>
     <span class="n">file_data</span> <span class="o">=</span> <span class="n">FileConverter</span><span class="o">.</span><span class="n">get_converted_data</span><span class="p">(</span><span class="n">old_file_data</span><span class="p">)</span>
@@ -666,10 +771,11 @@
     <span class="n">out_file_name</span> <span class="o">=</span> <span class="n">out_file_name</span> <span class="o">+</span> <span class="n">ending</span> <span class="o">+</span> <span class="n">ext</span>
     <span class="n">out_file_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
     <span class="n">out_file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_file_dir</span><span class="p">,</span> <span class="n">out_file_name</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_file_path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_file_path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_file</span><span class="p">:</span>
         <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">file_data</span><span class="p">,</span> <span class="n">out_file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                   <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span> <span class="s1">': '</span><span class="p">))</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Successfully saved "'</span> <span class="o">+</span> <span class="n">out_file_path</span> <span class="o">+</span> <span class="s1">'"'</span><span class="p">)</span></div>
+
 </pre></div>
 
            </div>

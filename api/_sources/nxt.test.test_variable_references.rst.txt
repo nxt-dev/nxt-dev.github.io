@@ -1,0 +1,7 @@
+nxt.test.test\_variable\_references module
+==========================================
+
+.. automodule:: nxt.test.test_variable_references
+   :members:
+   :show-inheritance:
+   :undoc-members:
