@@ -59,6 +59,10 @@ Python 3.11 to 3.13 environment.
   inside them, in the Modern and Host application looks: three faint dots
   in the middle of a wider handle that is easier to grab, which fills
   softly under the mouse.
+- **Show the AI Assistant a picture.** Paste or drop one into the message
+  box, or use **Picture**, to send a screenshot of a graph, an error or a
+  rig with your message. They show in the chat, and stay with it. See
+  [AI Assistant](editor.md#ai-assistant).
 - **AI Assistant settings** open one provider at a time: each is a section
   whose header says how it is set up, the provider asked first starts open,
   and the list scrolls so everything can be reached on a small screen. See
@@ -66,6 +70,19 @@ Python 3.11 to 3.13 environment.
 
 ### The graph
 
+- **Isolate Selected** (`I`, or right click a node) shows only the
+  selected nodes, the nodes under them and the parents they are in, and
+  hides the rest of the graph until you choose it again. Only what the
+  graph shows changes: no layer is hidden and the graph runs the same. See
+  [Moving around](editor.md#moving-around).
+- **Meta Data mode** edits node positions, collapse states and backdrops
+  on the target layer instead of the top layer. Turn it on with the tag
+  button after Raw, Resolved and Cached, the View menu or a layer's menu.
+  The graph, Layer Manager and Outliner are outlined and a pill names the
+  mode. `Del` then takes the selected nodes' meta data off the target
+  layer and leaves the nodes, and a layer's **Meta Data** menu removes the
+  selection's or all of its meta data. See
+  [Meta Data mode](editor.md#meta-data-mode).
 - **The graph has no edge.** Pan, frame and go to nodes as far out as you
   like; the canvas grows as you go.
 - **Renaming an attribute renames the tokens that use it**, and
@@ -107,6 +124,10 @@ Python 3.11 to 3.13 environment.
 
 ### Layers and files
 
+- **Stripes never hide text.** A layer with unsaved changes is striped in
+  the Layer Manager in shades of its own color, no longer with the panel
+  showing through, so its name reads on bright layers too. Its stripes
+  look the same on its swatch and its row, target or not.
 - **Layer toggles are icons** with tooltips: display layer, mute, solo,
   lock and the new eye. See [Layer toggles](editor.md#layer-toggles).
 - **Hide a layer in the graph** with the eye, or **Hide In Graph** on its
@@ -134,6 +155,8 @@ Python 3.11 to 3.13 environment.
 
 ### Outliner, Build View and Property Editor
 
+- The Property Editor's text no longer moves under the mouse, and a type's
+  dot is never under its name.
 - **Drag rows in the Outliner** to parent their nodes. See
   [Outliner](editor.md#outliner).
 - In the **Build View**, a selected node's name stays readable when its
@@ -152,6 +175,9 @@ Python 3.11 to 3.13 environment.
 
 ### Code Editor and completion
 
+- **Edit > Preferences opens while you type in the Code Editor.** Typing
+  there still never sets off the graph's hotkeys, such as `Q`, `W` and
+  `E` or `Ctrl+S`, but their menu entries are no longer greyed out.
 - **Fold** indented blocks from the gutter or with `Ctrl+Shift+[` and
   `Ctrl+Shift+]`. See [Folding](editor.md#folding).
 - **Drop files** into the code to write a `${contents::}` token for them.
@@ -172,6 +198,10 @@ Python 3.11 to 3.13 environment.
 
 ### Hosts
 
+- **The Property Editor and the Code Editor are dark in Maya's look**, as
+  in the classic look: they sit on Maya's darker field grey, so layer
+  colors look as they do on the nodes and code reads clearly, and the code
+  editor's current line is a shade darker than the code, not black.
 - `NXT_NO_MENU=1` leaves nxt's own menu out of Maya, Blender and Unreal.
   See [Leaving the nxt menu out](install.md#leaving-the-nxt-menu-out).
 - The Maya module ships jedi, so Python Analysis works from the zip.

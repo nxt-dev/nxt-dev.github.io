@@ -58,6 +58,8 @@ Preferences finds a hotkey by its name or its keys.
 | Raw View      | Displays raw editor values for this tab. | Toggle editor view   |    Q     |
 | Resolved View |  Displays resolved values for this tab.  | Toggle resolved view |    W     |
 | Cached View   |   Displays cached values for this tab.   | Toggle cached view   |    E     |
+| Meta Data Mode | While on, moving nodes and collapsing or expanding them is written to the target layer's meta data, rather than the top layer's, and the Layer Manager underlines the layers with meta data for the selected nodes. Remove Meta Data from Target Layer, on the node menu, takes it off. Each tab has its own. | Move, collapse and expand nodes on the target layer | |
+| Remove Meta Data from Target Layer | Takes the selected nodes' positions and collapse states off the target layer, so the graph shows the next strongest layer's. | | |
 
 !!! note "Typing in a list finds rows"
     Q, W and E work from anywhere in the window, except while you are
@@ -73,6 +75,7 @@ Preferences finds a hotkey by its name or its keys.
 | Display Node Tooltips       |                                                       | Display Node Tooltips            |             |
 | Frame All                   |         Frames all nodes so they are visible.         | Frame all nodes                  |      A      |
 | Frame Selection             |               Frames the selected node.               | Frame selected node              |      F      |
+| Isolate Selected            | Shows only the selected nodes in this graph, with the nodes under them and the parents they are in, and hides the rest until it is chosen again. Only what the graph shows changes: nothing is hidden on a layer, run differently or saved. | Show only the selected nodes and their hierarchy, or everything again | I |
 | Add Bookmark...             | Save the part of the graph in view under a name, to go back to from the Bookmarks menu. Saved with the graph. | Bookmark this view of the graph | Ctrl+B |
 | Go to Bookmark 1            | Show the part of the graph saved as the graph's bookmark number 1. | Go to Bookmark 1 | Ctrl+1 |
 | Go to Bookmark 2            | Show the part of the graph saved as the graph's bookmark number 2. | Go to Bookmark 2 | Ctrl+2 |
