@@ -1,20 +1,22 @@
 # What's New
 
-This page summarises what is new in the next release, which is in review
-now, and in **nxt_editor 4.8**, **nxt_editor 4.7**, **nxt_editor 4.6**,
-**nxt_editor 4.5**, **nxt_editor 4.4** and **nxt_core 0.21**. Each item
-links to the part of the docs that explains it in full.
+This page summarises what is new in **nxt_editor 4.14** with
+**nxt_core 0.23**, and in **nxt_editor 4.8**, **nxt_editor 4.7**,
+**nxt_editor 4.6**, **nxt_editor 4.5**, **nxt_editor 4.4** and
+**nxt_core 0.21**. Each item links to the part of the docs that explains
+it in full.
 
-## Unreleased
+## nxt_editor 4.14.0
 
-These are in review for the next release, starting with
-[nxt_editor#323](https://github.com/nxt-dev/nxt_editor/pull/323) and
-[nxt#133](https://github.com/nxt-dev/nxt/pull/133), and the pull requests
-merged after them. To try them now, in a Python 3.11 to 3.13 environment:
+With **nxt_core 0.23.0**. Update with `pip install -U nxt-editor`, in a
+Python 3.11 to 3.13 environment.
 
-```
-pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.com/nxt-dev/nxt_editor.git@next"
-```
+- **A faster comp engine.** Graphs are composited by a compiled module, two
+  to three times faster on big graphs, with exactly the same result. It is
+  on by default for Windows, macOS and Linux, standalone and in Maya,
+  Unreal and Blender, and `nxt --version` says whether it is in use. Where
+  it can't be used, nxt composites the usual way, with the same result.
+  See [The faster comp engine](install.md#the-faster-comp-engine).
 
 ### Preferences, hotkeys and looks
 
@@ -37,9 +39,30 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 - **Three looks to choose from**, in **Edit > Preferences > Panels >
   Look**: Modern, Classic (how the editor looked before) and Host
   application, which looks like Maya, Blender or Unreal when the editor
-  runs in them, and a **Stylesheet** of your own to lay over it. **Reopen Now** shows a new look
-  straight away, with the same graphs and no restart of the host. See
+  runs in them, and a **Stylesheet** of your own to lay over it. A look or
+  stylesheet shows the moment you choose it, in the editor that is open,
+  with its graphs, selection and undo history as they were. See
   [The editor's look](editor.md#the-editors-look).
+
+    ![Choosing a look in Preferences, and the editor taking it](media/whats_new/live_look.gif)
+
+- **Every preference shows the moment you change it**, and is saved
+  then. **Simple Drawing Below** and **Layer Indent** no longer wait for a
+  restart, **Frame Rate** shows and hides in graphs already open, and
+  **Animate Nodes** and the line style default reach every open graph.
+- **The Host application look reads well in Maya.** Panels such as the
+  Code Editor, Property Editor and Output Log are a step darker than
+  Maya's window instead of its light button grey, and text is light
+  enough to stand out from what it sits on. Tabs light up under the
+  mouse, without moving or changing size.
+- **Splitters show a grip instead of a line**, between docked panels and
+  inside them, in the Modern and Host application looks: three faint dots
+  in the middle of a wider handle that is easier to grab, which fills
+  softly under the mouse.
+- **Show the AI Assistant a picture.** Paste or drop one into the message
+  box, or use **Picture**, to send a screenshot of a graph, an error or a
+  rig with your message. They show in the chat, and stay with it. See
+  [AI Assistant](editor.md#ai-assistant).
 - **AI Assistant settings** open one provider at a time: each is a section
   whose header says how it is set up, the provider asked first starts open,
   and the list scrolls so everything can be reached on a small screen. See
@@ -47,6 +70,19 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### The graph
 
+- **Isolate Selected** (`I`, or right click a node) shows only the
+  selected nodes, the nodes under them and the parents they are in, and
+  hides the rest of the graph until you choose it again. Only what the
+  graph shows changes: no layer is hidden and the graph runs the same. See
+  [Moving around](editor.md#moving-around).
+- **Meta Data mode** edits node positions, collapse states and backdrops
+  on the target layer instead of the top layer. Turn it on with the tag
+  button after Raw, Resolved and Cached, the View menu or a layer's menu.
+  The graph, Layer Manager and Outliner are outlined and a pill names the
+  mode. `Del` then takes the selected nodes' meta data off the target
+  layer and leaves the nodes, and a layer's **Meta Data** menu removes the
+  selection's or all of its meta data. See
+  [Meta Data mode](editor.md#meta-data-mode).
 - **The graph has no edge.** Pan, frame and go to nodes as far out as you
   like; the canvas grows as you go.
 - **Renaming an attribute renames the tokens that use it**, and
@@ -88,6 +124,10 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Layers and files
 
+- **Stripes never hide text.** A layer with unsaved changes is striped in
+  the Layer Manager in shades of its own color, no longer with the panel
+  showing through, so its name reads on bright layers too. Its stripes
+  look the same on its swatch and its row, target or not.
 - **Layer toggles are icons** with tooltips: display layer, mute, solo,
   lock and the new eye. See [Layer toggles](editor.md#layer-toggles).
 - **Hide a layer in the graph** with the eye, or **Hide In Graph** on its
@@ -115,6 +155,8 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Outliner, Build View and Property Editor
 
+- The Property Editor's text no longer moves under the mouse, and a type's
+  dot is never under its name.
 - **Drag rows in the Outliner** to parent their nodes. See
   [Outliner](editor.md#outliner).
 - In the **Build View**, a selected node's name stays readable when its
@@ -133,6 +175,9 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Code Editor and completion
 
+- **Edit > Preferences opens while you type in the Code Editor.** Typing
+  there still never sets off the graph's hotkeys, such as `Q`, `W` and
+  `E` or `Ctrl+S`, but their menu entries are no longer greyed out.
 - **Fold** indented blocks from the gutter or with `Ctrl+Shift+[` and
   `Ctrl+Shift+]`. See [Folding](editor.md#folding).
 - **Drop files** into the code to write a `${contents::}` token for them.
@@ -153,6 +198,10 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Hosts
 
+- **The Property Editor and the Code Editor are dark in Maya's look**, as
+  in the classic look: they sit on Maya's darker field grey, so layer
+  colors look as they do on the nodes and code reads clearly, and the code
+  editor's current line is a shade darker than the code, not black.
 - `NXT_NO_MENU=1` leaves nxt's own menu out of Maya, Blender and Unreal.
   See [Leaving the nxt menu out](install.md#leaving-the-nxt-menu-out).
 - The Maya module ships jedi, so Python Analysis works from the zip.
@@ -167,6 +216,32 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 
 ### Fixes and speed
 
+- **Execute Graph**'s play button is green all the time, as Stop is red,
+  in the toolbar and in the Build View and in every look. They stay green
+  and red, only fainter, when there is nothing for them to do.
+- **Open Recent**, **Reference Builtin Graph** and the output log's
+  **Filter Log** menu look like the editor's other menus inside a host.
+- In the Host application look in Maya, the Outliner's rows sit on one
+  even dark background.
+- A menu torn off is a small window again, with a title bar to drag it by
+  and a close button, standalone on Windows.
+- Ctrl and the mouse wheel size the Output Log's text, as they do the code
+  editor's.
+- The editor opens and changes look seconds sooner: a new window that took
+  about 8 seconds opens in about 3.
+- The Property Editor reads more easily: attribute text is exactly its
+  layer's color, the fields above the attributes show their layer the same
+  way or as a chip, grid
+  lines and layer chips show in every look, and read only code's stripes
+  are faint enough to read the code through.
+- Every icon is sharp at any size, on a high DPI screen, in a host that
+  scales its interface and as the font size grows: toolbar, Build View and
+  panel buttons, checkboxes, radio buttons and arrows.
+- Referencing a graph leaves its files as they are; they were written
+  again, and showed as changed in version control and in the editor.
+- Ctrl+C in the terminal closes `nxt ui` as its close button does.
+- The Build View and History View line up with the other panels, and a
+  preference's Reset is an icon.
 - **Save** saves the graph you are looking at, not a layer right clicked
   earlier.
 - A big value stored by a build no longer stalls the editor afterwards,
@@ -183,8 +258,12 @@ pip install "git+https://github.com/nxt-dev/nxt.git@next" "git+https://github.co
 - The Environment Variables page shows its Name and List column titles
   whole in an empty table, and a long file path no longer makes it wide.
 
-### nxt_core
+### nxt_core 0.23.0
 
+- **nxt-core supports Python 3.10 to 3.13**, and nxt-editor 3.11 to 3.13.
+- The faster comp engine above, carried in the PyPI package for Windows
+  (x86_64), macOS (Intel and Apple silicon) and Linux (x86_64 and ARM64).
+  `nxt --version` ends with `Comp native`, or `Comp python` and the reason.
 - Graphs and the files they read are **UTF-8**, so they open in any
   language on any system. Older files that are not UTF-8 still open.
 - An **instance path that loops** back to the node or its ancestors is
