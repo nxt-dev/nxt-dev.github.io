@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.debugger &mdash; NXT  documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../nxt.html">nxt</a></li>
+      <li class="breadcrumb-item active">nxt.debugger</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.debugger</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Line breakpoints: a node's code stops at a line when it runs, for its</span>
+<span class="sd">values to be looked at, and then carries on, steps a line, or stops.</span>
+
+<span class="sd">Only graph code is followed: the code of the nodes, and the functions it</span>
+<span class="sd">defines, wherever they are called from. Nothing else is traced, and nothing</span>
+<span class="sd">at all unless there is a line breakpoint, or a step to make, see</span>
+<span class="sd">LineDebugger.wanted.</span>
+
+<span class="sd">What stopping looks like is left to whoever made the debugger: it is given</span>
+<span class="sd">a function, pause, that is called on the thread the node runs on with a</span>
+<span class="sd">Paused, and returns what to do next, one of COMMANDS. The editor</span>
+<span class="sd">waits there for a button to be pressed, see nxt_editor.stage_model.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">bisect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">CONTINUE</span> <span class="o">=</span> <span class="s1">'continue'</span>
+<span class="n">STEP</span> <span class="o">=</span> <span class="s1">'step'</span>
+<span class="n">STEP_INTO</span> <span class="o">=</span> <span class="s1">'step into'</span>
+<span class="n">STEP_OUT</span> <span class="o">=</span> <span class="s1">'step out'</span>
+<span class="n">STOP</span> <span class="o">=</span> <span class="s1">'stop'</span>
+<span class="n">COMMANDS</span> <span class="o">=</span> <span class="p">(</span><span class="n">CONTINUE</span><span class="p">,</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">STEP_INTO</span><span class="p">,</span> <span class="n">STEP_OUT</span><span class="p">,</span> <span class="n">STOP</span><span class="p">)</span>
+<span class="c1"># What comes after a node a step left, see LineDebugger.take_after_node:</span>
+<span class="c1"># wait before the next node.</span>
+<span class="n">WAIT</span> <span class="o">=</span> <span class="s1">'wait'</span>
+<span class="c1"># How code running is traced, see LineDebugger.watch_running.</span>
+<span class="n">_THIS_THREAD</span> <span class="o">=</span> <span class="s1">'this thread'</span>
+<span class="n">_ALL_THREADS</span> <span class="o">=</span> <span class="s1">'all threads'</span>
+
+<span class="c1"># What every node's code is given to run with, see</span>
+<span class="c1"># nxt.stage.Stage.setup_runtime_layer. Not worth listing as a variable.</span>
+<span class="n">RUNTIME_NAMES</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'__stage__'</span><span class="p">,</span> <span class="s1">'nxt_path'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="s1">'types'</span><span class="p">,</span> <span class="s1">'execute'</span><span class="p">,</span>
+                 <span class="s1">'ExitNode'</span><span class="p">,</span> <span class="s1">'ExitGraph'</span><span class="p">,</span> <span class="s1">'__builtins__'</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Stopped"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.Stopped">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Stopped</span><span class="p">(</span><span class="ne">BaseException</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The build was stopped at a line, see LineDebugger.</span>
+
+<span class="sd">    Not an Exception, so the node's own ``except Exception`` does not catch</span>
+<span class="sd">    it and carry on. nxt.stage.run makes it an ExitGraph once out of the</span>
+<span class="sd">    node's code.</span>
+<span class="sd">    """</span></div>
+
+
+<div class="viewcode-block" id="Paused"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.Paused">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Paused</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Where a node's code has stopped: its node, its line as the code</span>
+<span class="sd">    editor counts them, and the frame, for its values.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">frame</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">node_path</span> <span class="o">=</span> <span class="n">node_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line</span> <span class="o">=</span> <span class="n">line</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span>
+
+<div class="viewcode-block" id="Paused.variables"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.Paused.variables">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">variables</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The names the code can see here, by where they come from:</span>
+<span class="sd">        the function's own when stopped in one, and the graph's.</span>
+
+<span class="sd">        :return: [(section, {name: value})]</span>
+<span class="sd">        :rtype: list</span>
+<span class="sd">        """</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame</span>
+        <span class="n">graph</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_globals</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">RUNTIME_NAMES</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">graph</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_name</span> <span class="o">==</span> <span class="s1">'&lt;module&gt;'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[(</span><span class="s1">'Graph'</span><span class="p">,</span> <span class="n">graph</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="s1">'Locals'</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">f_locals</span><span class="p">)),</span> <span class="p">(</span><span class="s1">'Graph'</span><span class="p">,</span> <span class="n">graph</span><span class="p">)]</span></div>
+
+<div class="viewcode-block" id="Paused.evaluate"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.Paused.evaluate">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The value of expression where the code has stopped.</span>
+
+<span class="sd">        :raises Exception: whatever evaluating it raises</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="o">.</span><span class="n">f_globals</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame</span><span class="o">.</span><span class="n">f_locals</span><span class="p">)</span></div></div>
+
+
+<div class="viewcode-block" id="LineDebugger"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">LineDebugger</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Stops a node's code at its line breakpoints, and steps through it.</span>
+
+<span class="sd">    STEP goes to the next line, running a call whole. STEP_INTO goes into a</span>
+<span class="sd">    call of a function the graph made, and STEP_OUT runs the rest of the</span>
+<span class="sd">    function, or node, it is in. A step that goes past a node's last line,</span>
+<span class="sd">    or out of its own code, waits before the next node, which runs whole</span>
+<span class="sd">    unless it has a breakpoint, see take_after_node.</span>
+
+<span class="sd">    :param pause: called with a Paused where the code stops, on the thread</span>
+<span class="sd">        the code runs on, and returns one of COMMANDS</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pause</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pause</span> <span class="o">=</span> <span class="n">pause</span>
+        <span class="c1"># {node path: set of lines}, lines counted from 1 as the code editor</span>
+        <span class="c1"># shows the node's own code.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_breaks</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># {node path: sorted lines of its own code that have something to</span>
+        <span class="c1"># run}, see code_compiled, and where its breakpoints stop, see</span>
+        <span class="c1"># _stop_lines.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">code_lines</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stop_lines</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># Runs go through the breakpoints while True, which are kept.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ignore</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># For each node path, the first line of the compiled code each of</span>
+        <span class="c1"># its own lines became, see nxt.stage.Stage.get_node_code.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">starts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_warned</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># While graph code runs, the thread running it and how it is</span>
+        <span class="c1"># traced, see tracing and watch_running.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stop_stepping</span><span class="p">()</span>
+
+<div class="viewcode-block" id="LineDebugger.stop_stepping"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.stop_stepping">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">stop_stepping</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Forget any step, so the code runs to the next breakpoint."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Stop at the next line of this frame, see _trace_line.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Stop at the next line of any graph code.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_step_any</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Stop at the next line after this frame returns.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_out_of</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1"># Set when a step left a node, see take_after_node.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_after_node</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stepping</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Whether a step is under way, to stop at the next line it is</span>
+<span class="sd">        for."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span>
+
+<div class="viewcode-block" id="LineDebugger.step_into_next"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.step_into_next">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">step_into_next</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Stop at the first line of graph code that runs next, the next</span>
+<span class="sd">        node's when the build waits between nodes."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stop_stepping</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_step_any</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+<div class="viewcode-block" id="LineDebugger.wanted"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.wanted">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">wanted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Whether code has to be traced to stop where asked."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ignore</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">breaks</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
+<div class="viewcode-block" id="LineDebugger.take_after_node"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.take_after_node">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">take_after_node</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Once after a step left a node, past its last line or out of its</span>
+<span class="sd">        own code, WAIT, for the build to wait before the next node and step</span>
+<span class="sd">        a node at a time again, or None.</span>
+<span class="sd">        """</span>
+        <span class="n">after</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_after_node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_after_node</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">after</span></div>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">breaks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_breaks</span>
+
+    <span class="nd">@breaks</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">breaks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">breaks</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_breaks</span> <span class="o">=</span> <span class="n">breaks</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stop_lines</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="LineDebugger.code_compiled"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.code_compiled">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">code_compiled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">starts</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">skipped</span><span class="o">=</span><span class="p">()):</span>
+<span class="w">        </span><span class="sd">"""The node's code was compiled to run, see self.starts.</span>
+
+<span class="sd">        :param code: the compiled code, for which lines have something to</span>
+<span class="sd">            run, see stop_lines</span>
+<span class="sd">        :param skipped: the lines with a line skip point, see</span>
+<span class="sd">            nxt.line_skips, where a breakpoint does not stop</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">starts</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">skipped</span> <span class="ow">or</span> <span class="p">())</span>
+        <span class="k">if</span> <span class="n">code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">code_lines</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+                <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">own_line</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+                 <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">_run_lines</span><span class="p">(</span><span class="n">code</span><span class="p">)})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stop_lines</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="LineDebugger.stop_lines"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.stop_lines">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">stop_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The lines of the node's code its breakpoints stop at. A</span>
+<span class="sd">        breakpoint on a line with nothing to run, a blank line, a comment,</span>
+<span class="sd">        stops at the next line that has. One on a skipped line does not</span>
+<span class="sd">        stop, the skip comes first.</span>
+
+<span class="sd">        :rtype: frozenset</span>
+<span class="sd">        """</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stop_lines</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
+        <span class="n">skipped</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="p">())</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_breaks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="p">())</span>
+                  <span class="k">if</span> <span class="n">line</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">skipped</span><span class="p">]</span>
+        <span class="n">code_lines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">code_lines</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">code_lines</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">wanted</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">:</span>
+                <span class="n">index</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_left</span><span class="p">(</span><span class="n">code_lines</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">code_lines</span><span class="p">):</span>
+                    <span class="n">found</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">code_lines</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stop_lines</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="n">found</span>
+        <span class="k">return</span> <span class="n">found</span></div>
+
+<div class="viewcode-block" id="LineDebugger.tracing"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.tracing">[docs]</a>    <span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tracing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Stop at breakpoints in graph code run in this. Code run in it</span>
+<span class="sd">        without them, as none were set when it started, is watched from</span>
+<span class="sd">        the moment one is, see watch_running."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">get_ident</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wanted</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_trace_here</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">yield</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">==</span> <span class="n">_THIS_THREAD</span><span class="p">:</span>
+                <span class="n">sys</span><span class="o">.</span><span class="n">settrace</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">==</span> <span class="n">_ALL_THREADS</span><span class="p">:</span>
+                <span class="n">threading</span><span class="o">.</span><span class="n">settrace_all_threads</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span><span class="p">:</span>
+                <span class="c1"># Stepped past the end: back to stepping nodes.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">stop_stepping</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_after_node</span> <span class="o">=</span> <span class="n">WAIT</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_trace_here</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Trace graph code on this thread, the one running it."""</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">gettrace</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Another debugger, an IDE's, already follows this code.</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_warned</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'Line breakpoints are off while another '</span>
+                               <span class="s1">'debugger is attached.'</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_warned</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">settrace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trace_call</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">=</span> <span class="n">_THIS_THREAD</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="LineDebugger.watch_running"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.watch_running">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">watch_running</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Breakpoints were set while graph code runs that is not watched,</span>
+<span class="sd">        as there were none when it started: watch it from its next line.</span>
+
+<span class="sd">        From the thread running it, as in a host, where a click is only</span>
+<span class="sd">        seen while the code lets the UI update, this is always possible.</span>
+<span class="sd">        From another, the editor's while a node runs on a thread of its</span>
+<span class="sd">        own, only from Python 3.12.</span>
+
+<span class="sd">        :return: False when the code goes on unwatched until it next runs</span>
+<span class="sd">        :rtype: bool</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_running</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">wanted</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">threading</span><span class="o">.</span><span class="n">get_ident</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_thread</span><span class="p">:</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">_getframe</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_here</span><span class="p">():</span>
+                <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">settrace_all</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">threading</span><span class="p">,</span> <span class="s1">'settrace_all_threads'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">_current_frames</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_thread</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">settrace_all</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="n">settrace_all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trace_call</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_traced</span> <span class="o">=</span> <span class="n">_ALL_THREADS</span>
+        <span class="c1"># The frames already running are only traced when told to be.</span>
+        <span class="k">while</span> <span class="n">frame</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_filename</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">starts</span><span class="p">:</span>
+                <span class="n">frame</span><span class="o">.</span><span class="n">f_trace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_line</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_back</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+<div class="viewcode-block" id="LineDebugger.own_line"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.LineDebugger.own_line">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">own_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">compiled_line</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The line of the node's own code a line of its compiled code came</span>
+<span class="sd">        from. The compiled code has a blank line first."""</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">starts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">starts</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">compiled_line</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">bisect</span><span class="o">.</span><span class="n">bisect_right</span><span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">compiled_line</span> <span class="o">-</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_trace_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">arg</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_filename</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">starts</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_line</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_trace_line</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">arg</span><span class="p">):</span>
+        <span class="n">node_path</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_filename</span>
+        <span class="k">if</span> <span class="n">event</span> <span class="o">==</span> <span class="s1">'line'</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">own_line</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_lineno</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stops_at</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_stop</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">event</span> <span class="o">==</span> <span class="s1">'return'</span> <span class="ow">and</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span><span class="p">,</span>
+                                             <span class="bp">self</span><span class="o">.</span><span class="n">_out_of</span><span class="p">):</span>
+            <span class="c1"># Out of where it was stepping: on at the next line of what</span>
+            <span class="c1"># called it, if that is graph code too.</span>
+            <span class="n">stepped_out</span> <span class="o">=</span> <span class="n">frame</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_of</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_out_of</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="n">caller</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">f_back</span>
+            <span class="k">if</span> <span class="n">caller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">caller</span><span class="o">.</span><span class="n">f_code</span><span class="o">.</span><span class="n">co_filename</span> <span class="ow">in</span> \
+                    <span class="bp">self</span><span class="o">.</span><span class="n">starts</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span> <span class="o">=</span> <span class="n">caller</span>
+                <span class="n">caller</span><span class="o">.</span><span class="n">f_trace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_line</span>
+            <span class="k">elif</span> <span class="n">stepped_out</span><span class="p">:</span>
+                <span class="c1"># Out of the node's own code: back to stepping nodes.</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">stop_stepping</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_after_node</span> <span class="o">=</span> <span class="n">WAIT</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_line</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_stops_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_any</span> <span class="ow">or</span> <span class="n">frame</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ignore</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_lines</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_stop</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="n">Paused</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">command</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pause</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">paused</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stop_stepping</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="n">STOP</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">Stopped</span><span class="p">(</span><span class="s1">'Stopped at line </span><span class="si">{}</span><span class="s1"> of </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">node_path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="n">CONTINUE</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_stepping</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="n">STEP</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_frame</span> <span class="o">=</span> <span class="n">frame</span>
+        <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="n">STEP_INTO</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_any</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="n">STEP_OUT</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_out_of</span> <span class="o">=</span> <span class="n">frame</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_lines</span><span class="p">(</span><span class="n">code</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Every line of compiled code, and of the functions and classes in it,</span>
+<span class="sd">    that has something to run: those a line event can be for."""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[</span><span class="n">code</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">dis</span><span class="o">.</span><span class="n">findlinestarts</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+                     <span class="k">if</span> <span class="n">line</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">const</span> <span class="k">for</span> <span class="n">const</span> <span class="ow">in</span> <span class="n">current</span><span class="o">.</span><span class="n">co_consts</span>
+                     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">const</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">CodeType</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
+<div class="viewcode-block" id="main_thread"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.main_thread">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">main_thread</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Whether this is the main thread, where a host's UI runs."""</span>
+    <span class="k">return</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span> <span class="ow">is</span> <span class="n">threading</span><span class="o">.</span><span class="n">main_thread</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="members"><a class="viewcode-back" href="../../nxt.debugger.html#nxt.debugger.members">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">members</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">500</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What is inside value, to look through while code is stopped: a</span>
+<span class="sd">    dict's items, a list's, tuple's or set's, or an object's own values,</span>
+<span class="sd">    the graph's values on a node without nxt's own.</span>
+
+<span class="sd">    :return: [(name, value)], no more than limit</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.build_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_user_attr</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">repr</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'[</span><span class="si">{}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">),</span> <span class="n">item</span><span class="p">)</span>
+                 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">set</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">)):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">''</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">repr</span><span class="p">)]</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">,</span>
+                            <span class="n">types</span><span class="o">.</span><span class="n">BuiltinFunctionType</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">MethodType</span><span class="p">)):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">own</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+            <span class="n">own</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">own</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                       <span class="k">if</span> <span class="n">is_user_attr</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span><span class="p">[:</span><span class="n">limit</span><span class="p">]</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

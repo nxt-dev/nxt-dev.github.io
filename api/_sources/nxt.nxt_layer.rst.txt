@@ -3,5 +3,5 @@ nxt.nxt\_layer module
 
 .. automodule:: nxt.nxt_layer
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

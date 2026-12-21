@@ -3,5 +3,5 @@ nxt.stage module
 
 .. automodule:: nxt.stage
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

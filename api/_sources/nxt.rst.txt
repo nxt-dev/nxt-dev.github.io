@@ -9,7 +9,6 @@ Subpackages
 
    nxt.plugins
    nxt.remote
-   nxt.test
 
 Submodules
 ----------
@@ -17,12 +16,15 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
+   nxt.build_state
    nxt.clean_json
    nxt.cli
    nxt.comp_plan
    nxt.constants
+   nxt.debugger
    nxt.env_files
    nxt.legacy
+   nxt.line_skips
    nxt.native
    nxt.nxt_io
    nxt.nxt_layer
@@ -40,5 +42,5 @@ Module contents
 
 .. automodule:: nxt
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

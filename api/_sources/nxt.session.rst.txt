@@ -3,5 +3,5 @@ nxt.session module
 
 .. automodule:: nxt.session
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

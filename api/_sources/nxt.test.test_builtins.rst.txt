@@ -1,7 +1,0 @@
-nxt.test.test\_builtins module
-==============================
-
-.. automodule:: nxt.test.test_builtins
-   :members:
-   :show-inheritance:
-   :undoc-members:

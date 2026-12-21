@@ -1,20 +1,19 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
+<html class="writer-html5" lang="en" >
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt.native &mdash; NXT  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
-
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
   
-      <script src="../../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -40,8 +39,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../nxt.html">nxt package</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
 </ul>
 
         </div>
@@ -94,13 +93,13 @@
 <span class="n">NO_NATIVE_ENV_VAR</span> <span class="o">=</span> <span class="s1">'NXT_NO_NATIVE'</span>
 <span class="n">MODULE_NAME</span> <span class="o">=</span> <span class="s1">'_nxt_native'</span>
 <span class="n">BIN_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)),</span> <span class="s1">'_bin'</span><span class="p">)</span>
+<span class="c1">#: The oldest Python the builds are made for, see the stable ABI above.</span>
+<span class="n">OLDEST_PYTHON</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="c1">#: Why the build for this OS did not load, or None, for nxt --version.</span>
 <span class="n">load_error</span> <span class="o">=</span> <span class="kc">None</span>
 
 
-<div class="viewcode-block" id="platform_tag">
-<a class="viewcode-back" href="../../nxt.native.html#nxt.native.platform_tag">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">platform_tag</span><span class="p">():</span>
+<div class="viewcode-block" id="platform_tag"><a class="viewcode-back" href="../../nxt.native.html#nxt.native.platform_tag">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">platform_tag</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""The _bin folder for this OS and processor, or None if nxt has no</span>
 <span class="sd">    build for it."""</span>
     <span class="n">machine</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">machine</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
@@ -120,10 +119,14 @@
     <span class="k">return</span> <span class="kc">None</span></div>
 
 
-
 <span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">():</span>
     <span class="k">global</span> <span class="n">load_error</span>
     <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">NO_NATIVE_ENV_VAR</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&lt;</span> <span class="n">OLDEST_PYTHON</span><span class="p">:</span>
+        <span class="c1"># An older Python can crash loading it, as Maya 2022's 3.7 does,</span>
+        <span class="c1"># rather than raise, so it is not tried.</span>
+        <span class="n">load_error</span> <span class="o">=</span> <span class="s1">'Built for Python </span><span class="si">{}</span><span class="s1">.</span><span class="si">{}</span><span class="s1"> and up'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">*</span><span class="n">OLDEST_PYTHON</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">tag</span> <span class="o">=</span> <span class="n">platform_tag</span><span class="p">()</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">tag</span><span class="p">:</span>
@@ -154,9 +157,7 @@
 <span class="n">PASS_THROUGH</span> <span class="o">=</span> <span class="p">(</span><span class="ne">KeyboardInterrupt</span><span class="p">,</span> <span class="ne">SystemExit</span><span class="p">,</span> <span class="ne">GeneratorExit</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="disable">
-<a class="viewcode-back" href="../../nxt.native.html#nxt.native.disable">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">disable</span><span class="p">(</span><span class="n">doing</span><span class="p">):</span>
+<div class="viewcode-block" id="disable"><a class="viewcode-back" href="../../nxt.native.html#nxt.native.disable">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">disable</span><span class="p">(</span><span class="n">doing</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Use the Python code from now on, the native module having failed</span>
 <span class="sd">    while doing what is named. Called from an except block; says why, once.</span>
 
@@ -169,7 +170,6 @@
     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'The native speedups failed </span><span class="si">%s</span><span class="s1">, so nxt uses its Python '</span>
                    <span class="s1">'code from now on, which gives the same result.'</span><span class="p">,</span> <span class="n">doing</span><span class="p">,</span>
                    <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
-
 </pre></div>
 
            </div>

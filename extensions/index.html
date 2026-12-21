@@ -252,6 +252,26 @@ Maya, and in a headless run.</p>
 <li><code>env.json</code> in the local config dir</li>
 <li>the files listed in the environment variable <code>NXT_ENV_FILES</code></li>
 </ol>
+<p>For one run, <code>nxt ui</code> and <code>nxt exec</code> take more:</p>
+<pre><code>nxt exec rig.nxt --env-file shot_env.json -e ASSET=hero
+</code></pre>
+<ul>
+<li><code>--env-file PATH</code> is read after all of the above, so it has the last word
+  among files. Unlike a file in <code>NXT_ENV_FILES</code>, one that is missing or
+  broken stops the run.</li>
+<li><code>-e NAME=value</code> sets a variable as if the shell had, so no file changes
+  it.</li>
+<li>Both can be given more than once. They are applied after plugins load, so
+  a plugin that reads a variable as it loads does not see them.</li>
+</ul>
+<p>A graph can also bring its own file. With <strong>Read the nxt_env.json beside a
+graph I open</strong> ticked on the Environment Variables page, or
+<code>NXT_GRAPH_ENV_FILE=1</code> set, opening a graph reads the first <code>nxt_env.json</code>
+in its folder or a folder above it, before its references load. It only
+sets variables nothing else has set, so the first graph opened has the say.
+It is off unless turned on, as a file beside a graph from anywhere could
+set <code>PYTHONPATH</code>. Only the graph you open brings one, not the layers it
+references or the sub-graphs it runs.</p>
 <p>A variable that is already set when nxt starts is left alone, so whatever
 launched nxt keeps the last word. <code>NXT_USER_DIR</code>, <code>NXT_SITE_DIR</code> and
 <code>NXT_ENV_FILES</code> decide which files are read, so they cannot be set from one:

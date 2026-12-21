@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.line_skips &mdash; NXT  documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../nxt.html">nxt</a></li>
+      <li class="breadcrumb-item active">nxt.line_skips</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.line_skips</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Line skip points: lines of a node's code left out when it runs.</span>
+
+<span class="sd">A skipped line leaves out the statement it is part of. A statement over</span>
+<span class="sd">several lines is left out whole, whichever of its lines is skipped. The line</span>
+<span class="sd">that opens a block, such as an ``if``, ``for``, ``with`` or ``def``, leaves</span>
+<span class="sd">out the whole block. The line of an ``else``, ``except`` or ``finally``</span>
+<span class="sd">leaves out what is under it. A blank line or a comment has nothing to leave</span>
+<span class="sd">out.</span>
+
+<span class="sd">The code is compiled from its syntax tree with the statements taken out, so</span>
+<span class="sd">every line keeps its number: errors and tracebacks still point at the line</span>
+<span class="sd">shown in the code editor.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
+
+<span class="c1"># Clause headers that are not statements of their own.</span>
+<span class="n">_CLAUSES</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'else'</span><span class="p">,</span> <span class="s1">'finally'</span><span class="p">,</span> <span class="s1">'except'</span><span class="p">)</span>
+<span class="c1"># Statement lists that may be left empty.</span>
+<span class="n">_MAY_BE_EMPTY</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'orelse'</span><span class="p">,)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bodies</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The statement lists of node, as (field name, list) pairs."""</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'body'</span><span class="p">,</span> <span class="s1">'orelse'</span><span class="p">,</span> <span class="s1">'finalbody'</span><span class="p">,</span> <span class="s1">'handlers'</span><span class="p">,</span> <span class="s1">'cases'</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_start</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The first line of node, counting its decorators."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">lineno</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">decorator</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s1">'decorator_list'</span><span class="p">,</span> <span class="p">()):</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">decorator</span><span class="o">.</span><span class="n">lineno</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_span</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s1">'lineno'</span><span class="p">):</span>
+        <span class="c1"># A match case keeps its line on its pattern.</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">pattern</span>
+        <span class="k">return</span> <span class="n">pattern</span><span class="o">.</span><span class="n">lineno</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end_lineno</span>
+    <span class="k">return</span> <span class="n">_start</span><span class="p">(</span><span class="n">node</span><span class="p">),</span> <span class="n">node</span><span class="o">.</span><span class="n">end_lineno</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_find</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The innermost node under parent holding line, with the list it is</span>
+<span class="sd">    in and that list's field name, or None.</span>
+
+<span class="sd">    :rtype: tuple(ast.AST, list, str) or None</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">items</span> <span class="ow">in</span> <span class="n">_bodies</span><span class="p">(</span><span class="n">parent</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+            <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">_span</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">first</span> <span class="o">&lt;=</span> <span class="n">line</span> <span class="o">&lt;=</span> <span class="n">last</span><span class="p">:</span>
+                <span class="n">inner</span> <span class="o">=</span> <span class="n">_find</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">inner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">inner</span>
+                <span class="k">return</span> <span class="n">item</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">field</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_clause_after</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The statement list of node that starts nearest after line: the one</span>
+<span class="sd">    an else, except or finally line at line opens."""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">items</span> <span class="ow">in</span> <span class="n">_bodies</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">_span</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">first</span> <span class="o">&gt;</span> <span class="n">line</span> <span class="ow">and</span> <span class="p">(</span><span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">first</span> <span class="o">&lt;</span> <span class="n">found</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_leave_out</span><span class="p">(</span><span class="n">source_lines</span><span class="p">,</span> <span class="n">tree</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Take the statement at line out of tree.</span>
+
+<span class="sd">    :return: True when something was left out</span>
+<span class="sd">    """</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">source_lines</span><span class="p">[</span><span class="n">line</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">source_lines</span><span class="p">)</span> <span class="k">else</span> <span class="s1">''</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'#'</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">_find</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">node</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">field</span> <span class="o">=</span> <span class="n">found</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">ExceptHandler</span><span class="p">,))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s1">'lineno'</span><span class="p">):</span>
+        <span class="c1"># An except or case line: what it runs is left out, it still</span>
+        <span class="c1"># catches or matches.</span>
+        <span class="k">if</span> <span class="n">line</span> <span class="o">&gt;=</span> <span class="n">_first_child_line</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_pass</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">first_child</span> <span class="o">=</span> <span class="n">_first_child_line</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">first_child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">line</span> <span class="o">&gt;=</span> <span class="n">first_child</span><span class="p">:</span>
+        <span class="c1"># Inside a block but on none of its statements: an else, finally</span>
+        <span class="c1"># line, or the part of a block header after its first statement.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_CLAUSES</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">clause</span> <span class="o">=</span> <span class="n">_clause_after</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">clause</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">items</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">clause_field</span> <span class="o">=</span> <span class="n">clause</span>
+        <span class="n">items</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">clause_field</span> <span class="ow">in</span> <span class="n">_MAY_BE_EMPTY</span> <span class="k">else</span> <span class="p">[</span><span class="n">_pass</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">owner</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">owner</span> <span class="ow">and</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_MAY_BE_EMPTY</span><span class="p">:</span>
+        <span class="n">owner</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_pass</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first_child_line</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">_span</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">items</span> <span class="ow">in</span> <span class="n">_bodies</span><span class="p">(</span><span class="n">node</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">if</span> <span class="n">lines</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pass</span><span class="p">(</span><span class="n">where</span><span class="p">):</span>
+    <span class="n">stmt</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">Pass</span><span class="p">()</span>
+    <span class="n">stmt</span><span class="o">.</span><span class="n">lineno</span> <span class="o">=</span> <span class="n">stmt</span><span class="o">.</span><span class="n">end_lineno</span> <span class="o">=</span> <span class="n">where</span><span class="o">.</span><span class="n">lineno</span>
+    <span class="n">stmt</span><span class="o">.</span><span class="n">col_offset</span> <span class="o">=</span> <span class="n">stmt</span><span class="o">.</span><span class="n">end_col_offset</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="s1">'col_offset'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">stmt</span>
+
+
+<div class="viewcode-block" id="carry"><a class="viewcode-back" href="../../nxt.line_skips.html#nxt.line_skips.carry">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">carry</span><span class="p">(</span><span class="n">old_lines</span><span class="p">,</span> <span class="n">new_lines</span><span class="p">,</span> <span class="n">lines</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Where lines of old_lines are in new_lines, after an edit: so a point</span>
+<span class="sd">    set on a line stays on it as lines are added or taken out above it.</span>
+
+<span class="sd">    A line changed in place keeps its point. A line taken out takes its</span>
+<span class="sd">    point with it. A line split in two, or joined, leaves it on the first.</span>
+
+<span class="sd">    :param old_lines: the code before, as a list of lines</span>
+<span class="sd">    :param new_lines: the code after</span>
+<span class="sd">    :param lines: line numbers in old_lines, counted from 1</span>
+<span class="sd">    :return: their numbers in new_lines, sorted</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+    <span class="n">wanted</span> <span class="o">=</span> <span class="p">{</span><span class="n">line</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">wanted</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">old_lines</span> <span class="o">==</span> <span class="n">new_lines</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">line</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">wanted</span> <span class="k">if</span> <span class="n">line</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_lines</span><span class="p">))</span>
+    <span class="n">carried</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">matcher</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">SequenceMatcher</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">old_lines</span><span class="p">,</span> <span class="n">new_lines</span><span class="p">,</span>
+                                      <span class="n">autojunk</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">i1</span><span class="p">,</span> <span class="n">i2</span><span class="p">,</span> <span class="n">j1</span><span class="p">,</span> <span class="n">j2</span> <span class="ow">in</span> <span class="n">matcher</span><span class="o">.</span><span class="n">get_opcodes</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'insert'</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">old</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i1</span><span class="p">,</span> <span class="n">i2</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">old</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'equal'</span><span class="p">:</span>
+                <span class="n">carried</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">j1</span> <span class="o">+</span> <span class="n">old</span> <span class="o">-</span> <span class="n">i1</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'replace'</span><span class="p">:</span>
+                <span class="c1"># Changed lines keep their points, in order, as far as</span>
+                <span class="c1"># there are new lines for them.</span>
+                <span class="n">carried</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">j1</span> <span class="o">+</span> <span class="n">old</span> <span class="o">-</span> <span class="n">i1</span><span class="p">,</span> <span class="n">j2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">line</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">carried</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="compile_skipping"><a class="viewcode-back" href="../../nxt.line_skips.html#nxt.line_skips.compile_skipping">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">compile_skipping</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compile source as compile(source, filename, 'exec') would, with the</span>
+<span class="sd">    statements on the given lines left out.</span>
+
+<span class="sd">    :param source: python code</span>
+<span class="sd">    :type source: str</span>
+<span class="sd">    :param lines: line numbers to skip, counted from 1 as compile does</span>
+<span class="sd">    :type lines: iterable</span>
+<span class="sd">    :param filename: the name tracebacks give the code</span>
+<span class="sd">    :type filename: str</span>
+<span class="sd">    :return: the code, and the lines that left something out</span>
+<span class="sd">    :rtype: tuple(code, list)</span>
+<span class="sd">    :raises SyntaxError: when source is not valid python</span>
+<span class="sd">    """</span>
+    <span class="n">tree</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="s1">'exec'</span><span class="p">)</span>
+    <span class="n">source_lines</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">skipped</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="c1"># From the bottom up, so a skipped line inside a skipped block is found</span>
+    <span class="c1"># before the block is taken out.</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">_leave_out</span><span class="p">(</span><span class="n">source_lines</span><span class="p">,</span> <span class="n">tree</span><span class="p">,</span> <span class="n">line</span><span class="p">):</span>
+            <span class="n">skipped</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tree</span><span class="o">.</span><span class="n">body</span><span class="p">:</span>
+        <span class="n">tree</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_pass</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">Pass</span><span class="p">(</span><span class="n">lineno</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="nb">compile</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="s1">'exec'</span><span class="p">),</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">skipped</span><span class="p">)</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

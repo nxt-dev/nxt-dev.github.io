@@ -3,5 +3,5 @@ nxt.plugin\_loader module
 
 .. automodule:: nxt.plugin_loader
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

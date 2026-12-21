@@ -3,5 +3,5 @@ nxt.constants module
 
 .. automodule:: nxt.constants
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

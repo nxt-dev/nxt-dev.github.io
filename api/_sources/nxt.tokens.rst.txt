@@ -3,5 +3,5 @@ nxt.tokens module
 
 .. automodule:: nxt.tokens
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

@@ -3,5 +3,5 @@ nxt.plugins.example module
 
 .. automodule:: nxt.plugins.example
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

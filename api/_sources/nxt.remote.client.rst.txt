@@ -3,5 +3,5 @@ nxt.remote.client module
 
 .. automodule:: nxt.remote.client
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

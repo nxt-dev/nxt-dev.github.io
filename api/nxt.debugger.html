@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.debugger module &mdash; NXT  documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="nxt.env_files module" href="nxt.env_files.html" />
+    <link rel="prev" title="nxt.constants module" href="nxt.constants.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">nxt</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="nxt.html">nxt package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nxt.html#subpackages">Subpackages</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="nxt.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="nxt.build_state.html">nxt.build_state module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.clean_json.html">nxt.clean_json module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.cli.html">nxt.cli module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.comp_plan.html">nxt.comp_plan module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.constants.html">nxt.constants module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">nxt.debugger module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.env_files.html">nxt.env_files module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.legacy.html">nxt.legacy module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.line_skips.html">nxt.line_skips module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.native.html">nxt.native module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_io.html">nxt.nxt_io module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_layer.html">nxt.nxt_layer module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_log.html">nxt.nxt_log module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_node.html">nxt.nxt_node module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.nxt_path.html">nxt.nxt_path module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.plugin_loader.html">nxt.plugin_loader module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.runtime.html">nxt.runtime module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.session.html">nxt.session module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.stage.html">nxt.stage module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="nxt.tokens.html">nxt.tokens module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="nxt.html#module-nxt">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">nxt</a></li>
+          <li class="breadcrumb-item"><a href="nxt.html">nxt package</a></li>
+      <li class="breadcrumb-item active">nxt.debugger module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/nxt.debugger.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-nxt.debugger">
+<span id="nxt-debugger-module"></span><h1>nxt.debugger module<a class="headerlink" href="#module-nxt.debugger" title="Permalink to this headline"></a></h1>
+<p>Line breakpoints: a node’s code stops at a line when it runs, for its
+values to be looked at, and then carries on, steps a line, or stops.</p>
+<p>Only graph code is followed: the code of the nodes, and the functions it
+defines, wherever they are called from. Nothing else is traced, and nothing
+at all unless there is a line breakpoint, or a step to make, see
+LineDebugger.wanted.</p>
+<p>What stopping looks like is left to whoever made the debugger: it is given
+a function, pause, that is called on the thread the node runs on with a
+Paused, and returns what to do next, one of COMMANDS. The editor
+waits there for a button to be pressed, see nxt_editor.stage_model.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="nxt.debugger.Stopped">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Stopped</span></span><a class="reference internal" href="_modules/nxt/debugger.html#Stopped"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.Stopped" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseException</span></code></p>
+<p>The build was stopped at a line, see LineDebugger.</p>
+<p>Not an Exception, so the node’s own <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">Exception</span></code> does not catch
+it and carry on. nxt.stage.run makes it an ExitGraph once out of the
+node’s code.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.debugger.Paused">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Paused</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#Paused"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.Paused" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Where a node’s code has stopped: its node, its line as the code
+editor counts them, and the frame, for its values.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.Paused.variables">
+<span class="sig-name descname"><span class="pre">variables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#Paused.variables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.Paused.variables" title="Permalink to this definition"></a></dt>
+<dd><p>The names the code can see here, by where they come from:
+the function’s own when stopped in one, and the graph’s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>[(section, {name: value})]</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.Paused.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#Paused.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.Paused.evaluate" title="Permalink to this definition"></a></dt>
+<dd><p>The value of expression where the code has stopped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises</dt>
+<dd class="field-odd"><p><strong>Exception</strong> – whatever evaluating it raises</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LineDebugger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pause</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Stops a node’s code at its line breakpoints, and steps through it.</p>
+<p>STEP goes to the next line, running a call whole. STEP_INTO goes into a
+call of a function the graph made, and STEP_OUT runs the rest of the
+function, or node, it is in. A step that goes past a node’s last line,
+or out of its own code, waits before the next node, which runs whole
+unless it has a breakpoint, see take_after_node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>pause</strong> – called with a Paused where the code stops, on the thread
+the code runs on, and returns one of COMMANDS</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.stop_stepping">
+<span class="sig-name descname"><span class="pre">stop_stepping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.stop_stepping"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.stop_stepping" title="Permalink to this definition"></a></dt>
+<dd><p>Forget any step, so the code runs to the next breakpoint.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.stepping">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stepping</span></span><a class="headerlink" href="#nxt.debugger.LineDebugger.stepping" title="Permalink to this definition"></a></dt>
+<dd><p>Whether a step is under way, to stop at the next line it is
+for.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.step_into_next">
+<span class="sig-name descname"><span class="pre">step_into_next</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.step_into_next"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.step_into_next" title="Permalink to this definition"></a></dt>
+<dd><p>Stop at the first line of graph code that runs next, the next
+node’s when the build waits between nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.wanted">
+<span class="sig-name descname"><span class="pre">wanted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.wanted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.wanted" title="Permalink to this definition"></a></dt>
+<dd><p>Whether code has to be traced to stop where asked.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.take_after_node">
+<span class="sig-name descname"><span class="pre">take_after_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.take_after_node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.take_after_node" title="Permalink to this definition"></a></dt>
+<dd><p>Once after a step left a node, past its last line or out of its
+own code, WAIT, for the build to wait before the next node and step
+a node at a time again, or None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.breaks">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">breaks</span></span><a class="headerlink" href="#nxt.debugger.LineDebugger.breaks" title="Permalink to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.code_compiled">
+<span class="sig-name descname"><span class="pre">code_compiled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skipped</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.code_compiled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.code_compiled" title="Permalink to this definition"></a></dt>
+<dd><p>The node’s code was compiled to run, see self.starts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> – the compiled code, for which lines have something to
+run, see stop_lines</p></li>
+<li><p><strong>skipped</strong> – the lines with a line skip point, see
+nxt.line_skips, where a breakpoint does not stop</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.stop_lines">
+<span class="sig-name descname"><span class="pre">stop_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.stop_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.stop_lines" title="Permalink to this definition"></a></dt>
+<dd><p>The lines of the node’s code its breakpoints stop at. A
+breakpoint on a line with nothing to run, a blank line, a comment,
+stops at the next line that has. One on a skipped line does not
+stop, the skip comes first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>frozenset</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.tracing">
+<span class="sig-name descname"><span class="pre">tracing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.tracing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.tracing" title="Permalink to this definition"></a></dt>
+<dd><p>Stop at breakpoints in graph code run in this. Code run in it
+without them, as none were set when it started, is watched from
+the moment one is, see watch_running.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.watch_running">
+<span class="sig-name descname"><span class="pre">watch_running</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.watch_running"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.watch_running" title="Permalink to this definition"></a></dt>
+<dd><p>Breakpoints were set while graph code runs that is not watched,
+as there were none when it started: watch it from its next line.</p>
+<p>From the thread running it, as in a host, where a click is only
+seen while the code lets the UI update, this is always possible.
+From another, the editor’s while a node runs on a thread of its
+own, only from Python 3.12.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>False when the code goes on unwatched until it next runs</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nxt.debugger.LineDebugger.own_line">
+<span class="sig-name descname"><span class="pre">own_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compiled_line</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#LineDebugger.own_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.LineDebugger.own_line" title="Permalink to this definition"></a></dt>
+<dd><p>The line of the node’s own code a line of its compiled code came
+from. The compiled code has a blank line first.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.debugger.main_thread">
+<span class="sig-name descname"><span class="pre">main_thread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#main_thread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.main_thread" title="Permalink to this definition"></a></dt>
+<dd><p>Whether this is the main thread, where a host’s UI runs.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nxt.debugger.members">
+<span class="sig-name descname"><span class="pre">members</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/nxt/debugger.html#members"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#nxt.debugger.members" title="Permalink to this definition"></a></dt>
+<dd><p>What is inside value, to look through while code is stopped: a
+dict’s items, a list’s, tuple’s or set’s, or an object’s own values,
+the graph’s values on a node without nxt’s own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>[(name, value)], no more than limit</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nxt.constants.html" class="btn btn-neutral float-left" title="nxt.constants module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nxt.env_files.html" class="btn btn-neutral float-right" title="nxt.env_files module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

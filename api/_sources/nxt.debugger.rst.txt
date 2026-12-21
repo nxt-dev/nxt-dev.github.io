@@ -1,0 +1,7 @@
+nxt.debugger module
+===================
+
+.. automodule:: nxt.debugger
+   :members:
+   :undoc-members:
+   :show-inheritance:

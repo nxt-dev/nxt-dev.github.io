@@ -1,7 +1,0 @@
-nxt.test.test\_circular\_paths module
-=====================================
-
-.. automodule:: nxt.test.test_circular_paths
-   :members:
-   :show-inheritance:
-   :undoc-members:

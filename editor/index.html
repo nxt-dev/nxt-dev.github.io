@@ -188,6 +188,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#batch-build" class="nav-link">Batch Build</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#outliner" class="nav-link">Outliner</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,10 @@
               </ul>
             </li>
             <li class="nav-item" data-bs-level="2"><a href="#preferences" class="nav-link">Preferences</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-start-up-picture" class="nav-link">The start-up picture</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -362,6 +370,22 @@ so you can see at a glance that they are kept but will not stop a run. It
 can be turned on while a build is paused at a breakpoint, and the rest of
 the run goes through. The editor remembers it between sessions.</p>
 <p><img alt="Ignored breakpoints as red outlines in the graph, the Outliner and the Build View" src="../images/ignore_breakpoints.png" /></p>
+<p>While a run goes, or you step through one, the bottom left of the window
+shows how far through the run it is, such as <code>3 of 40</code>, with a bar
+that moves on as the run goes on to each node, and the node it is
+on, green while it runs and yellow paused. On its own the
+editor also shows the line the node's code is on. When the run ends it
+says <strong>Done</strong> with the run's time, or where it <strong>stopped</strong>, then fades. A
+failed node stays in red until the next run. Click the node to select and
+frame it, or anywhere else on it to show the Build. In Maya, Blender and
+Unreal it shows each node as it starts and once it is done: nothing is
+drawn while a node runs there, as the node runs on the thread that draws
+the host's window.</p>
+<p><img alt="Run progress: the second of two nodes, arm_L, stopped at a line" src="../images/run_progress.png" /></p>
+<p>None of this slows a build: the node's code is never traced, only looked
+at from outside it about ten times a second. <strong>Show Run Progress</strong> in
+<strong>Edit &gt; Preferences &gt; Running</strong> turns it off, and then none of it
+happens at all.</p>
 <p>When a node fails and stops the build, the editor plays its error sound
 and, if another window is in front, flashes in the taskbar (or bounces in
 the Dock) until you look at it. <strong>Error Sound</strong> in <strong>Edit &gt; Preferences &gt; Running</strong> turns the sound
@@ -628,19 +652,34 @@ lower layer without touching the layers above it.</p>
   edits the target layer's. Deleting one a lower layer made hides it from
   the target layer up.</li>
 <li>The Layer Manager underlines the layers with meta data of their own for
-  the selected nodes, rather than the layers with the nodes.</li>
+  the selected nodes and backdrops, rather than the layers with the nodes,
+  so you can see where a backdrop lives.</li>
+<li>The graph takes the keyboard as soon as the mouse is on it or scrolls
+  it, so after picking a layer in the Layer Manager, <code>Del</code> works on the
+  selection straight away, without clicking a node again. Not while you
+  are typing in a field.</li>
 <li><code>Del</code>, or <strong>Remove Meta Data from Target Layer</strong> on the node menu, takes
-  the selected nodes' positions and collapse states off the target layer.
-  The nodes are not deleted, and the graph shows the next strongest
-  layer's. The recursive delete takes off the meta data of the nodes under
+  the selected nodes' positions and collapse states off the target layer,
+  and <code>Del</code> the selected backdrops' copies on it. The nodes and backdrops
+  are not deleted, and the graph shows the next strongest layer's. The recursive delete takes off the meta data of the nodes under
   them too.</li>
-<li>A layer's right click menu has <strong>Meta Data &gt; Remove Selected</strong>, which
-  takes the selected nodes' positions and collapse states and the selected
-  backdrops off that layer, and <strong>Remove All</strong>, which takes all of its
-  meta data off, as one undo. They work only in Meta Data mode, and are
-  greyed out otherwise.</li>
-<li>A layer with a meta data edit is marked unsaved like any other edit,
-  with its <code>*</code> and stripes, in either mode. Everything can be undone.</li>
+<li>
+<p>A layer's right click menu has a <strong>Meta Data</strong> menu, each item one undo:</p>
+<ul>
+<li><strong>Localize Selected</strong> puts what the graph shows of the selected
+  nodes' positions and collapse states, and the selected backdrops,
+  onto that layer, where it has none of its own or its own differs.</li>
+<li><strong>Remove Selected</strong> takes the selected nodes' positions and collapse
+  states and the selected backdrops off that layer.</li>
+<li><strong>Remove All</strong> takes all of its meta data off.</li>
+</ul>
+<p>To move a backdrop or a layout from one layer to another, Localize
+Selected on the layer it goes to, then Remove Selected on the one it
+came from. They work only in Meta Data mode, and are greyed out
+otherwise.
+- A layer with a meta data edit is marked unsaved like any other edit,
+  with its <code>*</code> and stripes, in either mode. Everything can be undone.</p>
+</li>
 </ul>
 <h2 id="code-editor">Code Editor</h2>
 <p>The code editor shows the compute of the selected node. It is read only
@@ -830,6 +869,24 @@ folded stays folded when you double click to edit. Editing a folded line,
 or moving the cursor into a fold, for example with find or go to line,
 opens it. Selecting another node, or the code changing, shows everything
 again.</p>
+<h3 id="line-breakpoints-and-skipped-lines">Line breakpoints and skipped lines</h3>
+<p>Click the margin beside a line number to put a breakpoint on that line,
+a red dot: the node stops there when it runs. <code>Shift+click</code> skips the
+line instead, an orange bar: it is left out when the node runs. Right
+click a line number for a menu with both, named for the line, and to
+clear every line point on the node. A breakpoint on a line with nothing
+to run, such as a blank one, is a red ring, and the node stops at the
+next line with code.</p>
+<p><img alt="Stopped at the breakpoint on line 3, with another on line 5" src="../images/line_breakpoint.png" /></p>
+<p>Stopped at a line, the build buttons carry on from there: <strong>Step</strong> runs
+that line and stops at the next, <strong>Step Into</strong> goes into the function it
+calls, and <strong>Step Out</strong> runs the rest of the function or node and stops
+after it. <strong>Window &gt; Variables</strong> shows the values the code can see where
+it stopped. <strong>Ignore Breakpoints</strong> runs straight through them, line ones
+too.</p>
+<p><img alt="Window &gt; Variables, stopped at line 3 of /arm_L" src="../images/variables_view.png" /></p>
+<p>Type an expression in the field under the values, such as <code>len(joints)</code>,
+and press <code>Enter</code> to work it out where the code is stopped.</p>
 <h3 id="dropping-files">Dropping files</h3>
 <p>While you edit, drop a file from your file browser into the code to write
 a <code>${contents::}</code> token for it where it lands, such as
@@ -1185,6 +1242,57 @@ restart it.</p>
   build list back.</li>
 </ul>
 <p><img alt="The Build View with the selected node outlined in amber and the hovered one in white" src="../images/build_view_outline.png" /></p>
+<h2 id="batch-build">Batch Build</h2>
+<p><strong>Execute &gt; Batch Build...</strong> builds a list of graphs one after another
+and saves what each one built.</p>
+<p><img alt="Batch Build" src="../images/batch_build.png" /></p>
+<p>Inside Maya each ticked graph is built in a <strong>new scene</strong>, in the Maya
+session the editor is open in, and the scene is saved as Maya ASCII under
+the graph's name in the folder you choose: <code>biped.nxt</code> becomes
+<code>biped.ma</code>. Nothing is launched and nothing is sent anywhere, so the
+graphs run with the plug-ins, paths and environment variables the session
+already has. Blender works the same way with <code>.blend</code> files, and Unreal
+with levels: each graph is built in a new level, saved as an asset in a
+folder of the project's content.</p>
+<ul>
+<li><strong>+</strong> adds graphs, every graph in a folder, or the graphs open in the
+  editor, and graph files or folders can be dropped on the list. Drag
+  them to change the order they are built in, and untick the ones to
+  leave out this time. <strong>-</strong> or <code>Delete</code> takes the selected ones off.</li>
+<li>Right click a graph to <strong>Open Graph</strong> in the editor (or double click
+  it), <strong>Copy Error</strong> of one that failed, or <strong>Tick Only the Failed</strong> to
+  build just those again after fixing them.</li>
+<li><strong>Save scenes to</strong> is the folder for every scene, made if it is not
+  there. <code>~</code> and environment variables in it are expanded, and it has to
+  be a whole path. Left empty it is <code>nxt_builds</code> in your home folder. A scene already there under the
+  same name is replaced. Two graphs of the batch with the same file name
+  get the name of their folder in front: <code>hero_rig.ma</code>, <code>horse_rig.ma</code>.
+  In Unreal it is <strong>Save levels to</strong>, a content folder such as
+  <code>/Game/nxt_builds</code>, the default; <strong>Show</strong> finds the levels in the
+  Content Browser. Each host keeps its own folder.</li>
+<li><strong>Build</strong> starts with the first ticked graph. Each row then says how its
+  build went: how long it took and the scene it saved, or what failed,
+  with the whole error in the row's tooltip and in the Output Log. A
+  graph that fails does not stop the ones after it. <strong>Stop</strong> ends the
+  batch once the graph being built is done.</li>
+</ul>
+<p>The scene that is open is closed for the first build. If it has unsaved
+changes the editor asks before going on.</p>
+<p>The host is busy while a batch runs, as it is while one graph executes,
+and only <strong>Stop</strong> takes a click until it is over.
+To build without a host's interface at all, see
+<a href="../headless/">Running Graphs Headless</a>.</p>
+<p>In nxt on its own the ticked graphs are executed in turn, with the same
+results in each row, and nothing is saved.</p>
+<p>From a script the same is, wherever <code>nxt_editor</code> can be imported:</p>
+<pre><code class="language-python">from nxt_editor import batch_build
+results = batch_build.build_graphs(['biped.nxt', 'wing.nxt'], 'D:/builds')
+for result in results:
+    print(result.graph, result.built, result.scene, result.error)
+</code></pre>
+<p>Each host is a small class in <code>nxt_editor/integration/hosts.py</code>: its
+selection, and its scene: whether the open one has unsaved changes, a new
+one, and saving it to a path. Add one there for a host of your own.</p>
 <h2 id="outliner">Outliner</h2>
 <p><img alt="The Outliner, grouped into a build and the nodes in no build" src="../images/outliner.png" /></p>
 <p>The Outliner lists the graph's nodes as a tree. It is off until you turn it
@@ -1282,33 +1390,43 @@ you ask it something.</p>
    <strong>Pin</strong> it to the top or <strong>Delete</strong> it. Pinned chats are listed first,
    then the rest, most recent first. Chats are saved in the editor's prefs
    folder, on this computer only.</li>
-<li><strong>The conversation.</strong> Your messages and the replies, each with the time
+<li>
+<p><strong>The conversation.</strong> Your messages and the replies, each with the time
    it was sent, and the day wherever it changes. Each reply lists the steps
    it took, with a dot for each kind: blue for looking, purple for selecting
    nodes to show you, green for changing the graph, orange for running code,
    and a red cross for a step that could not be done. Changes it made are
-   listed in a green box under the reply.</li>
-<li><strong>Apply Code</strong> and <strong>Copy Code</strong> show when a reply has a block of code.
+   listed in a green box under the reply.</p>
+<p>Anything in the chat that names a place is a link. A node path
+selects the node and frames it in the graph, opening any collapsed node
+it is under. An attribute, as <code>/node.attr</code>, does the same and selects
+the attribute in the Property Editor. A <code>.nxt</code> file opens in the
+editor; other files and folders open as your system opens them. Only
+nodes and attributes in the open graph, and files that are there, are
+links.</p>
+<p>While a reply comes in, the chat stays where you scroll it. Scroll
+back to the bottom and it follows the reply again.
+4. <strong>Apply Code</strong> and <strong>Copy Code</strong> show when a reply has a block of code.
    <strong>Apply Code</strong> puts it in the selected node, and undo puts the old code
-   back. <strong>Copy Code</strong> copies it.</li>
-<li><strong>The message box.</strong> <code>Ctrl+Enter</code> sends. While a reply is coming,
+   back. <strong>Copy Code</strong> copies it.
+5. <strong>The message box.</strong> <code>Ctrl+Enter</code> sends. While a reply is coming,
    <strong>Send</strong> becomes <strong>Stop</strong>. To show it a picture, such as a screenshot
    of the graph, an error or a rig, paste it with <code>Ctrl+V</code>, drop a picture
    file on the box, or click <strong>Picture</strong>. Pictures wait above the box as
    thumbnails until you send; click one to take it off. They show in your
    message, are kept with the chat, and are deleted with it. Every
    provider is sent them; a local model reads them only if it is one that
-   can.</li>
-<li><strong>What it may do.</strong> These toggles are remembered:<ul>
-<li><strong>Selection</strong> sends the selected nodes, their attributes and code with
-  your message.</li>
-<li><strong>Edit graph</strong> lets it make, change and delete nodes, hierarchies,
-  code, attributes and layers. All the changes in one reply are one undo
-  step, so <code>Ctrl+Z</code> takes them back.</li>
-<li><strong>Run code</strong> lets it run nodes, builds and snippets of Python, in the
+   can.
+6. <strong>What it may do.</strong> These toggles are remembered:
+- <strong>Selection</strong> sends the selected nodes, their attributes and code with
+  your message.
+- <strong>Edit graph</strong> lets it make, change and delete nodes, hierarchies,
+  code, attributes and layers, and write the comments on nodes and on
+  attributes. All the changes in one reply are one undo step, so
+  <code>Ctrl+Z</code> takes them back.
+- <strong>Run code</strong> lets it run nodes, builds and snippets of Python, in the
   editor or in the host such as Maya, to test its work and read what
-  they print. It is off until you turn it on, and shows orange when on.</li>
-</ul>
+  they print. It is off until you turn it on, and shows orange when on.</p>
 </li>
 </ol>
 <h3 id="signing-in">Signing in</h3>
@@ -1379,11 +1497,14 @@ reloads.</p>
 resizing it keeps it there. Scroll up to read something and it stays where
 you left it; scroll back to the bottom and it follows again.</p>
 <p>Each log keeps its last 10,000 lines, and drops older ones from the top.
-Long lines wrap to the width of the log. Turn off <strong>Wrap Lines</strong> in the
-log's right click menu to show them on one line with a horizontal scroll
-bar instead, which also keeps resizing the window quick when the log is
-long. The setting applies to both the Rich Output and Raw Output tabs and
-is remembered with your preferences.</p>
+Long lines wrap to the width of the log. The log lays out only the lines
+on show, so dragging the window or a panel beside it stays quick however
+much is in it. A line longer than 1,000 characters, a big
+dictionary printed say, is broken into lines of up to 1,000 characters
+as it is written. Turn off <strong>Wrap Lines</strong> in the log's right click menu
+to show lines whole with a horizontal scroll bar instead. The setting
+applies to both the Rich Output and Raw Output tabs and is remembered
+with your preferences.</p>
 <p>In the Property Editor's attribute table, each row is in the color of the
 layer its value comes from, lighter where the selected node sets the value
 itself and darker where it inherits it. Instanced values are in italics.</p>
@@ -1395,12 +1516,190 @@ inherits it. The row header on the left is filled with the layer's color,
 and stays in view however far you scroll the table. The source looks like a
 button only under the mouse; click it to go to that node. It is off by
 default and remembered with your preferences.</p>
+<h3 id="editing-values-by-type">Editing values by type</h3>
+<p>Double click a value to edit it. What opens depends on the value's
+<strong>Type</strong>, which is what its text reads as:</p>
+<ul>
+<li><strong>int</strong> and <strong>float</strong> have small arrows before the value, where True
+  and False have their check box. Click them to step the value without
+  opening it.
+  Double clicked, a number opens in a field with arrows. The arrows, the
+  arrow keys and the mouse wheel step an int by 1 and a float by 0.1, and
+  <code>Page Up</code> and <code>Page Down</code> by ten times that. Anything can still be typed
+  in the field, and tokens complete in it: type a token or a word in place
+  of the number to change its type.</li>
+<li><strong>bool</strong> has a check box in the table. Click it to switch between
+  <code>True</code> and <code>False</code>. Clicking it is one undo, as stepping a number is.</li>
+<li>
+<p><strong>list</strong> and <strong>tuple</strong> open in a dialog listing their items, each with
+  its place in the list, counted from 0, and a dot in the color of its
+  type, and its type written beside it, as the <strong>Type</strong> column names
+  types, so the number <code>5</code> (int) and the text <code>'5'</code> (str) are told
+  apart. Names need no quotes; a
+  number is a number unless you quote it.</p>
+<p><img alt="The list editor" src="../images/list_editor.png" /></p>
+<ul>
+<li><strong>Add</strong> (<code>Ins</code>) adds an item after the selected ones and types in
+  it. <code>Return</code> goes on to the next item, and leaving one blank ends
+  that. Double clicking under the items adds one too. Tokens complete
+  as they do in a value.</li>
+<li>Double click an item, or press <code>F2</code>, to edit it.</li>
+<li><strong>Remove</strong> (<code>Del</code>) removes the selected items. The arrows,
+  <code>Alt+Up</code> and <code>Alt+Down</code>, or dragging reorder them.</li>
+<li><code>Ctrl+C</code> copies the selected items as lines of text and <code>Ctrl+V</code>
+  adds one for each line pasted, or each item of a pasted list.</li>
+<li>Right click for the rest: <strong>Duplicate</strong> (<code>Ctrl+D</code>), <strong>Sort A to Z</strong>,
+  which keeps <code>arm_2</code> before <code>arm_10</code>, <strong>Reverse</strong> and <strong>Remove
+  Duplicates</strong>.</li>
+<li>Items show as the editor's view shows values. The three buttons
+  at the top right are the editor's own <strong>Raw</strong>, <strong>Resolved</strong> and
+  <strong>Cached View</strong>, so switching there or here (or with <code>Q</code>, <code>W</code> and
+  <code>E</code> in the editor) switches both. In the Resolved View an item
+  such as <code>${side}_arm</code> shows <code>left_arm</code>, and hovering it shows how
+  it is typed. In the Cached View the items are as the last build
+  left them, while the list is as it was built. Editing an item
+  always edits it as it is typed, tokens and all. The line under the
+  items follows the view too, and is as typed while you type in it.
+  <code>Q</code>, <code>W</code> and <code>E</code> switch the view in the dialog too, except while
+  you type.</li>
+<li>A list that is only a token, such as <code>${filelist::*.py}</code> or
+  <code>${/rig.joints}</code>, here or inherited, opens on the items it gives.
+  A note under the title says where they come from, and the Raw View
+  shows the token in the line under the items, with the items
+  dimmed. Changed and applied, the items are set on this node in
+  place of the token; undo brings the token back.</li>
+<li>An item that is only a token, such as <code>${count}</code>, is put in the
+  list as a token, <code>[${count}, 2]</code>, so it takes the type of what it
+  resolves to, as a value that is only a token does: an int here,
+  with its type beside it. A token that resolves to a word, such as a
+  name, is put in quotes, <code>'${side}'</code>, since a bare word would not
+  read as one in a list. To keep a token as a string, quote it.</li>
+<li>
+<p><strong>Code in an item stays code.</strong> Number math, with tokens or
+  without, such as <code>-90 * ${side_multiplier}</code> or <code>45 * ${scale}</code>, is
+  kept as it is typed and never quoted. Its type is what it works out
+  to, an int here, so the node gets the number when it runs: the
+  attribute <code>[-90 * ${side_multiplier}, 0, 0]</code> is the list
+  <code>[90, 0, 0]</code> when <code>side_multiplier</code> is <code>-1</code>. Names with tokens in
+  them, such as <code>${side}_arm</code>, are still text.</p>
+<p><img alt="Items that are code keep their tokens, with the type they work out to" src="../images/list_editor_code.png" /></p>
+</li>
+<li>
+<p>The line under the items is the whole value as text. Type or paste
+  a list there and the items follow. Anything that is not a list,
+  such as a token, is set as it is typed. It is one line until you
+  click in it; then it grows up over the items to show all of a long
+  list, wrapped, and goes back to one line when you click away.
+  <code>Return</code> ends typing there and goes back to the items.</p>
+<p><img alt="Clicked, the line under the items shows all of a long list" src="../images/list_editor_text.png" /></p>
+</li>
+<li>
+<p>A list with raw text in it, such as <code>[hip, 2]</code>, where <code>hip</code> has no
+  quotes and is no value, still opens. The raw items are shown in
+  red, and a note under the items says raw values are not allowed
+  in a list. <strong>Make Text</strong> quotes them, so <code>hip</code> becomes <code>'hip'</code>, or
+  edit each one. Until then, OK leaves the dialog open, selects the
+  raw items, and sets nothing.</p>
+</li>
+<li><strong>OK</strong> sets the attribute and closes, as one undo. <strong>Cancel</strong>,
+  <code>Escape</code> or the window's close button close it and leave the
+  attribute as it was, whatever you changed. The round arrow puts the
+  list back as the attribute has it. Opening another list while this
+  one has changes brings this one to the front instead.</li>
+</ul>
+<p>Inside Maya, Blender or Unreal three more buttons follow the arrows:
+<strong>Add Selected</strong>, which adds the objects selected in the host that are
+not listed yet, <strong>Replace with Selected</strong>, and <strong>Select in Maya</strong> (or
+Blender, or Unreal), the pointer, which selects the listed objects in
+the host. On its own, the editor has nothing to select, so they are
+not there. In Unreal they
+are the level's actors, by the labels the Outliner shows. The dialog
+stays open beside the editor while you select. When some of the listed
+names are objects of the scene, the ones that are not are dimmed and
+marked <em>not in the scene</em>, or <em>not in the level</em> in Unreal. Items
+with tokens are looked for, selected and added by what they resolve
+to, so <code>${side}_arm</code> selects <code>left_arm</code>.</p>
+<p>To type a list in the table instead, right click the value and choose
+<strong>Edit as Text</strong>.</p>
+</li>
+<li>
+<p><strong>dict</strong> opens in the same dialog, with a row for each entry: its key,
+  then its value with the value's type beside it. Code and tokens in a
+  value work as they do in a list, so <code>'twist': -90 * ${side_multiplier}</code>
+  is an int.</p>
+<p><img alt="The dict editor" src="../images/dict_editor.png" /></p>
+<ul>
+<li>Double click a row, or press <code>F2</code>, to edit its key and its value.
+  <code>Return</code> in the key goes on to the value, and <code>Return</code> in the value
+  sets the entry.</li>
+<li><strong>Add</strong>, <strong>Remove</strong>, the arrows, copy, paste, <strong>Duplicate</strong> and the
+  sorts work as they do in a list. Paste a dict, or lines of
+  <code>key: value</code>, to add their entries. <strong>Remove Duplicate Keys</strong> keeps
+  the first entry of each key.</li>
+<li>An entry with a key and no value is raw, shown in red, and the dict
+  is not set until it is fixed.</li>
+<li>The line under the entries is the whole dict as text, and grows when
+  clicked as a list's does.</li>
+<li>The buttons that add or select what is selected in Maya, Blender or
+  Unreal are only for lists, so a dict does not have them.</li>
+</ul>
+<p>To type a dict in the table instead, right click the value and choose
+<strong>Edit as Text</strong>.</p>
+</li>
+</ul>
+<p>Every other type is typed as text. Whatever the editor, the value is
+set on the target layer.</p>
+<p>A value or comment longer than its cell is typed in a field that grows
+to show all of it, as a spreadsheet cell does: wider as far as the
+table's right edge, then wrapped and taller over the rows below. In the
+last column it grows left too, and near the bottom of the table, up. The
+rows and columns stay as they are. <code>Return</code> sets it and <code>Escape</code> leaves
+it as it was. Text pasted on several lines is joined into one.</p>
+<p>A value that is a token, such as <code>${/settings.mirror}</code>, is edited by the
+type of what it resolves to: True or False gets a check box, a number its
+arrows, and a list opens in the list editor. Clicking the check box,
+stepping the number or applying the list sets the value on this node in
+place of the token, as typing over it would; undo brings the token back.
+Double clicked, the value is typed as its token. A list with tokens in
+it, such as <code>[${count}, 2]</code>, opens in the list editor with its tokens
+kept.</p>
+<p>To type every value as text, as before, turn off <strong>View &gt; Options &gt; Edit
+Values by Type</strong> (or <strong>Edit Values by Type</strong> in <strong>Preferences &gt; Panels</strong>).
+It is on by default and takes effect right away.</p>
+<h3 id="where-a-value-comes-from">Where a value comes from</h3>
+<p>Right click an attribute's <strong>Name</strong> and open <strong>Layer Overrides</strong> to see every
+layer that sets or overrides it, top down: the one its value comes from,
+then the ones under it, through parents, instances and lower layers.
+Each row is in its layer's color, with the layer, the node and the value
+in columns that line up, the same list a stacked layer chip shows. Click
+a row to select and frame its node. Right clicking the <strong>Source</strong> cell
+opens the same list, and so do the <strong>Instance</strong> and <strong>Exec Input</strong>
+fields' right click menus for theirs. The values are raw
+in the Raw view and resolved in the others, as the table shows them.</p>
+<p><img alt="Layer Overrides of arm_R's length: arm_L sets it on the top layer, over /limb on both layers" src="../images/layer_overrides.png" /></p>
+<p><strong>Stacked Layer Chips</strong>, in <strong>View &gt; Options</strong> or <strong>Preferences &gt;
+Panels</strong>, puts a chip in each row's header with a band for every layer
+that sets the attribute, as one pill: the layer its value comes from
+fills it, and each layer under it adds a sliver at the bottom, as a
+node's title bar has a chip for each of its other layers. Hover the
+chip for the same list as <strong>Layer Overrides</strong>; click a row to select and frame
+its node. The list stays while the mouse is on it or the chip. With <strong>Neutral Property Text</strong> the chip takes the
+place of the single layer color; with colored text the text keeps its
+color. It is off by default.</p>
 <h3 id="types-changed-by-running">Types changed by running</h3>
 <p>A compute can leave an attribute a different type than the graph gives
 it, a string where it was a list say. In the Cached view (<code>E</code>) the
 Property Editor highlights that attribute's <strong>Type</strong> in orange, and its
 tooltip says what changed, such as "was list, now raw". Attributes a
 compute made itself, and the Raw and Resolved views, are not marked.</p>
+<h3 id="choosing-the-columns">Choosing the columns</h3>
+<p>Right click the attribute table's header to show or hide its columns:
+<strong>Type</strong>, <strong>Source</strong>, <strong>Locality</strong> and <strong>Comment</strong>. The menu stays open
+while you tick them, and <strong>Show All Columns</strong> brings every one back.
+<strong>Name</strong> and <strong>Value</strong> always show. The same choice is <strong>Property Editor
+Columns</strong> in <strong>Edit &gt; Preferences &gt; Panels</strong>, and either one updates the
+other. A hidden column keeps its place and width for when it is shown
+again. Every column shows by default.</p>
 <h3 id="filtering-attributes">Filtering attributes</h3>
 <p>Type in the <strong>Filter attributes</strong> field above the attribute table to show
 only the attributes whose name or value has what you typed in it, ignoring
@@ -1527,7 +1826,18 @@ Maya, Blender, Unreal or on its own.</p>
 the environment variables <code>NXT_EDITOR_LOOK</code> (<code>modern</code>, <code>classic</code> or
 <code>host</code>) and <code>NXT_EDITOR_STYLESHEET</code> (a file), which have the last word
 over the preferences. When <code>NXT_EDITOR_LOOK</code> is set, Preferences shows
-the look it sets and can not change it.</p></div>
+the look it sets and can not change it.</p>
+<h2 id="the-start-up-picture">The start-up picture</h2>
+<p>While the editor opens it shows nxt's mark with the frame around the N
+filling like water, and under it what is being set up. The water rises
+toward nearly full over the time the last start-up took, and the rest of
+the way when the editor is ready, so it tells how long is left on your
+machine rather than how many steps are done.</p>
+<p>On Windows the picture is shown by a thread and a system window of its
+own, so it keeps moving while the editor is built, standalone and in a
+host such as Maya. Elsewhere it is a Qt splash screen that is drawn again
+at each step. Set the environment variable <code>NXT_PLAIN_SPLASH=1</code> to get
+that one on Windows too.</p></div>
             </div>
         </div>
 

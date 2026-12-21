@@ -3,5 +3,5 @@ nxt.nxt\_path module
 
 .. automodule:: nxt.nxt_path
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

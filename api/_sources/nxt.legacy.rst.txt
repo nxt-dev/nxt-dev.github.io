@@ -3,5 +3,5 @@ nxt.legacy module
 
 .. automodule:: nxt.legacy
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

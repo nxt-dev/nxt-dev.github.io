@@ -10,7 +10,6 @@ Submodules
    nxt.remote.client
    nxt.remote.contexts
    nxt.remote.nxt_socket
-   nxt.remote.remote_context_template
    nxt.remote.server
 
 Module contents
@@ -18,5 +17,5 @@ Module contents
 
 .. automodule:: nxt.remote
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

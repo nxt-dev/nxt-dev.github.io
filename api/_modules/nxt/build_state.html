@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nxt.build_state &mdash; NXT  documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            NXT
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">nxt</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">NXT</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../nxt.html">nxt</a></li>
+      <li class="breadcrumb-item active">nxt.build_state</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for nxt.build_state</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Saving a build part way through, to carry on from later.</span>
+
+<span class="sd">A build keeps what it has done in its runtime layer: the values node code</span>
+<span class="sd">set on its nodes, what it put on STAGE, the variables it made ``global``,</span>
+<span class="sd">and the cached values the editor's Cached view shows. A build state is all</span>
+<span class="sd">of that in a file. Restored into a runtime layer made from the graph as it</span>
+<span class="sd">is now, the next nodes run as if the build had never stopped, with any code</span>
+<span class="sd">changed since.</span>
+
+<span class="sd">What a build did outside nxt, in a Maya scene for instance, is not part of</span>
+<span class="sd">it: save the scene with the state, and open it with the state.</span>
+
+<span class="sd">The file is a pickle, and so are the values in it, each on its own. What</span>
+<span class="sd">pickle can not save is saved another way where there is one:</span>
+
+<span class="sd">- A module, by its name, imported again.</span>
+<span class="sd">- A class made by the graph's code to keep values on, such as one set as</span>
+<span class="sd">  ``__main__.STAGE``, as the values on it. They are put back on the class</span>
+<span class="sd">  the graph's code makes again, wherever it is kept.</span>
+<span class="sd">- A function made by the graph's code, by its name, found again among</span>
+<span class="sd">  what the graph's code makes.</span>
+<span class="sd">- A Maya node, as PyMEL or OpenMaya holds it, by its name, found again in</span>
+<span class="sd">  the scene.</span>
+<span class="sd">- A dict, list, tuple or set with something in it that can not be saved,</span>
+<span class="sd">  without that thing.</span>
+
+<span class="sd">Anything else that can not be saved, an open file say, is left out and</span>
+<span class="sd">listed rather than failing the rest. Loading a state runs whatever its</span>
+<span class="sd">pickles name, as opening a graph runs its code, so only load states you</span>
+<span class="sd">trust.</span>
+<span class="sd">"""</span>
+<span class="c1"># Built-in</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
+
+<span class="c1"># Internal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxt_layer</span><span class="p">,</span> <span class="n">nxt_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nxt.nxt_node</span><span class="w"> </span><span class="kn">import</span> <span class="n">INTERNAL_ATTRS</span><span class="p">,</span> <span class="n">META_ATTRS</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">EXTENSION</span> <span class="o">=</span> <span class="s1">'.nxtstate'</span>
+<span class="n">FORMAT</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="c1"># Told apart from any other pickle.</span>
+<span class="n">MAGIC</span> <span class="o">=</span> <span class="s1">'nxt build state'</span>
+
+<span class="c1">#: The graph's globals every runtime layer makes for itself.</span>
+<span class="n">STANDARD_GLOBALS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">((</span><span class="s1">'STAGE'</span><span class="p">,</span> <span class="s1">'__stage__'</span><span class="p">,</span> <span class="s1">'nxt_path'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="s1">'types'</span><span class="p">,</span>
+                              <span class="s1">'self'</span><span class="p">,</span> <span class="s1">'execute'</span><span class="p">,</span> <span class="s1">'ExitNode'</span><span class="p">,</span> <span class="s1">'ExitGraph'</span><span class="p">,</span>
+                              <span class="s1">'__builtins__'</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="s1">'__doc__'</span><span class="p">))</span>
+
+<span class="c1"># Kinds of saved value.</span>
+<span class="n">_PICKLED</span> <span class="o">=</span> <span class="s1">'pickled'</span>
+<span class="n">_MODULE</span> <span class="o">=</span> <span class="s1">'module'</span>
+<span class="n">_TEXT</span> <span class="o">=</span> <span class="s1">'text'</span>  <span class="c1"># a cached value that could not be pickled, as it read</span>
+<span class="n">_NAMESPACE</span> <span class="o">=</span> <span class="s1">'namespace'</span>  <span class="c1"># a class of the graph's, as the values on it</span>
+<span class="n">_FUNCTION</span> <span class="o">=</span> <span class="s1">'function'</span>  <span class="c1"># a function of the graph's, by its name</span>
+<span class="n">_DICT</span> <span class="o">=</span> <span class="s1">'dict'</span>
+<span class="n">_SEQUENCE</span> <span class="o">=</span> <span class="s1">'sequence'</span>
+
+<span class="c1"># Inside a pickle, for persistent_id.</span>
+<span class="n">_ID_MODULE</span> <span class="o">=</span> <span class="s1">'module'</span>
+<span class="n">_ID_FUNCTION</span> <span class="o">=</span> <span class="s1">'function'</span>
+<span class="n">_ID_PYMEL</span> <span class="o">=</span> <span class="s1">'pymel'</span>
+<span class="n">_ID_OM2</span> <span class="o">=</span> <span class="s1">'om2'</span>
+
+<span class="n">_SEQUENCES</span> <span class="o">=</span> <span class="p">{</span><span class="nb">list</span><span class="p">:</span> <span class="s1">'list'</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">:</span> <span class="s1">'tuple'</span><span class="p">,</span> <span class="nb">set</span><span class="p">:</span> <span class="s1">'set'</span><span class="p">,</span>
+              <span class="nb">frozenset</span><span class="p">:</span> <span class="s1">'frozenset'</span><span class="p">}</span>
+<span class="n">_SEQUENCE_TYPES</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">kind</span> <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_SEQUENCES</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="c1"># How deep into dicts and lists a value is followed for what can be saved.</span>
+<span class="n">_MAX_DEPTH</span> <span class="o">=</span> <span class="mi">32</span>
+
+<span class="n">_MISSING</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="BuildStateError"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.BuildStateError">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">BuildStateError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A file that is not a build state, or one too new to read."""</span></div>
+
+
+<div class="viewcode-block" id="BuildState"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.BuildState">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">BuildState</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What a build had done, ready to save or restore.</span>
+
+<span class="sd">    :ivar graph_path: the graph it was built from</span>
+<span class="sd">    :ivar saved: when it was saved, seconds since the epoch</span>
+<span class="sd">    :ivar last_node: the last node that ran, or None</span>
+<span class="sd">    :ivar build_order: the nodes the build was running, in order</span>
+<span class="sd">    :ivar nodes: {node path: {attr: saved value}}</span>
+<span class="sd">    :ivar globals: {name: saved value}</span>
+<span class="sd">    :ivar kept: {'module.attr': saved value}, the graph's classes kept on</span>
+<span class="sd">        modules, such as __main__.STAGE, that no global names</span>
+<span class="sd">    :ivar cache: {node path: {attr: saved value}}, the Cached view's</span>
+<span class="sd">    :ivar cache_times: {node path: [[enter, exit], ...]}</span>
+<span class="sd">    :ivar skipped: [(where, why)] values that could not be saved</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="n">FORMAT</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nxt_version</span> <span class="o">=</span> <span class="n">_nxt_version</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">graph_path</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">saved</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_node</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">build_order</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">globals</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kept</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cache</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cache_times</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span> <span class="o">=</span> <span class="p">[]</span>
+
+<div class="viewcode-block" id="BuildState.value_count"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.BuildState.value_count">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">value_count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">attrs</span><span class="p">)</span> <span class="k">for</span> <span class="n">attrs</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">+</span>
+                <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">globals</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kept</span><span class="p">))</span></div></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_nxt_version</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">nxt.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">API_VERSION</span>
+    <span class="k">return</span> <span class="n">API_VERSION</span><span class="o">.</span><span class="n">VERSION_STR</span>
+
+
+<div class="viewcode-block" id="is_user_attr"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.is_user_attr">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">is_user_attr</span><span class="p">(</span><span class="n">attr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether attr is one a graph made, not nxt's own."""</span>
+    <span class="k">if</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">PROTECTED</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">META_ATTRS</span><span class="o">.</span><span class="n">_suffix</span><span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_own_attrs</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The node's own values, not those it inherits."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">attr</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">is_user_attr</span><span class="p">(</span><span class="n">attr</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_class_attrs</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The values kept on a class, not its methods or Python's own."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">attr</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_importable</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether pickle can find obj again by its module and name."""</span>
+    <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'__module__'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">module</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'__qualname__'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">):</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">part</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">target</span> <span class="ow">is</span> <span class="n">obj</span>
+
+
+<span class="c1"># Set on a class made by Python code, not on one built into Python.</span>
+<span class="n">_HEAP_TYPE</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">9</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_graph_class</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether obj is a class made by the graph's code, which pickle can</span>
+<span class="sd">    not find again by its name."""</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">__flags__</span> <span class="o">&amp;</span> <span class="n">_HEAP_TYPE</span><span class="p">)</span> <span class="ow">and</span>
+            <span class="ow">not</span> <span class="n">_importable</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+
+
+<span class="c1"># Maya ------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_maya_id</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A Maya node or plug, by name, or None for anything else."""</span>
+    <span class="n">module</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span> <span class="ow">or</span> <span class="s1">''</span>
+    <span class="k">if</span> <span class="n">module</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'pymel.'</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">getter</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'fullPath'</span><span class="p">,</span> <span class="s1">'longName'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">):</span>
+            <span class="n">get</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">getter</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">get</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">_ID_PYMEL</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">get</span><span class="p">()))</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">continue</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">module</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'OpenMaya'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">module</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'maya.api'</span><span class="p">):</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'MDagPath'</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">_ID_OM2</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="n">fullPathName</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'MObject'</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">maya.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenMaya</span> <span class="k">as</span> <span class="n">om</span>
+                <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">isNull</span><span class="p">():</span>
+                    <span class="k">return</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">hasFn</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">MFn</span><span class="o">.</span><span class="n">kDagNode</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="p">(</span><span class="n">_ID_OM2</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span>
+                            <span class="n">om</span><span class="o">.</span><span class="n">MFnDagNode</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="n">fullPathName</span><span class="p">())</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">_ID_OM2</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">om</span><span class="o">.</span><span class="n">MFnDependencyNode</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">())</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_maya_find</span><span class="p">(</span><span class="n">pid</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">pid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">_ID_PYMEL</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pymel.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pm</span>
+        <span class="k">return</span> <span class="n">pm</span><span class="o">.</span><span class="n">PyNode</span><span class="p">(</span><span class="n">pid</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">pid</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">maya.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenMaya</span> <span class="k">as</span> <span class="n">om</span>
+    <span class="n">selection</span> <span class="o">=</span> <span class="n">om</span><span class="o">.</span><span class="n">MSelectionList</span><span class="p">()</span>
+    <span class="n">selection</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'MDagPath'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">selection</span><span class="o">.</span><span class="n">getDagPath</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">selection</span><span class="o">.</span><span class="n">getDependNode</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="c1"># Saving ----------------------------------------------------------------------</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_CanNotPickle</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Something in a value pickle can not save, found part way in."""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Pickler</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">Pickler</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pickles what can be saved by name, by name."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">persistent_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">_ID_MODULE</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_importable</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">_ID_FUNCTION</span><span class="p">,</span> <span class="n">obj</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_graph_class</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+            <span class="c1"># Saved as the values on it, by _Packer.</span>
+            <span class="k">raise</span> <span class="n">_CanNotPickle</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'builtins'</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">_maya_id</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_dumps</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">buffer</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
+    <span class="n">_Pickler</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span> <span class="n">protocol</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">buffer</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Packer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Saves values, leaving out and listing what can not be saved."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph_globals</span><span class="p">,</span> <span class="n">skipped</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">graph_globals</span> <span class="o">=</span> <span class="n">graph_globals</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span> <span class="o">=</span> <span class="n">skipped</span>
+        <span class="c1"># Where each of the graph's classes is kept in a module, such as</span>
+        <span class="c1"># __main__.STAGE, to put it back there.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">homes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">home_classes</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">modules</span> <span class="o">=</span> <span class="p">[</span><span class="n">module</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">graph_globals</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                   <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">)</span> <span class="ow">and</span>
+                   <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">STANDARD_GLOBALS</span><span class="p">]</span>
+        <span class="n">main</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'__main__'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">main</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">modules</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">main</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">modules</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">vars</span><span class="p">(</span><span class="n">module</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+                <span class="k">if</span> <span class="n">_graph_class</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">homes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                        <span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">attr</span><span class="p">))</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">home_classes</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""value as saved, or None when none of it could be."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">_MODULE</span><span class="p">,</span> <span class="n">value</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">_graph_class</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack_namespace</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_importable</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">_FUNCTION</span><span class="p">,</span> <span class="n">value</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">_PICKLED</span><span class="p">,</span> <span class="n">_dumps</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">_CanNotPickle</span><span class="p">:</span>
+            <span class="n">why</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">why</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">depth</span> <span class="o">&lt;</span> <span class="n">_MAX_DEPTH</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">dict</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack_dict</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_SEQUENCES</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack_sequence</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">where</span><span class="p">,</span> <span class="n">why</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pack_namespace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="n">attrs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_class_attrs</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">,</span> <span class="nb">classmethod</span><span class="p">,</span>
+                                  <span class="nb">staticmethod</span><span class="p">,</span> <span class="nb">property</span><span class="p">)):</span>
+                <span class="c1"># Its methods come with the class the graph makes again.</span>
+                <span class="k">continue</span>
+            <span class="n">packed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">.</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">attr</span><span class="p">),</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">packed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">attrs</span><span class="p">[</span><span class="n">attr</span><span class="p">]</span> <span class="o">=</span> <span class="n">packed</span>
+        <span class="n">homes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">homes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="bp">cls</span><span class="p">),</span> <span class="p">()))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">_NAMESPACE</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">homes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pack_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">packed_key</span> <span class="o">=</span> <span class="n">_dumps</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'</span><span class="si">{}</span><span class="s1">[</span><span class="si">{!r}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">key</span><span class="p">),</span>
+                                     <span class="s1">'its key: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+                <span class="k">continue</span>
+            <span class="n">packed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">[</span><span class="si">{!r}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">key</span><span class="p">),</span>
+                               <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">packed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">packed_key</span><span class="p">,</span> <span class="n">packed</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">_DICT</span><span class="p">,</span> <span class="n">items</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">pack_sequence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="n">packed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">[</span><span class="si">{}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">index</span><span class="p">),</span>
+                               <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">packed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">packed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">_SEQUENCE</span><span class="p">,</span> <span class="n">_SEQUENCES</span><span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)],</span> <span class="n">items</span><span class="p">)</span>
+
+
+<span class="c1"># Restoring -------------------------------------------------------------------</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Unpickler</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">Unpickler</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">unpacker</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">_Unpickler</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unpacker</span> <span class="o">=</span> <span class="n">unpacker</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">persistent_load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pid</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpacker</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Unpacker</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Restores saved values, listing what could not be."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">graph_globals</span><span class="p">,</span> <span class="n">failed</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">graph_globals</span> <span class="o">=</span> <span class="n">graph_globals</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failed</span> <span class="o">=</span> <span class="n">failed</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">where</span> <span class="o">=</span> <span class="s1">''</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pid</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""A thing saved by name, or None when it is not there now."""</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">pid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_ID_MODULE</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">pid</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_ID_FUNCTION</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">pid</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">return</span> <span class="n">_maya_find</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">where</span><span class="p">,</span> <span class="s1">'</span><span class="si">{}</span><span class="s1"> </span><span class="si">{}</span><span class="s1">: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">kind</span><span class="p">,</span> <span class="n">pid</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">err</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_globals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="s1">'the graph code that makes it has not run'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">found</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">unpack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">where</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The value saved, raising when it can not be read back."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">where</span> <span class="o">=</span> <span class="n">where</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_PICKLED</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_Unpickler</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_MODULE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_FUNCTION</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_NAMESPACE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_DICT</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">packed_key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="n">_Unpickler</span><span class="p">(</span><span class="n">packed_key</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+                <span class="n">item_where</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">[</span><span class="si">{!r}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">item_where</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">item_where</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_SEQUENCE</span><span class="p">:</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="mi">2</span><span class="p">]):</span>
+                <span class="n">item_where</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">[</span><span class="si">{}</span><span class="s1">]'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">item_where</span><span class="p">))</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">item_where</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+            <span class="k">return</span> <span class="n">_SEQUENCE_TYPES</span><span class="p">[</span><span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">]](</span><span class="n">items</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="n">_TEXT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">saved</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'an unknown kind of value, </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">kind</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">namespace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">where</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The graph's class to put the values back on: the one where it</span>
+<span class="sd">        was kept, such as __main__.STAGE, if it is still there, else the</span>
+<span class="sd">        one the graph's code made again, else a new one."""</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">homes</span> <span class="o">=</span> <span class="n">saved</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">homes</span><span class="p">:</span>
+            <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">module</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+                <span class="n">target</span> <span class="o">=</span> <span class="n">found</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_globals</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+                <span class="n">target</span> <span class="o">=</span> <span class="n">found</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">(),</span> <span class="p">{})</span>
+        <span class="c1"># As it was saved: values put there since are taken off.</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">_class_attrs</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">attr</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">attrs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+                    <span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">,</span> <span class="nb">classmethod</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">,</span>
+                            <span class="nb">property</span><span class="p">)):</span>
+                <span class="nb">delattr</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">packed</span> <span class="ow">in</span> <span class="n">attrs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">attr_where</span> <span class="o">=</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">.</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="nb">setattr</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">packed</span><span class="p">,</span> <span class="n">attr_where</span><span class="p">))</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">attr_where</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">homes</span><span class="p">:</span>
+            <span class="n">module</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="nb">setattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">target</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_differs</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">base</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="n">base</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_graph_globals</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">):</span>
+    <span class="n">console</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'_console'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">console</span><span class="p">,</span> <span class="s1">'globals'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+
+
+<div class="viewcode-block" id="capture"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.capture">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">capture</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="n">base_layer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">graph_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">build_order</span><span class="o">=</span><span class="p">(),</span> <span class="n">last_node</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What runtime_layer has done, as a BuildState.</span>
+
+<span class="sd">    :param runtime_layer: CompLayer a build ran in</span>
+<span class="sd">    :param base_layer: CompLayer the runtime layer was made from, before</span>
+<span class="sd">        anything ran. The world node's values that are the same as on it</span>
+<span class="sd">        are not saved, so a value changed in the graph since is not put</span>
+<span class="sd">        back over by an old one. Without it, they all are.</span>
+<span class="sd">    :param graph_path: the graph's file, to say where the state came from</span>
+<span class="sd">    :param build_order: the nodes the build was running, in order</span>
+<span class="sd">    :param last_node: the last of them that ran</span>
+<span class="sd">    :rtype: BuildState</span>
+<span class="sd">    """</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">BuildState</span><span class="p">()</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">graph_path</span> <span class="o">=</span> <span class="n">graph_path</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'real_path'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">saved</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">build_order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">build_order</span><span class="p">)</span>
+    <span class="n">state</span><span class="o">.</span><span class="n">last_node</span> <span class="o">=</span> <span class="n">last_node</span> <span class="ow">or</span> <span class="n">last_run_node</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">)</span>
+    <span class="n">graph_globals</span> <span class="o">=</span> <span class="n">_graph_globals</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">)</span>
+    <span class="n">packer</span> <span class="o">=</span> <span class="n">_Packer</span><span class="p">(</span><span class="n">graph_globals</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">skipped</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">keep</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="n">packed</span> <span class="o">=</span> <span class="n">packer</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">packed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">store</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">packed</span>
+
+    <span class="c1"># Nodes: the values code changed, see nxt.stage.run.</span>
+    <span class="n">code_set</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'code_set_attrs'</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="k">for</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">attrs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">code_set</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">runtime_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">attrs</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+                <span class="n">keep</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="s1">'</span><span class="si">{}</span><span class="s1">.</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="n">attr</span><span class="p">),</span>
+                     <span class="nb">vars</span><span class="p">(</span><span class="n">node</span><span class="p">)[</span><span class="n">attr</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">saved</span><span class="p">:</span>
+            <span class="n">state</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="n">saved</span>
+    <span class="c1"># STAGE: the world node is written to directly, so what is on it now</span>
+    <span class="c1"># is compared with what the graph gave it.</span>
+    <span class="n">world</span> <span class="o">=</span> <span class="n">runtime_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">world</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">base_world</span> <span class="o">=</span> <span class="p">(</span><span class="n">base_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">)</span>
+                      <span class="k">if</span> <span class="n">base_layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">base_attrs</span> <span class="o">=</span> <span class="n">_own_attrs</span><span class="p">(</span><span class="n">base_world</span><span class="p">)</span> <span class="k">if</span> <span class="n">base_world</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="n">saved</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_own_attrs</span><span class="p">(</span><span class="n">world</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">saved</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">base_world</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_differs</span><span class="p">(</span>
+                    <span class="n">value</span><span class="p">,</span> <span class="n">base_attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">_MISSING</span><span class="p">)):</span>
+                <span class="k">continue</span>
+            <span class="n">keep</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="s1">'STAGE.</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">attr</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">saved</span><span class="p">:</span>
+            <span class="n">state</span><span class="o">.</span><span class="n">nodes</span><span class="p">[</span><span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">]</span> <span class="o">=</span> <span class="n">saved</span>
+    <span class="c1"># Globals.</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">graph_globals</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">STANDARD_GLOBALS</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">keep</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">globals</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="c1"># The graph's classes kept on modules: a later build in the same</span>
+    <span class="c1"># session finds __main__.STAGE there and makes no global for it.</span>
+    <span class="n">saved_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">graph_globals</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">class_id</span><span class="p">,</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">packer</span><span class="o">.</span><span class="n">home_classes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">class_id</span> <span class="ow">in</span> <span class="n">saved_ids</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">home</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">packer</span><span class="o">.</span><span class="n">homes</span><span class="p">[</span><span class="n">class_id</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">where</span> <span class="o">=</span> <span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">home</span><span class="p">)</span>
+        <span class="n">keep</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">kept</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="bp">cls</span><span class="p">)</span>
+    <span class="c1"># The Cached view's values. One that can not be saved is kept as it</span>
+    <span class="c1"># read, so the view still shows it.</span>
+    <span class="n">cache_layer</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'cache_layer'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cache_layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">quiet</span> <span class="o">=</span> <span class="n">_Packer</span><span class="p">(</span><span class="n">graph_globals</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">for</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">cache_layer</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">saved</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">attr</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">):</span>
+                    <span class="k">continue</span>
+                <span class="n">packed</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+                    <span class="n">packed</span> <span class="o">=</span> <span class="n">quiet</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
+                <span class="n">saved</span><span class="p">[</span><span class="n">attr</span><span class="p">]</span> <span class="o">=</span> <span class="n">packed</span> <span class="ow">or</span> <span class="p">(</span><span class="n">_TEXT</span><span class="p">,</span> <span class="n">_readable</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+            <span class="n">state</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">node_path</span><span class="p">]</span> <span class="o">=</span> <span class="n">saved</span>
+        <span class="n">state</span><span class="o">.</span><span class="n">cache_times</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">cache_layer</span><span class="o">.</span><span class="n">node_time_map</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">state</span></div>
+
+
+<div class="viewcode-block" id="last_run_node"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.last_run_node">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">last_run_node</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The node that last started running in runtime_layer, or None."""</span>
+    <span class="n">cache_layer</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'cache_layer'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">latest</span><span class="p">,</span> <span class="n">latest_path</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">runs</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cache_layer</span><span class="p">,</span> <span class="s1">'node_time_map'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">node_path</span> <span class="o">==</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">enter</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">latest</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">enter</span> <span class="o">&gt;</span> <span class="n">latest</span><span class="p">:</span>
+                <span class="n">latest</span><span class="p">,</span> <span class="n">latest_path</span> <span class="o">=</span> <span class="n">enter</span><span class="p">,</span> <span class="n">node_path</span>
+    <span class="k">return</span> <span class="n">latest_path</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_readable</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">repr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">'&lt;</span><span class="si">{}</span><span class="s1">&gt;'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="save"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.save">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">filepath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write a BuildState to a file.</span>
+
+<span class="sd">    :param state: BuildState</span>
+<span class="sd">    :param filepath: where, ending in EXTENSION by convention</span>
+<span class="sd">    """</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'magic'</span><span class="p">:</span> <span class="n">MAGIC</span><span class="p">,</span> <span class="s1">'format'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">format</span><span class="p">,</span>
+            <span class="s1">'nxt_version'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">nxt_version</span><span class="p">,</span>
+            <span class="s1">'graph_path'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">graph_path</span><span class="p">,</span> <span class="s1">'saved'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">saved</span><span class="p">,</span>
+            <span class="s1">'last_node'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">last_node</span><span class="p">,</span>
+            <span class="s1">'build_order'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">build_order</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">nodes</span><span class="p">,</span>
+            <span class="s1">'globals'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">globals</span><span class="p">,</span> <span class="s1">'kept'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">kept</span><span class="p">,</span>
+            <span class="s1">'cache'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">cache</span><span class="p">,</span>
+            <span class="s1">'cache_times'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">cache_times</span><span class="p">,</span> <span class="s1">'skipped'</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">skipped</span><span class="p">}</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filepath</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+    <span class="c1"># Written next to it and moved over, so a failed save never leaves</span>
+    <span class="c1"># half a file where a good one was.</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="n">filepath</span> <span class="o">+</span> <span class="s1">'.saving'</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+        <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">protocol</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">filepath</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="load"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.load">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">filepath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a BuildState from a file. Its values are read as they are</span>
+<span class="sd">    restored.</span>
+
+<span class="sd">    :raises BuildStateError: when it is not one, or is too new</span>
+<span class="sd">    :rtype: BuildState</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">BuildStateError</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> is not a build state: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">filepath</span><span class="p">,</span> <span class="n">err</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'magic'</span><span class="p">)</span> <span class="o">!=</span> <span class="n">MAGIC</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BuildStateError</span><span class="p">(</span><span class="s1">'</span><span class="si">{}</span><span class="s1"> is not a build state.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filepath</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'format'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">FORMAT</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BuildStateError</span><span class="p">(</span>
+            <span class="s1">'</span><span class="si">{}</span><span class="s1"> was saved by a newer nxt (</span><span class="si">{}</span><span class="s1">), update to load it.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">filepath</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'nxt_version'</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'unknown'</span><span class="p">))</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">BuildState</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'format'</span><span class="p">,</span> <span class="s1">'nxt_version'</span><span class="p">,</span> <span class="s1">'graph_path'</span><span class="p">,</span> <span class="s1">'saved'</span><span class="p">,</span> <span class="s1">'last_node'</span><span class="p">,</span>
+                <span class="s1">'build_order'</span><span class="p">,</span> <span class="s1">'nodes'</span><span class="p">,</span> <span class="s1">'globals'</span><span class="p">,</span> <span class="s1">'kept'</span><span class="p">,</span> <span class="s1">'cache'</span><span class="p">,</span>
+                <span class="s1">'cache_times'</span><span class="p">,</span> <span class="s1">'skipped'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">state</span></div>
+
+
+<div class="viewcode-block" id="RestoreReport"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.RestoreReport">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">RestoreReport</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""How a restore went.</span>
+
+<span class="sd">    :ivar restored: how many values were put back</span>
+<span class="sd">    :ivar missing_nodes: nodes the state has that the graph no longer does</span>
+<span class="sd">    :ivar failed: [(where, why)] values that could not be read back</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">restored</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">missing_nodes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">failed</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="restore"><a class="viewcode-back" href="../../nxt.build_state.html#nxt.build_state.restore">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">runtime_layer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Put a BuildState back into a runtime layer, made fresh from the</span>
+<span class="sd">    graph, see nxt.stage.Stage.setup_runtime_layer. Running nodes in it</span>
+<span class="sd">    carries on from where the state was saved.</span>
+
+<span class="sd">    :param state: BuildState</span>
+<span class="sd">    :param runtime_layer: CompLayer, a runtime layer nothing has run in</span>
+<span class="sd">    :rtype: RestoreReport</span>
+<span class="sd">    """</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">RestoreReport</span><span class="p">()</span>
+    <span class="n">graph_globals</span> <span class="o">=</span> <span class="n">_graph_globals</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">)</span>
+    <span class="n">unpacker</span> <span class="o">=</span> <span class="n">_Unpacker</span><span class="p">(</span><span class="n">graph_globals</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">failed</span><span class="p">)</span>
+    <span class="n">code_set</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'code_set_attrs'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">code_set</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">code_set</span> <span class="o">=</span> <span class="n">runtime_layer</span><span class="o">.</span><span class="n">code_set_attrs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># Globals first: a class of the graph's that is a global, and kept on</span>
+    <span class="c1"># STAGE or a node as well, is then the same class there.</span>
+    <span class="n">console</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">runtime_layer</span><span class="p">,</span> <span class="s1">'_console'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">console</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">saved</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">globals</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">console</span><span class="o">.</span><span class="n">globals</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">unpacker</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                <span class="n">report</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+                <span class="k">continue</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">restored</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">where</span><span class="p">,</span> <span class="n">saved</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">kept</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">unpacker</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">where</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+            <span class="k">continue</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">restored</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">attrs</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">nodes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">runtime_layer</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">missing_nodes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_path</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">where_prefix</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'STAGE.'</span> <span class="k">if</span> <span class="n">node_path</span> <span class="o">==</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span>
+                        <span class="k">else</span> <span class="n">node_path</span> <span class="o">+</span> <span class="s1">'.'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">saved</span> <span class="ow">in</span> <span class="n">attrs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">unpacker</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">where_prefix</span> <span class="o">+</span> <span class="n">attr</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+                <span class="n">report</span><span class="o">.</span><span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">where_prefix</span> <span class="o">+</span> <span class="n">attr</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)))</span>
+                <span class="k">continue</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">restored</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">node_path</span> <span class="o">!=</span> <span class="n">nxt_path</span><span class="o">.</span><span class="n">WORLD</span><span class="p">:</span>
+                <span class="n">code_set</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">attr</span><span class="p">)</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="n">nxt_layer</span><span class="o">.</span><span class="n">CacheLayer</span><span class="p">()</span>
+    <span class="n">quiet</span> <span class="o">=</span> <span class="n">_Unpacker</span><span class="p">(</span><span class="n">graph_globals</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="k">for</span> <span class="n">node_path</span><span class="p">,</span> <span class="n">attrs</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="s1">'frame'</span><span class="p">,</span> <span class="p">(),</span> <span class="p">{})</span>
+        <span class="k">for</span> <span class="n">attr</span><span class="p">,</span> <span class="n">saved</span> <span class="ow">in</span> <span class="n">attrs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">quiet</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="s1">'&lt;could not be read&gt;'</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="nb">setattr</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">INTERNAL_ATTRS</span><span class="o">.</span><span class="n">NODE_PATH</span><span class="p">,</span> <span class="n">node_path</span><span class="p">)</span>
+        <span class="n">cache</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">node_path</span><span class="p">,</span> <span class="n">frame</span><span class="p">)</span>
+    <span class="n">cache</span><span class="o">.</span><span class="n">node_time_map</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">cache_times</span><span class="p">)</span>
+    <span class="n">cache</span><span class="o">.</span><span class="n">node_times</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">times</span> <span class="k">for</span> <span class="n">runs</span> <span class="ow">in</span> <span class="n">cache</span><span class="o">.</span><span class="n">node_time_map</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">times</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">),</span>
+        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">times</span><span class="p">:</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">runtime_layer</span><span class="o">.</span><span class="n">cache_layer</span> <span class="o">=</span> <span class="n">cache</span>
+    <span class="k">return</span> <span class="n">report</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, The nxt authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

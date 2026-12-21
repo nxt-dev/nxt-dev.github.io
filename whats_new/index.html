@@ -168,6 +168,14 @@
             
             <li class="nav-item" data-bs-level="1"><a href="#whats-new" class="nav-link">What's New</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#nxt_editor-4160" class="nav-link">nxt_editor 4.16.0</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#nxt_editor-4150" class="nav-link">nxt_editor 4.15.0</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#nxt_editor-4140" class="nav-link">nxt_editor 4.14.0</a>
               <ul class="nav flex-column">
               </ul>
@@ -224,11 +232,141 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="whats-new">What's New</h1>
-<p>This page summarises what is new in <strong>nxt_editor 4.14</strong> with
+<p>This page summarises what is new in <strong>nxt_editor 4.16</strong> with
+<strong>nxt_core 0.24</strong>, <strong>nxt_editor 4.15</strong>, <strong>nxt_editor 4.14</strong> with
 <strong>nxt_core 0.23</strong>, and in <strong>nxt_editor 4.8</strong>, <strong>nxt_editor 4.7</strong>,
 <strong>nxt_editor 4.6</strong>, <strong>nxt_editor 4.5</strong>, <strong>nxt_editor 4.4</strong> and
 <strong>nxt_core 0.21</strong>. Each item links to the part of the docs that explains
 it in full.</p>
+<h2 id="nxt_editor-4160">nxt_editor 4.16.0</h2>
+<ul>
+<li><strong>Line breakpoints and a debugger.</strong> Click beside a line number in the
+  code editor to stop on that line when the node runs, or <code>Shift+click</code>
+  to skip the line. Step, step into and step out from the build buttons,
+  and see the values the code has where it stopped in <strong>Window &gt;
+  Variables</strong>. Needs nxt_core 0.24.0. See
+  <a href="../editor/#line-breakpoints-and-skipped-lines">Line breakpoints</a>.</li>
+<li><strong>Values are edited by their type</strong> in the Property Editor. True and
+  False have a check box, and numbers have arrows before them that step
+  them with a click. A list or tuple opens in a list editor: add, remove,
+  reorder, sort and paste items, type or paste the whole list, and inside
+  Maya, Blender or Unreal add, replace with or select what is selected in
+  the scene. A value that is a token, such as <code>${/settings.mirror}</code>, gets
+  the editor of what it resolves to. <strong>View &gt; Options &gt; Edit Values by
+  Type</strong> turns it off. See
+  <a href="../editor/#editing-values-by-type">Editing values by type</a>.</li>
+<li><strong>A dict opens in the same editor</strong>, a row for each key and its value,
+  to add, remove, reorder, copy and paste entries, or paste lines of
+  <code>key: value</code>.</li>
+<li><strong>Code in a list or dict stays code.</strong> An item such as
+  <code>-90 * ${side_multiplier}</code> is kept as it is typed, with the type it
+  works out to, an int, where it was made a string.</li>
+<li><strong>The line under a list's or dict's items grows</strong> to show the whole of
+  a long value when you click in it, as long values do in the Property
+  Editor.</li>
+<li>The list editor shows its items <strong>raw, resolved or cached</strong>, as the
+  editor's view does, with the view's buttons in the dialog. A list that
+  is a token, such as <code>${filelist::*.py}</code>, shows the token in the raw
+  view. Raw text in a list, such as an unquoted name, is shown in red
+  with a one click fix, and the list is not set until it is fixed.</li>
+<li><strong>Long values and comments</strong> are typed in a field that grows to show
+  all of the text, as in a spreadsheet, until <code>Return</code> sets it.</li>
+<li>Right click an attribute's name for <strong>Layer Overrides</strong>: every layer that sets
+  or overrides it, top down, each in its layer's color with its node and
+  value, to click to go to the node. <strong>Stacked Layer Chips</strong>, off by
+  default, shows those layers as slivers of a chip beside the attribute,
+  and hovering it shows the same list. The <strong>Source</strong> cell and the
+  instance and execute fields open the same list, which shows values
+  raw or resolved as the table does. See
+  <a href="../editor/#where-a-value-comes-from">Where a value comes from</a>.</li>
+<li><strong>Choose the Property Editor's columns</strong> with a right click on its
+  header, or in <strong>Preferences &gt; Panels</strong>. Every column shows by default.
+  See <a href="../editor/#choosing-the-columns">Choosing the columns</a>.</li>
+<li><strong>Run progress</strong> at the bottom left of the window: how far through the
+  run it is, with a bar for the whole run, and the node a run, or a step, is on. It holds still as the nodes go by,
+  does not slow builds, and replaces the running line in the Output Log.
+  <strong>Show Run Progress</strong> in Preferences turns it off.
+  See <a href="../editor/#running-nodes">Running nodes</a>.</li>
+<li><strong>Batch Build</strong>, in the Execute menu, builds a list of graphs one after
+  another, each in a new scene saved to one folder: Maya ASCII in Maya,
+  <code>.blend</code> files in Blender, levels in Unreal. On its own the editor runs
+  each graph. See <a href="../editor/#batch-build">Batch Build</a>.</li>
+<li><strong>A graph's own env file.</strong> Edit &gt; Preferences &gt; Environment Variables
+  can read the <code>nxt_env.json</code> beside a graph you open. See
+  <a href="../extensions/#env-files">Env files</a>.</li>
+<li><strong>The AI Assistant stays quick</strong> however long a chat gets, and opens a
+  long chat at once. With <strong>Edit graph</strong> on, it can write the comments
+  on attributes as well as on nodes, and it reads and searches them.</li>
+<li>The start-up picture fills as the editor opens, and stays in front of
+  the window you were in.</li>
+<li>In Maya 2024 and before, code is colored again, dragging nodes in the
+  Outliner parents them, and held modifier keys light up in the hotkey
+  view as they are pressed.</li>
+</ul>
+<h3 id="nxt_core-0240">nxt_core 0.24.0</h3>
+<ul>
+<li><strong>Line breakpoints, skipped lines and stepping</strong> for node code, which
+  the editor's debugger uses.</li>
+<li><strong>A list, tuple or dict with number math in it is read as one.</strong>
+  <code>(-90 * ${side_multiplier}, 0, 0)</code> is the tuple <code>(90, 0, 0)</code> when the
+  node runs, where it was the text <code>"(-90 * -1, 0, 0)"</code>. Only numbers are
+  worked out: names, calls and powers are still text.</li>
+<li><strong>Env files and variables on the command line.</strong> <code>nxt ui</code> and
+  <code>nxt exec</code> take <code>--env-file PATH</code> and <code>-e NAME=value</code>. A graph can
+  bring its own <code>nxt_env.json</code> when <code>NXT_GRAPH_ENV_FILE</code> is set to 1. See
+  <a href="../extensions/#env-files">Env files</a>.</li>
+<li><strong>The children of a node are kept under an instance.</strong> Some graphs
+  lost the children of a localized node from the comp.</li>
+<li><strong>No false "Divergent instance" warnings.</strong> An instance saved as a
+  relative path, such as <code>../left</code>, was reported on every lookup. A real
+  divergence is now told once a run, in one line naming the node, both
+  instances and the layer.</li>
+<li><strong>Maya 2022 no longer crashes on import.</strong> The faster comp engine is
+  skipped in a Python older than 3.10, and nxt runs its Python code.</li>
+</ul>
+<h2 id="nxt_editor-4150">nxt_editor 4.15.0</h2>
+<ul>
+<li><strong>Resizing beside a full Output Log is quick.</strong> The logs lay out and
+  draw only the lines on show, and a line over 1,000 characters is broken
+  up as it is written, so dragging a splitter or the window is as quick as
+  with an empty log, and writing a lot to the log is quicker too. See
+  <a href="../editor/#property-editor-history-view-output-log-and-workflow-tools">Output Log</a>.</li>
+<li><strong>Dragging the splitters between panels is quicker.</strong> The graph keeps
+  its picture while a splitter moves and draws only what comes into view,
+  and the Layer Manager, Build view and Property Editor draw their rows in
+  a third to a half of the time they took.</li>
+<li><strong>The AI Assistant links to what it names.</strong> Click a node path in the
+  chat to select and frame the node, an attribute to see it in the
+  Property Editor, or a file or folder to open it, a <code>.nxt</code> file in the
+  editor. While a reply comes in the chat stays where you scroll it, and
+  follows the reply again once you are back at the bottom. See
+  <a href="../editor/#ai-assistant">AI Assistant</a>.</li>
+<li>The AI Assistant works on the graph open in the window when you send a
+  message. It could be left without one and say it could not edit the
+  graph.</li>
+<li><strong>Meta Data mode</strong> underlines the layers a selected backdrop is on, as
+  it does for nodes, and a layer's <strong>Meta Data</strong> menu can <strong>Localize
+  Selected</strong>: put what the graph shows of the selected nodes and
+  backdrops onto that layer. With <strong>Remove Selected</strong> on another layer,
+  that moves a backdrop or a layout from one layer to another. The graph
+  takes the keyboard as the mouse comes onto it, so after picking a layer,
+  <code>Del</code> works on the selection without clicking a node again. <code>Del</code> on a
+  backdrop in the mode takes only the target layer's copy of it off; it
+  deleted the backdrop from the graph.</li>
+<li><strong>Icons in every menu</strong> that has one for what an item does: the layer,
+  node, attribute, code and log menus, the File and View menus, and the
+  cut, copy, paste and delete of text fields.</li>
+<li>Double clicking a node opens or closes it the first time, also when a
+  lower layer has it collapsed, as Meta Data mode leaves it. It took two
+  double clicks.</li>
+<li><strong>One scroll bar everywhere</strong>, in every look and in Maya: a rounded track
+  and handle like the Workflow Tools', with an arrow at each end in a space
+  of its own. Under the mouse only its color changes, so the handle no
+  longer shrinks and the arrows no longer cover it.</li>
+<li>Opening nxt while another nxt has been open for days no longer puts an
+  error in the Output Log about an old log file it could not remove.
+  Needs nxt_core 0.23.1.</li>
+</ul>
 <h2 id="nxt_editor-4140">nxt_editor 4.14.0</h2>
 <p>With <strong>nxt_core 0.23.0</strong>. Update with <code>pip install -U nxt-editor</code>, in a
 Python 3.11 to 3.13 environment.</p>

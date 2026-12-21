@@ -1,20 +1,19 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html class="writer-html5" lang="en" >
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nxt &mdash; NXT  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
   
-      <script src="../_static/jquery.js?v=5d32c60e"></script>
-      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
@@ -40,8 +39,8 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul>
-<li class="toctree-l1"><a class="reference external" href="https://nxt-dev.github.io/">User Docs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../nxt.html">nxt package</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://sunriseproductions.github.io/nxt/">User Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">nxt</a></li>
 </ul>
 
         </div>
@@ -118,9 +117,7 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">'nxt'</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="execute_graph">
-<a class="viewcode-back" href="../nxt.html#nxt.execute_graph">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="viewcode-block" id="execute_graph"><a class="viewcode-back" href="../nxt.html#nxt.execute_graph">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">execute_graph</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Shortest code path to executing a graph from the nxt package.</span>
 <span class="sd">    Creates a 1 off session and executes the graph within that session.</span>
 <span class="sd">    Arguments are a direct copy of Session.execute_graph, see there for full</span>
@@ -150,10 +147,7 @@
         <span class="n">one_shot_session</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
 
 
-
-<div class="viewcode-block" id="create_context">
-<a class="viewcode-back" href="../nxt.html#nxt.create_context">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_context</span><span class="p">(</span><span class="n">custom_name</span><span class="p">,</span> <span class="n">interpreter_exe</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
+<div class="viewcode-block" id="create_context"><a class="viewcode-back" href="../nxt.html#nxt.create_context">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">create_context</span><span class="p">(</span><span class="n">custom_name</span><span class="p">,</span> <span class="n">interpreter_exe</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
                    <span class="n">context_graph</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exe_script_args</span><span class="o">=</span><span class="p">()):</span>
 <span class="w">    </span><span class="sd">"""Generate a remote context given the path to an interpreter executable,</span>
 <span class="sd">    if none is provided the current sys.executable is used. You must provide a</span>
@@ -229,7 +223,6 @@
         <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">py_str</span><span class="p">)</span>
     <span class="n">exec</span><span class="p">(</span><span class="n">py_str</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">custom_name</span></div>
-
 </pre></div>
 
            </div>
