@@ -382,6 +382,10 @@ Unreal it shows each node as it starts and once it is done: nothing is
 drawn while a node runs there, as the node runs on the thread that draws
 the host's window.</p>
 <p><img alt="Run progress: the second of two nodes, arm_L, stopped at a line" src="../images/run_progress.png" /></p>
+<p>After the bar is how long the run's nodes have taken so far, counted as
+each node runs. Time paused between nodes or at a breakpoint is not
+counted, and once the run is done it stays there beside <strong>Done</strong>. <strong>Show
+Run Time</strong> in <strong>Edit &gt; Preferences &gt; Running</strong> turns it off.</p>
 <p>None of this slows a build: the node's code is never traced, only looked
 at from outside it about ten times a second. <strong>Show Run Progress</strong> in
 <strong>Edit &gt; Preferences &gt; Running</strong> turns it off, and then none of it

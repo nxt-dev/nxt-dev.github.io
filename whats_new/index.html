@@ -168,6 +168,10 @@
             
             <li class="nav-item" data-bs-level="1"><a href="#whats-new" class="nav-link">What's New</a>
               <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#nxt_editor-4161" class="nav-link">nxt_editor 4.16.1</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#nxt_editor-4160" class="nav-link">nxt_editor 4.16.0</a>
               <ul class="nav flex-column">
               </ul>
@@ -238,6 +242,22 @@
 <strong>nxt_editor 4.6</strong>, <strong>nxt_editor 4.5</strong>, <strong>nxt_editor 4.4</strong> and
 <strong>nxt_core 0.21</strong>. Each item links to the part of the docs that explains
 it in full.</p>
+<h2 id="nxt_editor-4161">nxt_editor 4.16.1</h2>
+<ul>
+<li><strong>Run time.</strong> The run progress at the bottom left shows how long the
+  run's nodes have taken so far, after its bar. Time paused between nodes
+  or at a breakpoint is not counted. <strong>Show Run Time</strong> in <strong>Edit &gt;
+  Preferences &gt; Running</strong> turns it off. See
+  <a href="../editor/#running-nodes">Running nodes</a>.</li>
+<li><strong>Instance lines draw quickly</strong> however many a graph has. Many of them
+  slowed panning and zooming to a few frames a second.</li>
+<li><strong>Lines stay smooth when zoomed out</strong>, and keep getting thinner with the
+  graph. Past the level of detail they jumped to three times as thick,
+  with rough edges.</li>
+<li><strong>Opening nxt in Maya can no longer freeze it.</strong> The editor waited for
+  git, to show a checkout's branch in its title, on the thread that draws
+  Maya's window, and git could leave it waiting for good.</li>
+</ul>
 <h2 id="nxt_editor-4160">nxt_editor 4.16.0</h2>
 <ul>
 <li><strong>Line breakpoints and a debugger.</strong> Click beside a line number in the
